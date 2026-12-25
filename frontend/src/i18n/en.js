@@ -11,7 +11,7 @@ export const en = {
   },
   chat: {
     title: "MW Assistant",
-    subtitle: "Quotes · Careers · Training · Safety",
+    subtitle: "24/7 MW Assistant · Gemini AI + Instant FAQ",
     open: "Chat with us",
     greeting: "Hi! I'm the MW Transport assistant. Ask me anything — freight quotes, coverage, careers, training, or safety.",
     quick: ["Get a freight quote", "Apply as a driver", "Winter training program", "Talk to dispatch"],

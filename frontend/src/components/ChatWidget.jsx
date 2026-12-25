@@ -1,11 +1,21 @@
 import { useEffect, useRef, useState } from "react";
 import axios from "axios";
 import { MessageCircle, X, Send, Loader2 } from "lucide-react";
-import { API, SITE } from "@/data/site";
+import { API, BACKEND_URL, SITE } from "@/data/site";
+import { getFaqReply } from "@/data/faqAssistant";
 import { useLang } from "@/i18n";
 
+const BACKEND_TIMEOUT_MS = 12000;
+
+const cleanReply = (reply) =>
+  String(reply || "")
+    .replace(/\*\*(.+?)\*\*/g, "$1")
+    .replace(/^#{1,4}\s*/gm, "")
+    .replace(/^---$/gm, "")
+    .trim();
+
 export default function ChatWidget() {
-  const { d } = useLang();
+  const { d, lang } = useLang();
   const t = d.chat;
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState([]);
@@ -34,12 +44,25 @@ export default function ChatWidget() {
     setText("");
     setMessages((m) => [...m, { role: "user", content: msg }]);
     setBusy(true);
+
+    const fallback = () => getFaqReply(msg, lang);
+
     try {
-      const { data } = await axios.post(`${API}/chat`, { session_id: sessionRef.current, message: msg });
-      const clean = data.reply.replace(/\*\*(.+?)\*\*/g, "$1").replace(/^#{1,4}\s*/gm, "").replace(/^---$/gm, "").trim();
-      setMessages((m) => [...m, { role: "assistant", content: clean }]);
+      if (!BACKEND_URL) {
+        setMessages((m) => [...m, { role: "assistant", content: fallback() }]);
+        return;
+      }
+
+      const { data } = await axios.post(
+        `${API}/chat`,
+        { session_id: sessionRef.current, message: msg },
+        { timeout: BACKEND_TIMEOUT_MS },
+      );
+      const reply = cleanReply(data?.reply);
+      if (!reply) throw new Error("empty reply");
+      setMessages((m) => [...m, { role: "assistant", content: reply }]);
     } catch {
-      setMessages((m) => [...m, { role: "assistant", content: t.error }]);
+      setMessages((m) => [...m, { role: "assistant", content: fallback() }]);
     } finally {
       setBusy(false);
     }
