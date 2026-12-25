@@ -1,0 +1,117 @@
+import { useEffect } from "react";
+import "@/App.css";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import axios from "axios";
+import Lenis from "lenis";
+import { Toaster } from "sonner";
+import { HelmetProvider } from "react-helmet-async";
+import { LanguageProvider } from "@/i18n";
+import Seo from "@/components/Seo";
+import { SEO } from "@/data/seo";
+import { API } from "@/data/site";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import ChatWidget from "@/components/ChatWidget";
+import MobileCTA from "@/components/MobileCTA";
+import Home from "@/pages/Home";
+import Services from "@/pages/Services";
+import Safety from "@/pages/Safety";
+import About from "@/pages/About";
+import Quote from "@/pages/Quote";
+import Contact from "@/pages/Contact";
+import Careers from "@/pages/Careers";
+import Terms from "@/pages/Terms";
+import Privacy from "@/pages/Privacy";
+import SafetyRules from "@/pages/SafetyRules";
+import Training from "@/pages/Training";
+import RoleApply from "@/pages/RoleApply";
+import Login from "@/pages/Login";
+import Admin from "@/pages/Admin";
+import PayInvoice from "@/pages/PayInvoice";
+import PaymentResult from "@/pages/PaymentResult";
+import AuthCallback from "@/components/AuthCallback";
+
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+};
+
+const RouteSeo = () => {
+  const { pathname } = useLocation();
+  const key = pathname === "/" ? "home" : pathname.replace("/", "");
+  return <Seo {...(SEO[key] || SEO.home)} />;
+};
+
+const AppRoutes = () => {
+  const location = useLocation();
+  useEffect(() => {
+    axios.post(`${API}/visit`, { path: location.pathname, lang: localStorage.getItem("mw-lang") || "en" }).catch(() => {});
+  }, [location.pathname]);
+  // OAuth callback: detect session_id synchronously during render (useLocation().hash is reactive) — prevents race conditions
+  if (location.hash?.includes("session_id=")) {
+    return <AuthCallback />;
+  }
+  return (
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/services" element={<Services />} />
+      <Route path="/safety" element={<Safety />} />
+      <Route path="/about" element={<About />} />
+      <Route path="/quote" element={<Quote />} />
+      <Route path="/contact" element={<Contact />} />
+      <Route path="/careers" element={<Careers />} />
+      <Route path="/terms" element={<Terms />} />
+      <Route path="/privacy" element={<Privacy />} />
+      <Route path="/safety-rules" element={<SafetyRules />} />
+      <Route path="/training" element={<Training />} />
+      <Route path="/careers/:role" element={<RoleApply />} />
+      <Route path="/pay" element={<PayInvoice />} />
+      <Route path="/payment/success" element={<PaymentResult />} />
+      <Route path="/payment/cancel" element={<PaymentResult />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/admin" element={<Admin />} />
+    </Routes>
+  );
+};
+
+function App() {
+  useEffect(() => {
+    const lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+    let frame;
+    const raf = (time) => {
+      lenis.raf(time);
+      frame = requestAnimationFrame(raf);
+    };
+    frame = requestAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(frame);
+      lenis.destroy();
+    };
+  }, []);
+
+  return (
+    <HelmetProvider>
+      <LanguageProvider>
+        <BrowserRouter>
+          <ScrollToTop />
+          <RouteSeo />
+          <div className="App mw-grain min-h-screen text-slate-200" data-testid="app-shell">
+            <Header />
+            <main>
+              <AppRoutes />
+            </main>
+            <Footer />
+            <ChatWidget />
+            <MobileCTA />
+            <Toaster theme="dark" position="top-center" richColors />
+          </div>
+        </BrowserRouter>
+      </LanguageProvider>
+    </HelmetProvider>
+  );
+}
+
+export default App;
