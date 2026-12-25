@@ -166,6 +166,54 @@ export const en = {
       title: "Hear the MW Pitch",
       description: "Sixty seconds with our agent — who we are, what we haul, and where we run.",
       download: "Download the video",
+      error: "This video could not be played in this browser. Download it instead.",
+    },
+    showcase: {
+      eyebrow: "Smart Logistics",
+      title: "From Dispatch to Delivery, Visualized",
+      description: "A two-part sequence of how MW freight moves: a live route, a digital scan of the trailer, customs-ready paperwork, and a clean arrival.",
+      part1: "Part 1 — Route & Scan",
+      part2: "Part 2 — Clear & Arrive",
+      playAll: "Play full sequence",
+      caption1: "The truck dissolves into a live GPS route, then a scanner builds the cargo, trailer and cab.",
+      caption2: "The wireframe trailer clears the checkpoint, the load is approved, and the unit comes to a smooth halt.",
+      error: "This video could not be played in this browser.",
+    },
+    ops: {
+      eyebrow: "How We Operate",
+      title: "Compliance You Can See",
+      description: "Cross-border freight only works when the corridor, the paperwork and the clock stay in lockstep.",
+      mapEyebrow: "Canada–USA Corridor",
+      mapTitle: "Edmonton. Vaughan. The lanes in between.",
+      cards: [
+        { title: "Digital Customs", text: "ACI eManifest filings and CBSA / CBP paperwork prepared before the truck reaches the booth." },
+        { title: "ELD Hours of Service", text: "Electronic logs keep every driver inside legal hours, with dispatch watching the clock." },
+        { title: "Live Load Tracking", text: "Satellite visibility from pickup to proof of delivery — one dispatcher, one status." },
+      ],
+      equipmentEyebrow: "Equipment we run",
+      equipment: [
+        { title: "53' Dry Van", text: "Core capacity for palletized and general freight on Canada–USA lanes." },
+        { title: "Flatbed & Oversize", text: "Open-deck freight, permits and pilot-car coordination when the load needs it." },
+        { title: "Reefer", text: "Temperature-sensitive food and perishable freight with the same dispatch visibility." },
+      ],
+      map: {
+        aria: "Stylized map of Majha Wala freight corridors across Canada and the United States",
+        caption: "Home terminal in Edmonton, Ontario terminal in Vaughan, and active lanes into the United States.",
+        hubLegend: "MW terminals",
+        laneLegend: "Freight lanes",
+        cities: {
+          edmonton: "EDMONTON AB",
+          vaughan: "VAUGHAN ON",
+          vancouver: "VANCOUVER",
+          calgary: "CALGARY",
+          winnipeg: "WINNIPEG",
+          chicago: "CHICAGO",
+          detroit: "DETROIT",
+          dallas: "DALLAS",
+          houston: "HOUSTON",
+          losangeles: "LOS ANGELES",
+        },
+      },
     },
     coverage: {
       eyebrow: "Where We Run",
@@ -319,6 +367,11 @@ export const en = {
       steps: ["Request a Quote", "Rate Confirmation", "Dispatch & Pickup", "Delivered On Time"],
       quote: "Request a Quote",
       note: "Questions? Call dispatch",
+      visuals: [
+        { title: "Digital Customs", text: "ACI eManifest and border paperwork move with the load, not after it." },
+        { title: "ELD Hours of Service", text: "Legal hours stay visible to dispatch from pickup through the border." },
+        { title: "Live Load Tracking", text: "Satellite status from the yard to proof of delivery." },
+      ],
     },
   },
   safetyPage: {
@@ -339,6 +392,11 @@ export const en = {
       description:
         "These are not aspirations — they are operating requirements written into how we dispatch, drive and maintain every unit.",
     },
+    visuals: [
+      { title: "Digital Customs", text: "ACI eManifest, seal control and border paperwork stay attached to the load." },
+      { title: "ELD Hours of Service", text: "Every driver runs on electronic logs, with dispatch watching remaining hours." },
+      { title: "Live Load Tracking", text: "Satellite visibility keeps the unit, the freight and the ETA in one place." },
+    ],
     ctpat: {
       eyebrow: "CTPAT Approved Carrier",
       title: "What CTPAT Means for Your Shipment",
@@ -433,6 +491,7 @@ export const en = {
       title: "MW in About a Minute",
       description: "An agent-narrated overview — who we are, what we haul, and where we run.",
       download: "Download the video",
+      error: "This video could not be played in this browser. Download it instead.",
     },
     values: [
       {

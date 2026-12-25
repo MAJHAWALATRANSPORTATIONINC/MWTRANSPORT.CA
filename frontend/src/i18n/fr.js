@@ -165,6 +165,54 @@ export const fr = {
       title: "Écoutez la présentation MW",
       description: "Soixante secondes avec notre agent — qui nous sommes, ce que nous transportons et où nous roulons.",
       download: "Télécharger la vidéo",
+      error: "Cette vidéo n'a pas pu être lue dans ce navigateur. Téléchargez-la plutôt.",
+    },
+    showcase: {
+      eyebrow: "Logistique intelligente",
+      title: "De la répartition à la livraison, visualisé",
+      description: "Une séquence en deux parties du fret MW : un itinéraire en direct, un scan numérique de la remorque, des documents prêts pour la douane et une arrivée nette.",
+      part1: "Partie 1 — Itinéraire et scan",
+      part2: "Partie 2 — Dédouanement et arrivée",
+      playAll: "Lire la séquence complète",
+      caption1: "Le camion se dissout en un itinéraire GPS, puis un scanneur construit le fret, la remorque et la cabine.",
+      caption2: "La remorque filaire franchit le point de contrôle, le chargement est approuvé et l'unité s'immobilise en douceur.",
+      error: "Cette vidéo n'a pas pu être lue dans ce navigateur.",
+    },
+    ops: {
+      eyebrow: "Notre façon d'opérer",
+      title: "Une conformité visible",
+      description: "Le fret transfrontalier ne fonctionne que si le corridor, les documents et l'horloge restent alignés.",
+      mapEyebrow: "Corridor Canada–É.-U.",
+      mapTitle: "Edmonton. Vaughan. Les voies entre les deux.",
+      cards: [
+        { title: "Douanes numériques", text: "Déclarations ACI eManifest et documents ASFC / CBP préparés avant que le camion n'atteigne le poste." },
+        { title: "Heures de service DCE", text: "Les journaux électroniques gardent chaque chauffeur dans les heures légales, sous surveillance de la répartition." },
+        { title: "Suivi du chargement", text: "Visibilité satellite de la cueillette à la preuve de livraison — un répartiteur, un statut." },
+      ],
+      equipmentEyebrow: "Équipement que nous roulons",
+      equipment: [
+        { title: "Fourgon sec 53 pi", text: "Capacité principale pour le fret palettisé et général sur les voies Canada–É.-U." },
+        { title: "Plateforme et hors gabarit", text: "Fret à pont ouvert, permis et coordination des voitures pilotes lorsque le chargement l'exige." },
+        { title: "Frigorifique", text: "Fret alimentaire et périssable sensible à la température, avec la même visibilité de répartition." },
+      ],
+      map: {
+        aria: "Carte stylisée des corridors de fret Majha Wala au Canada et aux États-Unis",
+        caption: "Terminal d'attache à Edmonton, terminal ontarien à Vaughan et voies actives vers les États-Unis.",
+        hubLegend: "Terminaux MW",
+        laneLegend: "Voies de fret",
+        cities: {
+          edmonton: "EDMONTON ALB.",
+          vaughan: "VAUGHAN ONT.",
+          vancouver: "VANCOUVER",
+          calgary: "CALGARY",
+          winnipeg: "WINNIPEG",
+          chicago: "CHICAGO",
+          detroit: "DETROIT",
+          dallas: "DALLAS",
+          houston: "HOUSTON",
+          losangeles: "LOS ANGELES",
+        },
+      },
     },
     coverage: {
       eyebrow: "Où nous roulons",
@@ -318,6 +366,11 @@ export const fr = {
       steps: ["Demander une soumission", "Confirmation du tarif", "Répartition et cueillette", "Livré à temps"],
       quote: "Demander une soumission",
       note: "Des questions? Appelez la répartition",
+      visuals: [
+        { title: "Douanes numériques", text: "L'ACI eManifest et les documents frontaliers voyagent avec le chargement, pas après." },
+        { title: "Heures de service DCE", text: "Les heures légales restent visibles pour la répartition, de la cueillette à la frontière." },
+        { title: "Suivi du chargement", text: "Statut satellite de la cour jusqu'à la preuve de livraison." },
+      ],
     },
   },
   safetyPage: {
@@ -338,6 +391,11 @@ export const fr = {
       description:
         "Ce ne sont pas des aspirations — ce sont des exigences d'exploitation inscrites dans notre façon de répartir, de conduire et d'entretenir chaque unité.",
     },
+    visuals: [
+      { title: "Douanes numériques", text: "L'ACI eManifest, le contrôle des sceaux et les documents frontaliers restent attachés au chargement." },
+      { title: "Heures de service DCE", text: "Chaque chauffeur roule avec des journaux électroniques, et la répartition surveille les heures restantes." },
+      { title: "Suivi du chargement", text: "La visibilité satellite garde l'unité, le fret et l'heure d'arrivée au même endroit." },
+    ],
     ctpat: {
       eyebrow: "Transporteur approuvé CTPAT",
       title: "Ce que le CTPAT signifie pour votre envoi",
@@ -432,6 +490,7 @@ export const fr = {
       title: "MW en une minute",
       description: "Un survol narré — qui nous sommes, ce que nous transportons et où nous roulons.",
       download: "Télécharger la vidéo",
+      error: "Cette vidéo n'a pas pu être lue dans ce navigateur. Téléchargez-la plutôt.",
     },
     values: [
       {

@@ -139,6 +139,21 @@
     @apply w-full rounded-md border border-slate-700 bg-[#0B132B] px-4 py-3 text-sm text-slate-100 placeholder-slate-500 outline-none transition-colors focus:border-orange-500 focus:ring-1 focus:ring-orange-500;
 }
 
+video[data-testid$="-player"] {
+    display: block;
+    background: #000;
+}
+
+@media (max-width: 640px) {
+    .mw-map-city,
+    .mw-map-region {
+        display: none;
+    }
+    .mw-map-hub {
+        font-size: 15px;
+    }
+}
+
 @layer base {
     [data-debug-wrapper="true"] {
         display: contents !important;

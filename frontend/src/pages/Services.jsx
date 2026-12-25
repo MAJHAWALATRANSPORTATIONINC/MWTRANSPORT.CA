@@ -3,6 +3,7 @@ import { ArrowRight, Truck, Globe2, MapPinned, CalendarClock, Construction, Snow
 import PageHero from "@/components/PageHero";
 import CoverageSection from "@/components/CoverageSection";
 import { Reveal, SectionHeading } from "@/components/Reveal";
+import { CustomsGraphic, EldGraphic, TrackingGraphic } from "@/components/graphics/OpsGraphics";
 import { SITE, IMAGES } from "@/data/site";
 import { useLang } from "@/i18n";
 
@@ -62,6 +63,19 @@ export default function Services() {
                   <p className="font-condensed text-5xl font-black text-orange-600/30">0{i + 1}</p>
                   <p className="font-condensed mt-2 text-lg font-bold uppercase tracking-wide text-white">{step}</p>
                 </div>
+              </Reveal>
+            ))}
+          </div>
+          <div className="mt-8 grid gap-4 md:grid-cols-3" data-testid="services-ops-graphics">
+            {[CustomsGraphic, EldGraphic, TrackingGraphic].map((Graphic, i) => (
+              <Reveal key={p.process.visuals[i].title} delay={i * 0.08}>
+                <article className="overflow-hidden rounded-lg border border-slate-800 bg-[#111827]/90">
+                  <Graphic />
+                  <div className="p-5">
+                    <h3 className="font-condensed text-lg font-bold uppercase tracking-wide text-white">{p.process.visuals[i].title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-400">{p.process.visuals[i].text}</p>
+                  </div>
+                </article>
               </Reveal>
             ))}
           </div>

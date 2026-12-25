@@ -6,6 +6,8 @@ import Marquee from "@/components/Marquee";
 import LogoWatermark from "@/components/LogoWatermark";
 import CoverageSection from "@/components/CoverageSection";
 import IntroVideo from "@/components/IntroVideo";
+import LogisticsShowcase from "@/components/LogisticsShowcase";
+import SmartOpsSection from "@/components/SmartOpsSection";
 import BrokerTrust from "@/components/BrokerTrust";
 import { Reveal, Eyebrow, SectionHeading } from "@/components/Reveal";
 import { SITE, IMAGES } from "@/data/site";
@@ -154,6 +156,14 @@ export default function Home() {
           <IntroVideo content={d.home.video} />
         </div>
       </section>
+
+      <section className="border-b border-slate-800 bg-[#080E1F]/80" data-testid="home-logistics-showcase">
+        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-24">
+          <LogisticsShowcase content={d.home.showcase} />
+        </div>
+      </section>
+
+      <SmartOpsSection content={d.home.ops} />
 
       <CoverageSection />
 
