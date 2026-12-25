@@ -72,6 +72,7 @@ export default function LogisticsShowcase({ content }) {
               testid="showcase-video-player"
               videoRef={videoRef}
               autoPlay={autoPlay}
+              muted
               onEnded={handleEnded}
               errorLabel={content.error}
             />
