@@ -3,6 +3,7 @@ import PageHero from "@/components/PageHero";
 import { Reveal, SectionHeading } from "@/components/Reveal";
 import { IMAGES } from "@/data/site";
 import { useLang } from "@/i18n";
+import { CustomsGraphic, EldGraphic, TrackingGraphic } from "@/components/graphics/OpsGraphics";
 
 const PILLAR_ICONS = [Clock, Cpu, Landmark, Globe2, Wrench, UserCheck];
 
@@ -92,6 +93,19 @@ export default function Safety() {
 
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28">
         <SectionHeading eyebrow={p.commitment.eyebrow} title={p.commitment.title} description={p.commitment.description} />
+        <div className="mt-10 grid gap-4 md:grid-cols-3" data-testid="safety-ops-graphics">
+          {[CustomsGraphic, EldGraphic, TrackingGraphic].map((Graphic, i) => (
+            <Reveal key={p.visuals[i].title} delay={i * 0.08}>
+              <article className="overflow-hidden rounded-lg border border-slate-800 bg-[#111827]">
+                <Graphic />
+                <div className="p-5">
+                  <h3 className="font-condensed text-lg font-bold uppercase tracking-wide text-white">{p.visuals[i].title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-400">{p.visuals[i].text}</p>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
         <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {p.pillars.map((pl, i) => {
             const Icon = PILLAR_ICONS[i];

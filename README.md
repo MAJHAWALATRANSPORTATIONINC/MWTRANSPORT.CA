@@ -9,7 +9,7 @@ This is a Create React App (CRACO) site for Majha Wala Transportation Inc. It co
 The application lives in `frontend/`:
 
 - `frontend/package.json` — dependencies and scripts
-- `frontend/public/` — static assets, SEO files, images, and intro videos
+- `frontend/public/` — static assets, SEO files, images, intro videos, and smart-logistics showcase media
 - `frontend/src/` — React pages, components, i18n, and site data
 
 ## Local development
