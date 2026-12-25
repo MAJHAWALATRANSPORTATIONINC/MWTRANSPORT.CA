@@ -6,7 +6,6 @@ import Marquee from "@/components/Marquee";
 import LogoWatermark from "@/components/LogoWatermark";
 import CoverageSection from "@/components/CoverageSection";
 import DualVideoShowcase from "@/components/DualVideoShowcase";
-import LogisticsShowcase from "@/components/LogisticsShowcase";
 import SmartOpsSection from "@/components/SmartOpsSection";
 import BrokerTrust from "@/components/BrokerTrust";
 import TrustCredentials from "@/components/TrustCredentials";
@@ -165,12 +164,6 @@ export default function Home() {
       </section>
 
       <LanesAndSteps />
-
-      <section className="border-b border-slate-800 bg-[#080E1F]/80" data-testid="home-logistics-showcase">
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-24">
-          <LogisticsShowcase content={d.home.showcase} />
-        </div>
-      </section>
 
       <SmartOpsSection content={d.home.ops} />
 

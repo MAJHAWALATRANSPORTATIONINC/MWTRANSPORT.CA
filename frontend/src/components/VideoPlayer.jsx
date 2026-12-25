@@ -1,35 +1,17 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function VideoPlayer({
   src,
   poster,
   testid,
   className = "",
-  onEnded,
-  videoRef,
-  autoPlay = false,
-  muted = false,
   errorLabel = "This video could not be played in this browser.",
 }) {
-  const innerRef = useRef(null);
-  const ref = videoRef || innerRef;
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     setFailed(false);
   }, [src]);
-
-  useEffect(() => {
-    const node = ref.current;
-    if (!node || failed) return;
-    node.setAttribute("playsinline", "true");
-    node.setAttribute("webkit-playsinline", "true");
-    node.muted = muted;
-    if (muted) node.setAttribute("muted", "");
-    if (!autoPlay) return;
-    const play = node.play();
-    if (play && typeof play.catch === "function") play.catch(() => {});
-  }, [autoPlay, failed, muted, ref, src]);
 
   if (failed) {
     return (
@@ -47,18 +29,15 @@ export default function VideoPlayer({
 
   return (
     <video
-      ref={ref}
       key={src}
       controls
       playsInline
-      muted={muted}
       preload="metadata"
       poster={poster}
       className={`aspect-video w-full bg-black ${className}`}
       data-testid={testid}
       data-lenis-prevent
       onError={() => setFailed(true)}
-      onEnded={onEnded}
     >
       <source src={src} type="video/mp4" />
     </video>

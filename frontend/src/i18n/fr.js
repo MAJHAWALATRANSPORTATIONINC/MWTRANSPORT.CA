@@ -179,17 +179,6 @@ export const fr = {
       quoteCta: "Demander une soumission de fret",
       callCta: "Appeler la répartition 24/7",
     },
-    showcase: {
-      eyebrow: "Logistique intelligente",
-      title: "De la répartition à la livraison, visualisé",
-      description: "Une séquence en deux parties du fret MW : un itinéraire en direct, un scan numérique de la remorque, des documents prêts pour la douane et une arrivée nette.",
-      part1: "Partie 1 — Itinéraire et scan",
-      part2: "Partie 2 — Dédouanement et arrivée",
-      playAll: "Lire la séquence complète",
-      caption1: "Le camion se dissout en un itinéraire GPS, puis un scanneur construit le fret, la remorque et la cabine.",
-      caption2: "La remorque filaire franchit le point de contrôle, le chargement est approuvé et l'unité s'immobilise en douceur.",
-      error: "Cette vidéo n'a pas pu être lue dans ce navigateur.",
-    },
     ops: {
       eyebrow: "Notre façon d'opérer",
       title: "Une conformité visible",
