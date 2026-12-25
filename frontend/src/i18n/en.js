@@ -180,17 +180,6 @@ export const en = {
       quoteCta: "Request a Freight Quote",
       callCta: "Call 24/7 Dispatch",
     },
-    showcase: {
-      eyebrow: "Smart Logistics",
-      title: "From Dispatch to Delivery, Visualized",
-      description: "A two-part sequence of how MW freight moves: a live route, a digital scan of the trailer, customs-ready paperwork, and a clean arrival.",
-      part1: "Part 1 — Route & Scan",
-      part2: "Part 2 — Clear & Arrive",
-      playAll: "Play full sequence",
-      caption1: "The truck dissolves into a live GPS route, then a scanner builds the cargo, trailer and cab.",
-      caption2: "The wireframe trailer clears the checkpoint, the load is approved, and the unit comes to a smooth halt.",
-      error: "This video could not be played in this browser.",
-    },
     ops: {
       eyebrow: "How We Operate",
       title: "Compliance You Can See",
