@@ -11,7 +11,7 @@ export const fr = {
   },
   chat: {
     title: "Assistant MW",
-    subtitle: "Soumissions · Carrières · Formation · Sécurité",
+    subtitle: "Assistant MW 24/7 · IA Gemini + FAQ instantanée",
     open: "Clavardez avec nous",
     greeting: "Bonjour! Je suis l'assistant MW Transport. Demandez-moi tout — soumissions, couverture, carrières, formation ou sécurité.",
     quick: ["Obtenir une soumission", "Postuler comme chauffeur", "Programme de formation hivernale", "Parler à la répartition"],

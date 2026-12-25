@@ -51,7 +51,8 @@ export const IMAGES = {
   aiConvoy: "/images/ai-convoy.jpg",
 };
 
-export const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
+export const BACKEND_URL = String(process.env.REACT_APP_BACKEND_URL || "").trim().replace(/\/+$/, "");
+export const API = `${BACKEND_URL}/api`;
 
 export const NAV_LINKS = [
   { to: "/", key: "home" },
