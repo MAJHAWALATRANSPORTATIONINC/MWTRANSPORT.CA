@@ -13,14 +13,14 @@ export default function MobileCTA() {
       <a
         href={SITE.phoneHref}
         data-testid="mobile-call-dispatch-btn"
-        className="font-condensed flex items-center justify-center gap-2 bg-[#0B132B]/80 py-4 text-sm font-bold uppercase tracking-wider text-white"
+        className="font-condensed flex items-center justify-center gap-2 bg-[#0B132B] px-2 py-4 text-xs font-bold uppercase tracking-wide text-white"
       >
         <Phone size={16} className="text-orange-500" /> {d.mobileCta.call}
       </a>
       <Link
         to="/quote"
         data-testid="mobile-request-quote-btn"
-        className="font-condensed flex items-center justify-center bg-orange-600 py-4 text-sm font-bold uppercase tracking-wider text-white"
+        className="font-condensed flex items-center justify-center bg-orange-600 px-2 py-4 text-xs font-bold uppercase tracking-wide text-white"
       >
         {d.mobileCta.quote}
       </Link>

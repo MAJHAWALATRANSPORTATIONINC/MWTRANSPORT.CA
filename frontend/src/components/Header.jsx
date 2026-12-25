@@ -7,14 +7,14 @@ import { useLang, LangToggle } from "@/i18n";
 
 const Logo = () => (
   <Link to="/" className="flex items-center gap-3" data-testid="header-logo">
-    <span className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-lg bg-white p-0.5 shadow-lg shadow-black/40 ring-1 ring-orange-600/50">
+    <span className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-lg bg-white p-0.5 shadow-lg shadow-black/40 ring-1 ring-orange-600/50 sm:h-14 sm:w-14">
       <img src={SITE.logo} alt="Majha Wala Transportation Inc. logo" className="h-full w-full object-contain" />
     </span>
     <span className="leading-none">
-      <span className="font-condensed block text-2xl font-black uppercase leading-none tracking-wide text-white">
+      <span className="font-condensed block text-lg font-black uppercase leading-none tracking-wide text-white sm:text-2xl">
         MW <span className="text-orange-500">Transport.ca</span>
       </span>
-      <span className="font-mono-accent mt-1 block whitespace-nowrap text-[9px] uppercase tracking-[0.25em] text-slate-400">
+      <span className="font-mono-accent mt-1 hidden whitespace-nowrap text-[9px] uppercase tracking-[0.25em] text-slate-400 sm:block">
         Majha Wala Transportation Inc.
       </span>
     </span>
@@ -27,7 +27,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50" data-testid="site-header">
-      <div className="hidden border-b border-slate-800/80 bg-[#080E1F]/80 md:block">
+      <div className="hidden border-b border-slate-800/80 bg-[#080E1F] md:block">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-1.5">
           <p className="font-mono-accent text-[10px] uppercase tracking-[0.25em] text-slate-400" data-testid="header-trust-strip">
             {d.header.trust}
@@ -40,17 +40,17 @@ export default function Header() {
         </div>
       </div>
 
-      <div className="border-b border-slate-800/80 bg-[#0B132B]/85 backdrop-blur-xl">
+      <div className="border-b border-slate-800/80 bg-[#0B132B] backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <Logo />
-          <nav className="hidden items-center gap-6 xl:gap-7 lg:flex" data-testid="desktop-nav">
+          <nav className="hidden items-center gap-3 xl:gap-5 lg:flex" data-testid="desktop-nav">
             {NAV_LINKS.map((l) => (
               <NavLink
                 key={l.to}
                 to={l.to}
                 data-testid={`nav-${l.key}`}
                 className={({ isActive }) =>
-                  `font-condensed whitespace-nowrap text-sm font-semibold uppercase tracking-[0.12em] transition-colors ${
+                  `font-condensed whitespace-nowrap text-xs font-semibold uppercase tracking-[0.1em] xl:text-sm xl:tracking-[0.12em] transition-colors ${
                     isActive ? "text-orange-500" : "text-slate-300 hover:text-white"
                   }`
                 }
@@ -59,19 +59,19 @@ export default function Header() {
               </NavLink>
             ))}
           </nav>
-          <div className="hidden items-center gap-3 lg:flex">
+          <div className="hidden items-center gap-2 lg:flex">
             <LangToggle />
             <a
               href={SITE.phoneHref}
               data-testid="header-call-dispatch-btn"
-              className="font-condensed flex items-center gap-2 whitespace-nowrap rounded-md border border-slate-600 px-4 py-2.5 text-sm font-bold uppercase tracking-wider text-white transition-colors hover:border-orange-500 hover:text-orange-400"
+              className="font-condensed flex items-center gap-2 whitespace-nowrap rounded-md border border-slate-600 px-3 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:border-orange-500 hover:text-orange-400 xl:px-4 xl:text-sm"
             >
               <Phone size={15} /> {d.header.call}
             </a>
             <Link
               to="/quote"
               data-testid="header-request-quote-btn"
-              className="font-condensed whitespace-nowrap rounded-md bg-orange-600 px-5 py-2.5 text-sm font-bold uppercase tracking-wider text-white shadow-lg shadow-orange-900/40 transition-all hover:-translate-y-0.5 hover:bg-orange-500"
+              className="font-condensed whitespace-nowrap rounded-md bg-orange-600 px-3 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-lg shadow-orange-900/40 transition-all hover:-translate-y-0.5 hover:bg-orange-500 xl:px-5 xl:text-sm"
             >
               {d.header.quote}
             </Link>

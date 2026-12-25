@@ -62,8 +62,8 @@ const TOPICS = [
       "courriel",
     ],
     reply: {
-      en: "Dispatch is on duty 24/7. Call (269) 325-1241 or the Ontario line at (647) 375-6899. Email dispatch@mwtransport.ca for quotes and loads, Acc@mwtransport.ca for accounting, Tj@mwtransport.ca, safety@mwtransport.ca for compliance, hr@mwtransport.ca for careers, or info@mwtransport.ca. You can also use /contact.",
-      fr: "La répartition est en service 24/7. Appelez le (269) 325-1241 ou la ligne Ontario au (647) 375-6899. Écrivez à dispatch@mwtransport.ca pour les soumissions et chargements, Acc@mwtransport.ca pour la comptabilité, Tj@mwtransport.ca, safety@mwtransport.ca pour la conformité, hr@mwtransport.ca pour les carrières, ou info@mwtransport.ca. Vous pouvez aussi utiliser /contact.",
+      en: "Dispatch is on duty 24/7. Call (269) 325-1241 or the Ontario line at (647) 375-6899. Email dispatch@mwtransport.ca for quotes and loads, accounts@mwtransport.ca for remittances and invoice copies, Acc@mwtransport.ca for Interac e-Transfer, Tj@mwtransport.ca, safety@mwtransport.ca for compliance, hr@mwtransport.ca for careers, or info@mwtransport.ca. You can also use /contact.",
+      fr: "La répartition est en service 24/7. Appelez le (269) 325-1241 ou la ligne Ontario au (647) 375-6899. Écrivez à dispatch@mwtransport.ca pour les soumissions et chargements, accounts@mwtransport.ca pour les remises et copies de facture, Acc@mwtransport.ca pour le virement Interac, Tj@mwtransport.ca, safety@mwtransport.ca pour la conformité, hr@mwtransport.ca pour les carrières, ou info@mwtransport.ca. Vous pouvez aussi utiliser /contact.",
     },
   },
   {
@@ -183,8 +183,8 @@ const TOPICS = [
       "adresse",
     ],
     reply: {
-      en: "Head office is in Edmonton, AB. The Ontario office is in Vaughan, ON, and we also operate in Winnipeg, MB. The Caledon yard is at 12151 Airport Rd, Caledon, ON L7C 2X3. Majha Wala Transportation has been serving customers since 2020.",
-      fr: "Le siège social est à Edmonton, AB. Le bureau de l'Ontario est à Vaughan, ON, et nous opérons aussi à Winnipeg, MB. La cour de Caledon est au 12151 Airport Rd, Caledon, ON L7C 2X3. Majha Wala Transportation sert ses clients depuis 2020.",
+      en: "Head office is Unit 401, 2624 Mill Woods Road East NW, Edmonton, AB T6L 5K7. Ontario terminals are 1139 Albion Vaughan Rd, Vaughan, ON L0J 1C0 and 12151 Airport Rd, Caledon, ON L7C 2X3. We also operate in Winnipeg, MB. Majha Wala Transportation has been serving customers since 2020.",
+      fr: "Le siège social est au Unit 401, 2624 Mill Woods Road East NW, Edmonton, AB T6L 5K7. Les terminaux de l'Ontario sont au 1139 Albion Vaughan Rd, Vaughan, ON L0J 1C0 et au 12151 Airport Rd, Caledon, ON L7C 2X3. Nous opérons aussi à Winnipeg, MB. Majha Wala Transportation sert ses clients depuis 2020.",
     },
   },
   {
@@ -219,16 +219,58 @@ const TOPICS = [
       fr: "MW Transport offre le fourgon sec, la plateforme et le surdimensionné (permis/escortes), le réfrigéré, ainsi que les châssis et conteneurs. Nous couvrons le Canada d'un océan à l'autre et les voies inter-États aux USA, y compris le fret transfrontalier Canada–USA, avec capacité dédiée et spot, répartition 24/7 et suivi satellite sur chaque chargement.",
     },
   },
+  {
+    id: "payments",
+    keywords: [
+      "pay",
+      "payment",
+      "payments",
+      "invoice",
+      "invoices",
+      "billing",
+      "interac",
+      "e-transfer",
+      "etransfer",
+      "eft",
+      "direct deposit",
+      "ach",
+      "wire",
+      "credit card",
+      "visa",
+      "mastercard",
+      "amex",
+      "cheque",
+      "check",
+      "net 15",
+      "net 30",
+      "net 60",
+      "cad",
+      "usd",
+      "remittance",
+      "accounts",
+      "paiement",
+      "facture",
+      "factures",
+      "virement",
+      "depot direct",
+      "carte de credit",
+      "cheque",
+    ],
+    reply: {
+      en: "We accept 5 payment methods: Interac e-Transfer (CAD) to Acc@mwtransport.ca; Canadian EFT / Direct Deposit (CAD) via RBC Canada; ACH and wire transfers (USD) for US brokers and shippers; credit card (Visa / Mastercard / Amex) with a 3% Credit Card Fee if payment is made using Credit Cards; and company cheque (CAD & USD) payable to Majha Wala Transportation Inc., mailed to Unit 401, 2624 Mill Woods Road East NW, Edmonton, AB T6L 5K7, Canada. Invoices are in CAD or USD. Terms are Net 15, Net 30 (standard broker default), Net 60 (select accounts), and Due on Receipt (select local/service loads). Cross-border Canada–US freight is generally 0% tax-exempt; local Ontario pickup and delivery carries 13% HST where applicable. Remittances, invoice copies and EFT/ACH setup: accounts@mwtransport.ca. Bank account, transit and routing numbers are printed on the invoice or sent on request — they are never published on the website. Details: /pay.",
+      fr: "Nous acceptons 5 modes de paiement : virement Interac (CAD) vers Acc@mwtransport.ca; TEF canadien / dépôt direct (CAD) via RBC Canada; ACH et virements (USD) pour les courtiers et expéditeurs américains; carte de crédit (Visa / Mastercard / Amex) avec des frais de 3 % si le paiement est fait par carte de crédit; et chèque d'entreprise (CAD et USD) payable à Majha Wala Transportation Inc., posté au Unit 401, 2624 Mill Woods Road East NW, Edmonton, AB T6L 5K7, Canada. Les factures sont en CAD ou USD. Modalités : Net 15, Net 30 (défaut courtier), Net 60 (comptes sélectionnés) et payable sur réception (certains chargements locaux/services). Le fret transfrontalier Canada–USA est généralement exonéré à 0 %; la cueillette et livraison locales en Ontario comportent la TVH de 13 % le cas échéant. Remises, copies de facture et configuration TEF/ACH : accounts@mwtransport.ca. Les numéros de compte, de transit et d'acheminement sont imprimés sur la facture ou envoyés sur demande — ils ne sont jamais publiés sur le site. Détails : /pay.",
+    },
+  },
 ];
 
 const GREETING_REPLY = {
-  en: "Hi! I'm the MW Transport assistant. I can help with services, authority and insurance, offices, quotes, careers, winter training, and safety rules. What would you like to know?",
-  fr: "Bonjour! Je suis l'assistant MW Transport. Je peux vous aider avec les services, l'autorité et l'assurance, les bureaux, les soumissions, les carrières, la formation hivernale et les règles de sécurité. Que voulez-vous savoir?",
+  en: "Hi! I'm the MW Transport assistant. I can help with services, authority and insurance, offices, quotes, payment options, careers, winter training, and safety rules. What would you like to know?",
+  fr: "Bonjour! Je suis l'assistant MW Transport. Je peux vous aider avec les services, l'autorité et l'assurance, les bureaux, les soumissions, les options de paiement, les carrières, la formation hivernale et les règles de sécurité. Que voulez-vous savoir?",
 };
 
 const FALLBACK_REPLY = {
-  en: "I can help with MW Transport services, USDOT/MC authority, offices and the Caledon yard, quotes, careers, winter training, and safety rules. Try asking about a freight quote (/quote), applying as a driver (/careers), or calling dispatch 24/7 at (269) 325-1241.",
-  fr: "Je peux vous aider avec les services MW Transport, l'autorité USDOT/MC, les bureaux et la cour de Caledon, les soumissions, les carrières, la formation hivernale et les règles de sécurité. Demandez une soumission (/quote), une candidature chauffeur (/careers), ou appelez la répartition 24/7 au (269) 325-1241.",
+  en: "I can help with MW Transport services, USDOT/MC authority, offices and terminals, quotes, payment options (/pay), careers, winter training, and safety rules. Try asking about a freight quote (/quote), how to pay an invoice, applying as a driver (/careers), or calling dispatch 24/7 at (269) 325-1241.",
+  fr: "Je peux vous aider avec les services MW Transport, l'autorité USDOT/MC, les bureaux et terminaux, les soumissions, les options de paiement (/pay), les carrières, la formation hivernale et les règles de sécurité. Demandez une soumission (/quote), comment payer une facture, une candidature chauffeur (/careers), ou appelez la répartition 24/7 au (269) 325-1241.",
 };
 
 const scoreTopic = (text, topic) => {

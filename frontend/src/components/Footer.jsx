@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin, ShieldCheck, FileDown } from "lucide-react";
-import { SITE, API } from "@/data/site";
+import { SITE } from "@/data/site";
 import { useLang } from "@/i18n";
 
 export default function Footer() {
@@ -65,7 +65,7 @@ export default function Footer() {
             ))}
             <li>
               <a
-                href={`${API}/carrier-packet`}
+                href={`mailto:${SITE.email}?subject=${encodeURIComponent(d.packet.mailSubject)}`}
                 className="flex items-center gap-2 transition-colors hover:text-orange-400"
                 data-testid="footer-carrier-packet-link"
               >
@@ -97,7 +97,8 @@ export default function Footer() {
               <Mail size={16} className="mt-0.5 shrink-0 text-orange-500" />
               <span className="space-y-1">
                 <a href={`mailto:${SITE.email}`} className="block transition-colors hover:text-white" data-testid="footer-email-dispatch">{d.footer.dispatch} — {SITE.email}</a>
-                <a href={`mailto:${SITE.accountsEmail}`} className="block transition-colors hover:text-white" data-testid="footer-email-accounts">{d.footer.accounts} — {SITE.accountsEmail}</a>
+                <a href={`mailto:${SITE.remittanceEmail}`} className="block transition-colors hover:text-white" data-testid="footer-email-accounts">{d.footer.accounts} — {SITE.remittanceEmail}</a>
+                <a href={`mailto:${SITE.accountsEmail}`} className="block transition-colors hover:text-white" data-testid="footer-email-etransfer">{d.footer.etransfer} — {SITE.accountsEmail}</a>
                 <a href={`mailto:${SITE.executiveEmail}`} className="block transition-colors hover:text-white" data-testid="footer-email-executive">{d.footer.executive} — {SITE.executiveEmail}</a>
               </span>
             </li>

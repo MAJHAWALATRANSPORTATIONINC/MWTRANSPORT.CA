@@ -74,14 +74,14 @@ export default function ChatWidget() {
         onClick={() => setOpen((o) => !o)}
         data-testid="chat-open-btn"
         aria-label={t.open}
-        className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-orange-600 text-white shadow-[0_8px_30px_rgba(249,115,22,0.45)] transition-all hover:scale-105 hover:bg-orange-500"
+        className="fixed bottom-20 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-orange-600 text-white shadow-[0_8px_30px_rgba(249,115,22,0.45)] transition-all hover:scale-105 hover:bg-orange-500 md:bottom-5"
       >
         {open ? <X size={22} /> : <MessageCircle size={22} />}
       </button>
 
       {open && (
         <div
-          className="fixed bottom-[84px] right-5 z-50 flex h-[540px] w-[calc(100vw-40px)] max-w-sm flex-col overflow-hidden rounded-xl border border-slate-700 bg-[#0B132B] shadow-2xl"
+          className="fixed bottom-[148px] right-5 z-50 flex h-[min(540px,calc(100vh-180px))] w-[calc(100vw-40px)] max-w-sm flex-col overflow-hidden rounded-xl border border-slate-700 bg-[#0B132B] shadow-2xl md:bottom-[84px] md:h-[540px]"
           data-testid="chat-panel"
         >
           <div className="flex items-center gap-3 border-b border-slate-800 bg-[#111827] px-4 py-3">
