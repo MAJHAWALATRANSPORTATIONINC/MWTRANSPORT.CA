@@ -1,0 +1,131 @@
+import { useEffect, useRef, useState } from "react";
+import axios from "axios";
+import { MessageCircle, X, Send, Loader2 } from "lucide-react";
+import { API, SITE } from "@/data/site";
+import { useLang } from "@/i18n";
+
+export default function ChatWidget() {
+  const { d } = useLang();
+  const t = d.chat;
+  const [open, setOpen] = useState(false);
+  const [messages, setMessages] = useState([]);
+  const [text, setText] = useState("");
+  const [busy, setBusy] = useState(false);
+  const listRef = useRef(null);
+  const sessionRef = useRef(null);
+  if (!sessionRef.current) {
+    sessionRef.current = localStorage.getItem("mw_chat_session") || `s-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+    localStorage.setItem("mw_chat_session", sessionRef.current);
+  }
+
+  useEffect(() => {
+    if (open && messages.length === 0) {
+      setMessages([{ role: "assistant", content: t.greeting }]);
+    }
+  }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
+  }, [messages, busy]);
+
+  const send = async (content) => {
+    const msg = (content ?? text).trim();
+    if (!msg || busy) return;
+    setText("");
+    setMessages((m) => [...m, { role: "user", content: msg }]);
+    setBusy(true);
+    try {
+      const { data } = await axios.post(`${API}/chat`, { session_id: sessionRef.current, message: msg });
+      const clean = data.reply.replace(/\*\*(.+?)\*\*/g, "$1").replace(/^#{1,4}\s*/gm, "").replace(/^---$/gm, "").trim();
+      setMessages((m) => [...m, { role: "assistant", content: clean }]);
+    } catch {
+      setMessages((m) => [...m, { role: "assistant", content: t.error }]);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <>
+      <button
+        onClick={() => setOpen((o) => !o)}
+        data-testid="chat-open-btn"
+        aria-label={t.open}
+        className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-orange-600 text-white shadow-[0_8px_30px_rgba(249,115,22,0.45)] transition-all hover:scale-105 hover:bg-orange-500"
+      >
+        {open ? <X size={22} /> : <MessageCircle size={22} />}
+      </button>
+
+      {open && (
+        <div
+          className="fixed bottom-[84px] right-5 z-50 flex h-[540px] w-[calc(100vw-40px)] max-w-sm flex-col overflow-hidden rounded-xl border border-slate-700 bg-[#0B132B] shadow-2xl"
+          data-testid="chat-panel"
+        >
+          <div className="flex items-center gap-3 border-b border-slate-800 bg-[#111827] px-4 py-3">
+            <img src={SITE.logo} alt="" className="h-9 w-9 rounded-md" />
+            <div>
+              <p className="font-condensed text-sm font-bold uppercase tracking-wider text-white">{t.title}</p>
+              <p className="text-[11px] text-slate-400">{t.subtitle}</p>
+            </div>
+          </div>
+
+          <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4" data-testid="chat-messages">
+            {messages.map((m, i) => (
+              <div key={i} className={m.role === "user" ? "text-right" : "text-left"}>
+                <span className={`inline-block max-w-[85%] whitespace-pre-wrap rounded-lg px-3.5 py-2.5 text-sm leading-relaxed ${
+                  m.role === "user" ? "bg-orange-600 text-white" : "border border-slate-800 bg-[#0E1730] text-slate-200"
+                }`}>
+                  {m.content}
+                </span>
+              </div>
+            ))}
+            {busy && (
+              <div className="text-left" data-testid="chat-typing">
+                <span className="inline-flex items-center gap-2 rounded-lg border border-slate-800 bg-[#0E1730] px-3.5 py-2.5 text-sm text-slate-400">
+                  <Loader2 size={14} className="animate-spin" /> {t.typing}
+                </span>
+              </div>
+            )}
+          </div>
+
+          {messages.length <= 1 && (
+            <div className="flex flex-wrap gap-2 px-4 pb-2">
+              {t.quick.map((q, i) => (
+                <button
+                  key={q}
+                  onClick={() => send(q)}
+                  data-testid={`chat-quick-${i}`}
+                  className="rounded-full border border-orange-900/60 px-3 py-1.5 text-xs font-semibold text-orange-400 transition-colors hover:bg-orange-600 hover:text-white"
+                >
+                  {q}
+                </button>
+              ))}
+            </div>
+          )}
+
+          <form
+            onSubmit={(e) => { e.preventDefault(); send(); }}
+            className="flex items-center gap-2 border-t border-slate-800 bg-[#111827] px-3 py-3"
+          >
+            <input
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              placeholder={t.placeholder}
+              data-testid="chat-input"
+              className="mw-input flex-1 !py-2.5 text-sm"
+            />
+            <button
+              type="submit"
+              disabled={busy || !text.trim()}
+              data-testid="chat-send-btn"
+              aria-label={t.send}
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-orange-600 text-white transition-colors hover:bg-orange-500 disabled:opacity-50"
+            >
+              <Send size={16} />
+            </button>
+          </form>
+        </div>
+      )}
+    </>
+  );
+}

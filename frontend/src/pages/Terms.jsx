@@ -1,0 +1,68 @@
+import { Link } from "react-router-dom";
+import { Reveal } from "@/components/Reveal";
+import { SITE } from "@/data/site";
+import { useLang } from "@/i18n";
+
+const Blocks = ({ blocks }) => (
+  <div className="mt-5 space-y-4 text-sm leading-relaxed text-slate-400 sm:text-base">
+    {blocks.map((b, i) =>
+      b.t === "ul" ? (
+        <ul key={i} className="list-disc space-y-2 pl-6">
+          {b.items.map((item) => <li key={item}>{item}</li>)}
+        </ul>
+      ) : (
+        <p key={i}>{b.text}</p>
+      ),
+    )}
+  </div>
+);
+
+export default function Terms() {
+  const { d } = useLang();
+  const p = d.termsPage;
+
+  return (
+    <div data-testid="terms-page">
+      <section className="border-b border-slate-800 bg-[#0E1730]/80">
+        <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:py-24">
+          <p className="font-mono-accent text-xs font-semibold uppercase tracking-[0.3em] text-orange-500">{p.eyebrow}</p>
+          <h1 className="font-condensed mt-4 text-4xl font-black uppercase leading-[0.95] text-white sm:text-5xl">{p.title}</h1>
+          <p className="mt-5 text-sm text-slate-400">
+            {SITE.name} · USDOT {SITE.usdot} · MC {SITE.mc} · {SITE.address}
+          </p>
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-4xl px-4 pb-24 sm:px-6">
+        <nav className="grid gap-2 border-b border-slate-800/70 py-10 sm:grid-cols-2" data-testid="terms-toc">
+          {p.sections.map((s, i) => (
+            <a
+              key={s.title}
+              href={`#term-${i + 1}`}
+              data-testid={`terms-toc-link-${i + 1}`}
+              className="group flex items-baseline gap-3 rounded-md px-3 py-2 text-sm text-slate-400 transition-colors hover:bg-[#111827] hover:text-white"
+            >
+              <span className="font-mono-accent text-xs text-orange-600">{String(i + 1).padStart(2, "0")}</span>
+              <span className="font-condensed font-semibold uppercase tracking-wide group-hover:text-orange-400">{s.title}</span>
+            </a>
+          ))}
+        </nav>
+        {p.sections.map((s, i) => (
+          <Reveal key={s.title} className="border-b border-slate-800/70 py-10">
+            <h2 id={`term-${i + 1}`} className="font-condensed flex scroll-mt-32 items-baseline gap-4 text-2xl font-extrabold uppercase tracking-wide text-white sm:text-3xl">
+              <span className="font-mono-accent text-sm text-orange-600">{String(i + 1).padStart(2, "0")}</span> {s.title}
+            </h2>
+            <Blocks blocks={s.blocks} />
+            {i === p.sections.length - 1 && (
+              <p className="mt-4 text-xs text-slate-500">
+                <Link to="/privacy" className="text-orange-400 hover:underline" data-testid="terms-privacy-link">
+                  {p.privacyLink}
+                </Link>
+              </p>
+            )}
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  );
+}
