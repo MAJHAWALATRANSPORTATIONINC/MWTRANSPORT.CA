@@ -8,7 +8,7 @@ The frontend is a Create React App (CRACO) site for Majha Wala Transportation In
 
 - `frontend/` — React static site
   - `frontend/package.json` — dependencies and scripts
-  - `frontend/public/` — static assets, SEO files, images, intro videos, the checkpoint shipper reel, and smart-logistics showcase media
+  - `frontend/public/` — static assets, SEO files, images, intro videos, the combined fleet and checkpoint shipper reel, and smart-logistics showcase media
   - `frontend/src/` — React pages, components, i18n, and site data
   - `frontend/src/data/faqAssistant.js` — bilingual keyword FAQ used when the chat API is unavailable
 - `backend/` — Gemini chat API
