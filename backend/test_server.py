@@ -102,6 +102,13 @@ def test_chat_returns_reply(client: TestClient, mock_gemini: type[DummyAsyncClie
     assert messages[0]["role"] == "system"
     assert "MW Assistant" in messages[0]["content"]
     assert "powered by Grok" not in messages[0]["content"]
+    system = messages[0]["content"]
+    assert "Interac e-Transfer" in system
+    assert "Net 30" in system
+    assert "3% Credit Card Fee" in system
+    assert "accounts@mwtransport.ca" in system
+    assert "Acc@mwtransport.ca" in system
+    assert "routing number" in system.lower() or "routing" in system.lower()
     assert messages[-1] == {"role": "user", "content": "What is your USDOT?"}
 
 
@@ -190,6 +197,20 @@ def test_upstream_failure(client: TestClient, mock_gemini: type[DummyAsyncClient
     response = client.post("/api/chat", json={"session_id": "s-up", "message": "Hello"})
     assert response.status_code == 502
     assert response.json() == {"detail": "Assistant unavailable right now"}
+
+
+def test_system_prompt_keeps_bank_numbers_private() -> None:
+    prompt = server.CHAT_SYSTEM.lower()
+    assert "never share raw bank account" in prompt
+    assert "interac e-transfer" in prompt
+    assert "ach and wire" in prompt
+    assert "net 15" in prompt
+    assert "net 60" in prompt
+    assert "3% credit card fee" in prompt
+    # Public identifiers only — no transit/account/routing digit strings.
+    assert "transit number:" not in prompt
+    assert "account number:" not in prompt
+    assert "routing number:" not in prompt
 
 
 def test_chat_validation(client: TestClient) -> None:

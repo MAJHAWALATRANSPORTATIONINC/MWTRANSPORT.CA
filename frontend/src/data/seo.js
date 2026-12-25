@@ -29,6 +29,11 @@ export const SEO = {
     description: "Reach MW Transport dispatch 24/7: (269) 325-1241 or (647) 375-6899 · dispatch@mwtransport.ca. Terminals in Edmonton AB and Vaughan ON.",
     path: "/contact",
   },
+  pay: {
+    title: "Payment Options | CAD & USD Invoices — MWtransport.ca",
+    description: "Pay Majha Wala Transportation invoices by Interac e-Transfer, Canadian EFT, ACH/wire, credit card, or company cheque. CAD and USD billing. Net 15/30/60.",
+    path: "/pay",
+  },
   careers: {
     title: "Truck Driver Careers | Cross-Border & Oversize — MWtransport.ca",
     description: "Drive for a safety-first carrier: modern equipment, fair on-time pay, cross-border and oversize miles across Canada and the USA. Apply in minutes.",

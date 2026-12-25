@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Compass, Handshake, Gauge } from "lucide-react";
 import PageHero from "@/components/PageHero";
-import IntroVideo from "@/components/IntroVideo";
+import DualVideoShowcase from "@/components/DualVideoShowcase";
 import LogisticsShowcase from "@/components/LogisticsShowcase";
 import BrokerTrust from "@/components/BrokerTrust";
 import { Reveal, SectionHeading } from "@/components/Reveal";
@@ -51,7 +51,7 @@ export default function About() {
       </section>
 
       <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:pb-28">
-        <IntroVideo content={p.video} />
+        <DualVideoShowcase content={d.home.video} />
       </section>
 
       <section className="border-y border-slate-800 bg-[#080E1F]/80" data-testid="about-logistics-showcase">

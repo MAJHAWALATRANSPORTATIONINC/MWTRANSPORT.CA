@@ -23,6 +23,7 @@ USDOT 4163476 · MC 1600290 · $750,000 BIPD liability insurance · FMCSA-compli
 - /about — company story and ownership
 - /quote — freight quote request form
 - /contact — phone, emails, terminal addresses and maps
+- /pay — CAD and USD payment options (Interac e-Transfer, EFT, ACH/wire, credit card, cheque). Bank account, transit and routing numbers are never published; they appear on the invoice or are sent from accounts@mwtransport.ca.
 - /careers — driver opportunities and application
 - /terms — terms & conditions of carriage
 - /privacy — privacy policy

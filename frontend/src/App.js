@@ -13,6 +13,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ChatWidget from "@/components/ChatWidget";
 import MobileCTA from "@/components/MobileCTA";
+import ShipperReach from "@/components/ShipperReach";
 import Home from "@/pages/Home";
 import Services from "@/pages/Services";
 import Safety from "@/pages/Safety";
@@ -100,6 +101,7 @@ function App() {
           <RouteSeo />
           <div className="App mw-grain min-h-screen text-slate-200" data-testid="app-shell">
             <Header />
+            <ShipperReach compact />
             <main>
               <AppRoutes />
             </main>

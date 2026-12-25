@@ -12,20 +12,57 @@ export const SITE = {
   infoEmail: "info@mwtransport.ca",
   safetyEmail: "safety@mwtransport.ca",
   hrEmail: "hr@mwtransport.ca",
+  remittanceEmail: "accounts@mwtransport.ca",
+  accountsEmail: "Acc@mwtransport.ca",
+  executiveEmail: "Tj@mwtransport.ca",
+  chequePayee: "Majha Wala Transportation Inc.",
+  chequeAddress: "Unit 401, 2624 Mill Woods Road East NW, Edmonton, AB T6L 5K7, Canada",
   yard: {
     name: "Caledon Yard",
     address: "12151 Airport Rd, Caledon, ON L7C 2X3",
     mapsUrl: "https://maps.app.goo.gl/ki2oo7qihcKa3t1V9",
     embedUrl: "https://www.google.com/maps?q=12151+Airport+Rd,+Caledon,+ON+L7C+2X3,+Canada&output=embed",
   },
-  accountsEmail: "Acc@mwtransport.ca",
-  executiveEmail: "Tj@mwtransport.ca",
   address: "Unit 401, 2624 Mill Woods Road East NW, Edmonton, AB T6L 5K7, Canada",
   addressShort: "Edmonton, Alberta, Canada",
   insurance: "$750,000 BIPD Liability Insurance",
   fleet: "Dry Van & Flatbed Fleet",
   logo: "/images/logo-trimmed.png",
 };
+
+export const TERMINALS = [
+  {
+    id: "edmonton",
+    name: "Edmonton AB HQ",
+    address: "Unit 401, 2624 Mill Woods Road East NW, Edmonton, AB T6L 5K7",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Unit+401,+2624+Mill+Woods+Road+East+NW,+Edmonton,+AB+T6L+5K7",
+    embedUrl: "https://maps.google.com/maps?q=2624%20Mill%20Woods%20Road%20East%20NW%2C%20Edmonton%2C%20AB%20T6L%205K7&z=13&output=embed",
+  },
+  {
+    id: "vaughan",
+    name: "Vaughan ON",
+    address: "1139 Albion Vaughan Rd, Vaughan, ON L0J 1C0",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=1139+Albion+Vaughan+Rd,+Vaughan,+ON+L0J+1C0",
+    embedUrl: "https://maps.google.com/maps?q=1139%20Albion%20Vaughan%20Rd%2C%20Vaughan%2C%20ON%20L0J%201C0&z=13&output=embed",
+  },
+  {
+    id: "caledon",
+    name: "Caledon ON",
+    address: "12151 Airport Rd, Caledon, ON L7C 2X3",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=12151+Airport+Rd,+Caledon,+ON+L7C+2X3",
+    embedUrl: "https://www.google.com/maps?q=12151+Airport+Rd,+Caledon,+ON+L7C+2X3,+Canada&output=embed",
+  },
+];
+
+export const DEPARTMENTS = [
+  { id: "dispatch", email: SITE.email, key: "dispatch" },
+  { id: "accounts", email: SITE.remittanceEmail, key: "accounts" },
+  { id: "etransfer", email: SITE.accountsEmail, key: "etransfer" },
+  { id: "management", email: SITE.executiveEmail, key: "management" },
+  { id: "safety", email: SITE.safetyEmail, key: "safety" },
+  { id: "hr", email: SITE.hrEmail, key: "hr" },
+  { id: "general", email: SITE.infoEmail, key: "general" },
+];
 
 export const IMAGES = {
   hero: "https://images.unsplash.com/photo-1592805144716-feeccccef5ac?crop=entropy&cs=srgb&fm=jpg&q=85",
@@ -49,6 +86,7 @@ export const IMAGES = {
   aiReefer: "/images/ai-reefer.jpg",
   aiChassis: "/images/ai-chassis.jpg",
   aiConvoy: "/images/ai-convoy.jpg",
+  promoPoster: "/images/mw-promo-poster.jpg",
 };
 
 export const BACKEND_URL = String(process.env.REACT_APP_BACKEND_URL || "").trim().replace(/\/+$/, "");
@@ -61,5 +99,6 @@ export const NAV_LINKS = [
   { to: "/training", key: "training" },
   { to: "/about", key: "about" },
   { to: "/careers", key: "careers" },
+  { to: "/pay", key: "pay" },
   { to: "/contact", key: "contact" },
 ];

@@ -1,13 +1,25 @@
 import { useState } from "react";
 import axios from "axios";
-import { CheckCircle2, Loader2, Phone, Mail, MapPin, Users, ShieldAlert, Briefcase, CreditCard } from "lucide-react";
-import { toast } from "sonner";
+import { CheckCircle2, Loader2, Phone, Mail, Users, ShieldAlert, Briefcase, CreditCard } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import CarrierPacket from "@/components/CarrierPacket";
+import FormFallback from "@/components/FormFallback";
+import TerminalCards from "@/components/TerminalCards";
 import { Field } from "@/components/FormField";
 import { Reveal } from "@/components/Reveal";
-import { SITE, IMAGES, API } from "@/data/site";
+import { SITE, IMAGES, API, BACKEND_URL } from "@/data/site";
+import { buildMailto, launchMailto } from "@/lib/copy";
 import { useLang } from "@/i18n";
+
+const contactSummary = (form, labels) =>
+  [
+    `${labels.name}: ${form.name}`,
+    `${labels.company}: ${form.company || "—"}`,
+    `${labels.phone}: ${form.phone || "—"}`,
+    `${labels.email}: ${form.email}`,
+    `${labels.subject}: ${form.subject}`,
+    `${labels.message}: ${form.message}`,
+  ].join("\n");
 
 export default function Contact() {
   const { d } = useLang();
@@ -16,6 +28,7 @@ export default function Contact() {
   const [form, setForm] = useState(EMPTY);
   const [loading, setLoading] = useState(false);
   const [ref, setRef] = useState(null);
+  const [fallback, setFallback] = useState(null);
 
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
 
@@ -23,21 +36,26 @@ export default function Contact() {
     { icon: Phone, label: p.cards[0], value: SITE.phone, href: SITE.phoneHref, testid: "contact-card-phone" },
     { icon: Phone, label: p.cards[1], value: SITE.phone2, href: SITE.phone2Href, testid: "contact-card-phone2" },
     { icon: Mail, label: p.cards[2], value: SITE.email, href: `mailto:${SITE.email}`, testid: "contact-card-dispatch" },
-    { icon: Mail, label: p.cards[3], value: SITE.accountsEmail, href: `mailto:${SITE.accountsEmail}`, testid: "contact-card-accounts" },
-    { icon: Mail, label: p.cards[4], value: SITE.executiveEmail, href: `mailto:${SITE.executiveEmail}`, testid: "contact-card-executive" },
-    { icon: Mail, label: p.cards[5], value: SITE.infoEmail, href: `mailto:${SITE.infoEmail}`, testid: "contact-card-info" },
-    { icon: ShieldAlert, label: p.cards[6], value: SITE.safetyEmail, href: `mailto:${SITE.safetyEmail}`, testid: "contact-card-safety" },
-    { icon: Briefcase, label: p.cards[7], value: SITE.hrEmail, href: `mailto:${SITE.hrEmail}`, testid: "contact-card-hr" },
+    { icon: Mail, label: p.cards[3], value: SITE.remittanceEmail, href: `mailto:${SITE.remittanceEmail}`, testid: "contact-card-accounts" },
+    { icon: Mail, label: p.cards[4], value: SITE.accountsEmail, href: `mailto:${SITE.accountsEmail}`, testid: "contact-card-etransfer" },
+    { icon: Mail, label: p.cards[5], value: SITE.executiveEmail, href: `mailto:${SITE.executiveEmail}`, testid: "contact-card-executive" },
+    { icon: Mail, label: p.cards[6], value: SITE.infoEmail, href: `mailto:${SITE.infoEmail}`, testid: "contact-card-info" },
+    { icon: ShieldAlert, label: p.cards[7], value: SITE.safetyEmail, href: `mailto:${SITE.safetyEmail}`, testid: "contact-card-safety" },
+    { icon: Briefcase, label: p.cards[8], value: SITE.hrEmail, href: `mailto:${SITE.hrEmail}`, testid: "contact-card-hr" },
   ];
 
   const submit = async (e) => {
     e.preventDefault();
     setLoading(true);
+    const summary = contactSummary(form, p.form);
+    const mailto = buildMailto(SITE.email, form.subject || p.form.mailSubject, summary);
     try {
-      const { data } = await axios.post(`${API}/contact`, form);
-      setRef(data.id);
-    } catch (err) {
-      toast.error(p.form.error);
+      if (!BACKEND_URL) throw new Error("no-backend");
+      const { data } = await axios.post(`${API}/contact`, form, { timeout: 8000 });
+      setRef(data.id || "MW-CONTACT");
+    } catch {
+      setFallback({ summary, mailto });
+      launchMailto(mailto);
     } finally {
       setLoading(false);
     }
@@ -69,31 +87,12 @@ export default function Contact() {
             </div>
           </div>
         </Reveal>
+      </section>
 
-        <div className="mt-10 grid gap-5 lg:grid-cols-3" data-testid="locations-grid">
-          {p.locations.map((loc, i) => (
-            <Reveal key={loc.label} delay={i * 0.1}>
-              <div className="overflow-hidden rounded-lg border border-slate-800 bg-[#111827]" data-testid={`location-${i}`}>
-                <iframe
-                  title={loc.label}
-                  src={loc.map}
-                  className="h-64 w-full grayscale-[35%] invert-[92%] hue-rotate-180"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                />
-                <div className="flex items-start gap-3 p-6">
-                  <MapPin size={20} className="mt-0.5 shrink-0 text-orange-500" />
-                  <div>
-                    <p className="font-mono-accent text-[10px] uppercase tracking-[0.25em] text-orange-500">{loc.label}</p>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-200">{loc.address}</p>
-                  </div>
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
+      <TerminalCards />
 
-        <div className="mt-16 grid gap-10 lg:grid-cols-2">
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
+        <div className="grid gap-10 lg:grid-cols-2">
           <Reveal>
             <div className="flex h-full flex-col gap-6">
               <CarrierPacket />
@@ -109,36 +108,6 @@ export default function Contact() {
           </Reveal>
 
           <Reveal delay={0.12}>
-            <div className="flex h-full flex-col overflow-hidden rounded-lg border border-slate-800" data-testid="yard-block">
-              <iframe
-                title="Majha Wala yard map"
-                src={SITE.yard.embedUrl}
-                className="min-h-[300px] w-full flex-1 border-0"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                data-testid="yard-map"
-              />
-              <div className="flex flex-wrap items-center justify-between gap-4 bg-[#111827] p-5">
-                <div>
-                  <p className="font-mono-accent text-[10px] uppercase tracking-[0.25em] text-orange-500">{p.yard.title}</p>
-                  <p className="mt-1.5 text-sm font-semibold text-white" data-testid="yard-address">{SITE.yard.address}</p>
-                </div>
-                <a
-                  href={SITE.yard.mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-testid="yard-directions-btn"
-                  className="font-condensed rounded-md bg-orange-600 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-orange-500"
-                >
-                  {p.yard.directions}
-                </a>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-
-        <div className="mt-16 max-w-3xl">
-          <Reveal>
             {ref ? (
               <div className="flex h-full flex-col items-center justify-center rounded-lg border border-emerald-900/60 bg-[#0F1D17] p-10 text-center" data-testid="contact-success">
                 <CheckCircle2 size={48} className="text-emerald-500" />
@@ -155,6 +124,15 @@ export default function Contact() {
                   {p.success.another}
                 </button>
               </div>
+            ) : fallback ? (
+              <FormFallback
+                testid="contact-fallback"
+                title={p.fallback.title}
+                text={p.fallback.text}
+                summary={fallback.summary}
+                mailto={fallback.mailto}
+                onReset={() => { setForm(EMPTY); setFallback(null); }}
+              />
             ) : (
               <form onSubmit={submit} className="rounded-lg border border-slate-800 bg-[#111827] p-6 sm:p-8" data-testid="contact-form">
                 <div className="grid gap-5 sm:grid-cols-2">

@@ -5,10 +5,15 @@ import { Truck, Globe2, MapPinned, CalendarClock, Construction, Snowflake, Conta
 import Marquee from "@/components/Marquee";
 import LogoWatermark from "@/components/LogoWatermark";
 import CoverageSection from "@/components/CoverageSection";
-import IntroVideo from "@/components/IntroVideo";
+import DualVideoShowcase from "@/components/DualVideoShowcase";
 import LogisticsShowcase from "@/components/LogisticsShowcase";
 import SmartOpsSection from "@/components/SmartOpsSection";
 import BrokerTrust from "@/components/BrokerTrust";
+import TrustCredentials from "@/components/TrustCredentials";
+import LanesAndSteps from "@/components/LanesAndSteps";
+import PaymentStrip from "@/components/PaymentStrip";
+import TerminalCards from "@/components/TerminalCards";
+import ShipperReach from "@/components/ShipperReach";
 import { Reveal, Eyebrow, SectionHeading } from "@/components/Reveal";
 import { SITE, IMAGES } from "@/data/site";
 import { useLang } from "@/i18n";
@@ -138,6 +143,8 @@ export default function Home() {
     <div data-testid="home-page">
       <Hero />
       <Marquee />
+      <TrustCredentials />
+      <ShipperReach directoryOnly />
 
       <section className="relative overflow-hidden border-b border-slate-800 bg-[#0E1730]/80" data-testid="stats-band">
         <LogoWatermark className="-left-10 top-1/2 w-56 -translate-y-1/2" />
@@ -153,9 +160,11 @@ export default function Home() {
 
       <section className="border-b border-slate-800 bg-[#0E1730]/80" data-testid="home-intro-video">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-24">
-          <IntroVideo content={d.home.video} />
+          <DualVideoShowcase content={d.home.video} />
         </div>
       </section>
+
+      <LanesAndSteps />
 
       <section className="border-b border-slate-800 bg-[#080E1F]/80" data-testid="home-logistics-showcase">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-24">
@@ -168,6 +177,10 @@ export default function Home() {
       <CoverageSection />
 
       <BrokerTrust />
+
+      <PaymentStrip />
+
+      <TerminalCards />
 
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28" data-testid="dual-paths">
         <SectionHeading eyebrow={d.home.dual.eyebrow} title={d.home.dual.title} description={d.home.dual.description} />

@@ -1,36 +1,76 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import axios from "axios";
 import { CheckCircle2, Loader2, Phone, Mail, ShieldCheck } from "lucide-react";
-import { toast } from "sonner";
 import PageHero from "@/components/PageHero";
 import CarrierPacket from "@/components/CarrierPacket";
+import FormFallback from "@/components/FormFallback";
 import { Field } from "@/components/FormField";
 import { Reveal } from "@/components/Reveal";
-import { SITE, IMAGES, API } from "@/data/site";
+import { SITE, IMAGES, API, BACKEND_URL } from "@/data/site";
+import { buildMailto, launchMailto } from "@/lib/copy";
 import { useLang } from "@/i18n";
+
+const quoteSummary = (form, labels) =>
+  [
+    `${labels.name}: ${form.name}`,
+    `${labels.company}: ${form.company || "—"}`,
+    `${labels.phone}: ${form.phone}`,
+    `${labels.email}: ${form.email}`,
+    `${labels.origin}: ${form.origin}`,
+    `${labels.destination}: ${form.destination}`,
+    `${labels.freightType}: ${form.freight_type}`,
+    `${labels.weight}: ${form.weight || "—"}`,
+    `${labels.pickupDate}: ${form.pickup_date || "—"}`,
+    `${labels.requirements}: ${form.special_requirements || "—"}`,
+  ].join("\n");
 
 export default function Quote() {
   const { d } = useLang();
   const p = d.quotePage;
-  const EMPTY = {
-    name: "", company: "", phone: "", email: "", origin: "", destination: "",
-    freight_type: p.form.freightOptions[0], weight: "", pickup_date: "", special_requirements: "",
-  };
+  const [params] = useSearchParams();
+  const EMPTY = useMemo(
+    () => ({
+      name: "",
+      company: "",
+      phone: "",
+      email: "",
+      origin: params.get("origin") || "",
+      destination: params.get("destination") || "",
+      freight_type: p.form.freightOptions.includes(params.get("freight"))
+        ? params.get("freight")
+        : params.get("origin")
+          ? p.form.freightOptions[5] || p.form.freightOptions[0]
+          : p.form.freightOptions[0],
+      weight: "",
+      pickup_date: "",
+      special_requirements: params.get("origin")
+        ? `${p.form.laneNote} ${params.get("origin")} → ${params.get("destination") || ""}`.trim()
+        : "",
+    }),
+    [p.form.freightOptions, p.form.laneNote, params],
+  );
   const [form, setForm] = useState(EMPTY);
   const [loading, setLoading] = useState(false);
   const [ref, setRef] = useState(null);
+  const [fallback, setFallback] = useState(null);
 
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
 
   const submit = async (e) => {
     e.preventDefault();
     setLoading(true);
+    const summary = quoteSummary(form, p.form);
+    const mailto = buildMailto(SITE.email, `${p.form.mailSubject} — ${form.origin} → ${form.destination}`, summary);
     try {
-      const { data } = await axios.post(`${API}/quotes`, form);
-      setRef(data.id);
+      if (!BACKEND_URL) throw new Error("no-backend");
+      const { data } = await axios.post(`${API}/quotes`, form, { timeout: 8000 });
+      setRef(data.id || "MW-QUOTE");
       window.scrollTo({ top: 0, behavior: "smooth" });
-    } catch (err) {
-      toast.error(p.form.error);
+    } catch {
+      setFallback({ summary, mailto });
+      launchMailto(mailto);
+      window.scrollTo({ top: 0, behavior: "smooth" });
     } finally {
       setLoading(false);
     }
@@ -61,6 +101,15 @@ export default function Quote() {
                   {p.success.another}
                 </button>
               </div>
+            ) : fallback ? (
+              <FormFallback
+                testid="quote-fallback"
+                title={p.fallback.title}
+                text={p.fallback.text}
+                summary={fallback.summary}
+                mailto={fallback.mailto}
+                onReset={() => { setForm(EMPTY); setFallback(null); }}
+              />
             ) : (
               <form onSubmit={submit} className="rounded-lg border border-slate-800 bg-[#111827] p-6 sm:p-10" data-testid="quote-form">
                 <div className="grid gap-6 sm:grid-cols-2">
