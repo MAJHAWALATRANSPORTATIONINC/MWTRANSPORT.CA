@@ -1,0 +1,1448 @@
+{
+  "meta": {
+    "programTitle": "Programme de formation professionnelle des chauffeurs MW Transport",
+    "carrier": "Majha Wala Transportation Inc.",
+    "purpose": "Formation chapitre par chapitre avec une vérification des connaissances en fin de chapitre, conçue pour documenter que Majha Wala Transportation forme ses chauffeurs (diligence raisonnable / réduction de la responsabilité). Elle complète, sans les remplacer, les programmes provinciaux de permis (p. ex. MELT de l'Ontario, MELT classe 1 de l'Alberta), la politique de l'entreprise et la réglementation elle-même."
+  },
+  "chapters": [
+    {
+      "number": 1,
+      "id": "inspections",
+      "title": "Inspections pré-départ, en route et post-voyage",
+      "estimatedMinutes": 60,
+      "regulatoryBasis": [
+        "Norme 13 du CCSN de la CCMTA – Inspection des véhicules (adoptée par les provinces; Ontario : Code de la route, art. 107 et Règl. de l'Ont. 199/07, annexe 1)",
+        "49 CFR 396.11 – Rapport d'inspection du véhicule par le chauffeur",
+        "49 CFR 396.13 – Inspection du chauffeur avant de conduire",
+        "49 CFR 393.75 – Pneus",
+        "Critères nord-américains de mise hors service de la CVSA (contrôle routier)"
+      ],
+      "objectives": [
+        "Effectuer une inspection quotidienne systématique conforme aux règles canadiennes d'inspection et aux exigences américaines de pré-départ.",
+        "Distinguer un défaut mineur d'un défaut majeur et savoir quand le véhicule ne doit pas bouger.",
+        "Réaliser les vérifications des freins pneumatiques : coupure du régulateur, fuite en application, avertisseur de basse pression et déclenchement des freins à ressort.",
+        "Appliquer les limites de sculpture des pneus aux États-Unis et au Canada.",
+        "Remplir et remettre les rapports d'inspection (rapport quotidien canadien / DVIR américain) et consulter le rapport précédent avant de conduire."
+      ],
+      "sections": [
+        {
+          "heading": "Pourquoi les inspections comptent",
+          "content": "Une inspection documentée est la première ligne de défense du chauffeur et la preuve de diligence raisonnable du transporteur. Au Canada, la norme 13 du CCSN (en Ontario, le Règl. de l'Ont. 199/07) exige une inspection quotidienne de chaque système et composant de l'annexe 1 avant que le véhicule soit conduit. Aux États-Unis, le 49 CFR 396.13 exige que le chauffeur soit convaincu que le véhicule est en état de circuler en sécurité avant de conduire, et qu'il examine et signe le dernier DVIR s'il mentionne des défauts."
+        },
+        {
+          "heading": "Inspection quotidienne canadienne – règles clés (Ontario, Règl. 199/07)",
+          "content": "L'annexe 1 s'applique aux camions, tracteurs et remorques. L'inspection doit couvrir chaque système et composant de la colonne 1 et être suffisante pour déceler tout défaut mineur (colonne 2) ou majeur (colonne 3). Une inspection quotidienne est valide 24 heures. Le chauffeur doit continuer de surveiller le véhicule pendant le voyage.",
+          "bullets": [
+            "Contenu du rapport : numéro de plaque et territoire, nom de l'exploitant, date et heure, lieu de l'inspection, nom en lettres moulées de l'inspecteur, relevé de l'odomètre, tout défaut majeur et mineur (ou une mention qu'aucun n'a été trouvé), et la déclaration signée de l'inspecteur que le véhicule a été inspecté conformément au règlement.",
+            "Défaut mineur découvert en route : l'inscrire au rapport et aviser l'exploitant par un moyen susceptible de le joindre rapidement. Le chauffeur ne peut continuer qu'après l'avoir inscrit.",
+            "Défaut majeur : le véhicule ne doit pas être conduit tant qu'il n'est pas réparé (Code de la route, art. 107(11); les défauts majeurs sont prescrits au Règl. de l'Ont. 199/07, art. 2).",
+            "Remettre le rapport rempli à l'exploitant dès que possible et au plus tard 20 jours après que l'inspection cesse d'être valide.",
+            "Les rapports ou avis d'inspection routière délivrés par les autorités doivent être remis à l'exploitant dès que possible et au plus tard 20 jours après leur réception."
+          ]
+        },
+        {
+          "heading": "Défauts mineurs et majeurs – exemples de l'annexe 1",
+          "table": {
+            "columns": [
+              "Système",
+              "Défaut mineur (inscrire, signaler, peut continuer)",
+              "Défaut majeur (ne pas conduire avant réparation)"
+            ],
+            "rows": [
+              [
+                "Système de freins pneumatiques",
+                "Fuite d'air audible; montée lente de la pression d'air",
+                "Course de la tige de poussée au-delà de la limite de réglage; perte d'air supérieure à la limite prescrite; système de protection du tracteur inopérant; avertisseur de basse pression défaillant ou activé; frein de service, de stationnement ou d'urgence inopérant"
+              ],
+              [
+                "Dispositifs d'attelage",
+                "Attelage ou fixation avec une attache desserrée ou manquante",
+                "Attelage non sécuritaire ou jeu supérieur à la limite; mécanisme d'attelage ou de verrouillage endommagé ou qui ne se verrouille pas; chaîne ou câble de sécurité défectueux, incorrect ou manquant"
+              ],
+              [
+                "Arrimage du chargement",
+                "Bâche de chargement non sécurisée ou inadéquate",
+                "Chargement non arrimé; absence, défaillance ou détérioration d'un dispositif d'arrimage ou d'une bâche requis"
+              ],
+              [
+                "Feux et réflecteurs",
+                "Un feu requis ne fonctionne pas; réflecteur manquant ou partiellement manquant",
+                "Lorsque les feux sont requis : les deux phares de croisement sont en panne, ou les deux feux arrière les plus à l'arrière sont en panne. En tout temps : un clignotant arrière est en panne, ou les deux feux de freinage arrière sont en panne"
+              ],
+              [
+                "Pneus",
+                "Bande de roulement ou flanc endommagé; pneu qui fuit si la fuite n'est pas audible",
+                "Pneu à plat; fuite perceptible au toucher ou à l'ouïe; sculpture sous la limite d'usure; pneu en contact avec un autre pneu ou un composant du véhicule; marqué « Not for highway use »; câbles exposés"
+              ],
+              [
+                "Roues, moyeux, attaches",
+                "Huile de moyeu sous le minimum (voyant); joint de roue qui fuit",
+                "Attache desserrée, manquante ou inefficace; roue ou jante fissurée ou brisée; signe de défaillance imminente de roue, de moyeu ou de roulement"
+              ],
+              [
+                "Direction",
+                "Jeu du volant supérieur à la normale",
+                "Volant non sécuritaire ou qui ne répond pas normalement; jeu supérieur à la limite prescrite"
+              ],
+              [
+                "Équipement d'urgence",
+                "Équipement d'urgence manquant, endommagé ou défectueux",
+                "—"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "DVIR américain – 49 CFR 396.11 et 396.13",
+          "bullets": [
+            "À la fin de chaque journée de travail, le chauffeur prépare un rapport écrit (ou électronique) pour chaque véhicule utilisé, couvrant au minimum : freins de service y compris les raccords de frein de remorque, frein de stationnement, direction, éclairage et réflecteurs, pneus, klaxon, essuie-glaces, miroirs, dispositifs d'attelage, roues et jantes, et équipement d'urgence.",
+            "Le rapport énumère tout défaut susceptible de compromettre la sécurité ou de causer une panne. Selon 396.11, aucun rapport n'est requis si aucun défaut n'est trouvé — mais la politique MW exige un rapport à chaque quart, et les règles canadiennes exigent un rapport d'inspection quotidienne dans tous les cas.",
+            "Le chauffeur signe le rapport. Le transporteur doit réparer les défauts touchant la sécurité et certifier la réparation (ou que la réparation n'est pas nécessaire) avant que le véhicule soit utilisé de nouveau, et conserver les DVIR pendant trois mois.",
+            "Avant de conduire, le chauffeur suivant examine le dernier DVIR et le signe pour attester l'examen et la certification des réparations requises (396.13)."
+          ]
+        },
+        {
+          "heading": "Vérifications des freins pneumatiques (procédure d'inspection CDL)",
+          "bullets": [
+            "Coupure du régulateur : caler les roues, faire monter l'air; le régulateur coupe vers 120–140 psi.",
+            "Essai de fuite en application : moteur arrêté, clé en position marche, freins de stationnement desserrés (et soupape d'alimentation de remorque ouverte sur les ensembles), appliquer à fond la pédale et maintenir une minute après stabilisation du manomètre. La pression ne doit pas chuter de plus de 3 psi en une minute pour un véhicule simple, ou 4 psi pour un ensemble.",
+            "Avertisseur de basse pression : pomper les freins; l'avertisseur (sonnerie, voyant ou wig-wag) doit s'activer avant que la pression descende sous 55 psi (ou le niveau spécifié par le fabricant).",
+            "Freins à ressort / protection du tracteur : continuer de pomper; la soupape de frein de stationnement doit se déclencher entre 20 et 45 psi. Sur les ensembles, la soupape d'alimentation d'air de la remorque doit se déclencher en même temps ou avant celle du tracteur.",
+            "Purger les réservoirs d'air au moins une fois par quart en hiver; l'humidité gèle et peut désactiver les freins."
+          ]
+        },
+        {
+          "heading": "Pneus, feux et attelage",
+          "bullets": [
+            "États-Unis (49 CFR 393.75) : pneus avant (directeurs) d'au moins 4/32 po de sculpture; tous les autres pneus d'au moins 2/32 po. Aucun pneu avec pli ou ceinture exposé, séparation de la bande ou du flanc, pneu à plat ou fuite audible, ou coupure exposant un pli.",
+            "Canada : les limites sont en millimètres. Norme d'entretien 11 du CCSN : environ 3 mm à l'avant et 2 mm à l'arrière. Règl. de l'Ont. 625 : 3 mm sur les pneus avant des véhicules de plus de 4 500 kg et 1,5 mm ailleurs. Une sculpture sous la limite d'usure est un défaut majeur à l'inspection quotidienne ontarienne.",
+            "Pratique hivernale MW (module hivernal existant) : 6/32 po aux essieux directeurs et 4/32 po aux essieux moteurs/remorque — plus stricte que le minimum légal.",
+            "Attelage : sellette verrouillée, mâchoires fermées autour de la tige du pivot (pas de la tête), poignée de déverrouillage en place, aucun jeu entre la sellette et le tablier de la remorque, chaînes/câbles de sécurité corrects, gladhands étanches sans fuite, cordon électrique sécurisé. Faire un essai de traction en basse vitesse."
+          ]
+        },
+        {
+          "heading": "En route et post-voyage",
+          "bullets": [
+            "À chaque arrêt, faire le tour : pneus, feux, attelage, conduites d'air, arrimage, fuites et intégrité du scellé.",
+            "Post-voyage : inspecter de nouveau, inscrire les défauts et remettre le rapport pour que l'entretien répare avant le prochain chauffeur.",
+            "Ne jamais déplacer un véhicule avec un défaut majeur ou une condition de mise hors service. L'étiqueter en rouge et appeler l'entretien/la répartition."
+          ]
+        }
+      ],
+      "checklist": [
+        "Rapport d'inspection quotidienne / DVIR valide dans le véhicule, signé",
+        "DVIR précédent examiné et signé (É.-U., 396.13)",
+        "Vérifications des freins pneumatiques faites : coupure, fuite, avertisseur, freins à ressort",
+        "Pneus conformes aux limites de sculpture, gonflés, sans dommage; roues et attaches sécurisées",
+        "Tous les feux et réflecteurs requis fonctionnent",
+        "Sellette verrouillée, gladhands et cordon électrique sécurisés, essai de traction fait",
+        "Équipement d'urgence présent : triangles/réflecteurs, extincteur, fusibles de rechange",
+        "Défauts inscrits et signalés; défauts majeurs réparés avant de bouger"
+      ],
+      "keyTakeaways": [
+        "Une inspection quotidienne canadienne est valide 24 heures et doit être documentée même si aucun défaut n'est trouvé.",
+        "Les défauts mineurs sont inscrits et signalés; un défaut majeur signifie que le véhicule ne bouge pas.",
+        "Véhicules combinés : la perte d'air en application ne doit pas dépasser 4 psi en une minute.",
+        "Les minimums américains de sculpture sont 4/32 po (directeur) et 2/32 po (autres); les limites canadiennes sont en mm et varient selon la province.",
+        "Aux États-Unis, un DVIR n'est requis que si des défauts sont trouvés, mais MW en exige un à chaque quart."
+      ],
+      "sources": [
+        {
+          "title": "Ontario Règl. 199/07 Inspections des véhicules utilitaires (annexe 1)",
+          "url": "https://www.ontario.ca/laws/regulation/070199"
+        },
+        {
+          "title": "49 CFR 396.11 Rapports d'inspection du véhicule",
+          "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-396/subpart-A/section-396.11"
+        },
+        {
+          "title": "49 CFR 396.13 Inspection du chauffeur",
+          "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-396/section-396.13"
+        },
+        {
+          "title": "49 CFR 393.75 Pneus",
+          "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-393/subpart-G/section-393.75"
+        },
+        {
+          "title": "Procédure de vérification des freins pneumatiques CDL (Georgia DDS, section 11)",
+          "url": "https://dds.georgia.gov/section-11m12"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "1.1",
+          "q": "Lors de votre inspection pré-départ en Ontario, vous trouvez un mécanisme de verrouillage d'attelage qui ne se verrouille pas. Selon l'annexe 1, c'est un défaut majeur. Que faites-vous?",
+          "options": [
+            "L'inscrire et conduire prudemment jusqu'au prochain terminal",
+            "Ne pas conduire le véhicule tant que le défaut n'est pas réparé",
+            "L'inscrire comme défaut mineur et continuer",
+            "Conduire seulement si la répartition l'autorise par téléphone"
+          ],
+          "answer": 1,
+          "reference": "Règl. de l'Ont. 199/07, annexe 1, partie 4 (dispositifs d'attelage) et art. 2; Code de la route, art. 107(11)",
+          "explanation": "Un mécanisme d'attelage ou de verrouillage endommagé ou qui ne se verrouille pas est un défaut majeur. Un véhicule avec un défaut majeur ne doit pas être conduit tant qu'il n'est pas réparé."
+        },
+        {
+          "id": "1.2",
+          "q": "Combien de temps une inspection quotidienne canadienne est-elle valide?",
+          "options": [
+            "12 heures",
+            "24 heures",
+            "48 heures",
+            "Jusqu'à la fin du voyage"
+          ],
+          "answer": 1,
+          "reference": "Règl. de l'Ont. 199/07, art. 6(3)",
+          "explanation": "Une inspection quotidienne est valide 24 heures. Ensuite, une nouvelle inspection et un nouveau rapport sont requis."
+        },
+        {
+          "id": "1.3",
+          "q": "Pendant l'essai de fuite en application sur un tracteur-remorque, quelle est la chute de pression d'air maximale permise en une minute?",
+          "options": [
+            "2 psi",
+            "3 psi",
+            "4 psi",
+            "6 psi"
+          ],
+          "answer": 2,
+          "reference": "Procédure d'inspection des freins pneumatiques CDL (véhicule combiné)",
+          "explanation": "Freins pleinement appliqués, la pression ne doit pas chuter de plus de 4 psi en une minute sur un véhicule combiné (3 psi pour un véhicule simple)."
+        },
+        {
+          "id": "1.4",
+          "q": "Vous circulez aux États-Unis. Quelle est la profondeur minimale de sculpture d'un pneu directeur (avant) selon les règles FMCSA?",
+          "options": [
+            "2/32 po",
+            "4/32 po",
+            "6/32 po",
+            "1/32 po"
+          ],
+          "answer": 1,
+          "reference": "49 CFR 393.75(b)",
+          "explanation": "Les règles américaines exigent au moins 4/32 po sur les pneus avant d'un camion ou d'un tracteur et au moins 2/32 po sur les autres pneus. Les limites canadiennes sont exprimées en millimètres et diffèrent."
+        },
+        {
+          "id": "1.5",
+          "q": "Aux États-Unis, avant de conduire un tracteur, que devez-vous faire du dernier rapport d'inspection du véhicule (DVIR) s'il mentionne des défauts?",
+          "options": [
+            "Rien, il appartient au chauffeur précédent",
+            "L'examiner et le signer pour attester l'examen et la certification des réparations requises",
+            "L'envoyer par la poste à la FMCSA",
+            "Le conserver seulement si vous avez trouvé de nouveaux défauts"
+          ],
+          "answer": 1,
+          "reference": "49 CFR 396.13(b)–(c)",
+          "explanation": "Avant de conduire, le chauffeur doit examiner le dernier DVIR lorsqu'il était requis et le signer pour attester l'examen et la certification des réparations."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "id": "hos-eld",
+      "title": "Heures de service et conformité ELD – Canada et É.-U.",
+      "estimatedMinutes": 75,
+      "regulatoryBasis": [
+        "Règlement sur les heures de service des conducteurs de véhicule utilitaire, DORS/2005-313 (Canada)",
+        "Guide d'application des heures de service de la CCMTA (2 juin 2024)",
+        "49 CFR partie 395 – Heures de service des chauffeurs (É.-U.)",
+        "49 CFR 395.8, 395.11, 395.22, 395.34 – RODS, documents justificatifs, ELD et défaillances"
+      ],
+      "objectives": [
+        "Appliquer les limites quotidiennes canadiennes (13 h de conduite, 14 h de service, 16 h écoulées) et américaines (11 h de conduite, fenêtre de 14 h, pause de 30 minutes).",
+        "Appliquer les cycles canadiens (cycle 1 : 70 h/7 jours; cycle 2 : 120 h/14 jours) et les limites américaines de 60/70 heures.",
+        "Utiliser correctement les fractionnements de couchette dans chaque pays.",
+        "Suivre les procédures de défaillance d'ELD au Canada et aux États-Unis.",
+        "Avoir à bord le dossier de contrôle routier requis dans chaque pays."
+      ],
+      "sections": [
+        {
+          "heading": "Canada – limites quotidiennes (au sud du 60e parallèle)",
+          "bullets": [
+            "Aucune conduite après 13 heures de conduite dans une journée.",
+            "Aucune conduite après 14 heures de service dans une journée.",
+            "Aucune conduite après 16 heures écoulées depuis le début du quart de travail (le quart commence après au moins 8 heures consécutives hors service).",
+            "Repos quotidien : au moins 10 heures hors service dans une journée, dont au moins 8 heures consécutives; les 2 heures restantes doivent être en blocs d'au moins 30 minutes et ne pas faire partie des 8 heures consécutives.",
+            "Le chauffeur doit avoir pris au moins 24 heures consécutives hors service au cours des 14 jours précédents.",
+            "Le Canada n'a pas d'exigence de pause de 30 minutes comme la règle américaine."
+          ]
+        },
+        {
+          "heading": "Canada – cycles et remises à zéro",
+          "bullets": [
+            "Cycle 1 : aucune conduite après 70 heures de service sur 7 jours. Remise à zéro avec au moins 36 heures consécutives hors service.",
+            "Cycle 2 : aucune conduite après 120 heures de service sur 14 jours. Remise à zéro avec au moins 72 heures consécutives hors service.",
+            "Cycle 2 : le chauffeur doit prendre au moins 24 heures consécutives hors service avant d'accumuler plus de 70 heures de service depuis la dernière période de 24 heures hors service.",
+            "Changer de cycle exige la remise à zéro du cycle quitté (36 h depuis le cycle 1, 72 h depuis le cycle 2).",
+            "Le report du repos quotidien (art. 16) permet de reporter jusqu'à 2 heures de repos quotidien au jour suivant sous conditions strictes; il ne peut pas être combiné au fractionnement de couchette."
+          ]
+        },
+        {
+          "heading": "Canada – couchette et usage personnel",
+          "bullets": [
+            "Chauffeur seul : le repos quotidien peut être fractionné en au plus 2 périodes de couchette, aucune de moins de 2 heures, totalisant au moins 10 heures.",
+            "Équipage : périodes de couchette d'au moins 4 heures chacune, totalisant au moins 8 heures.",
+            "L'horloge de 16 heures écoulées exclut les périodes de couchette admissibles (2 h ou plus pour un chauffeur seul qui s'apparient à au moins 10 h).",
+            "L'usage personnel du véhicule utilitaire est inscrit hors service seulement si les conditions sont remplies, notamment : non utilisé dans le cadre de l'entreprise, remorque dételée, et pas plus de 75 km parcourus pour usage personnel dans une journée (distance réelle)."
+          ]
+        },
+        {
+          "heading": "États-Unis – chauffeurs de marchandises (49 CFR 395)",
+          "bullets": [
+            "Limite de 11 heures de conduite après 10 heures consécutives hors service.",
+            "Fenêtre de 14 heures : aucune conduite au-delà de la 14e heure consécutive après la prise de service; le temps hors service ne prolonge pas la fenêtre.",
+            "Pause de 30 minutes requise après 8 heures cumulatives de conduite sans interruption de 30 minutes; toute période de 30 minutes consécutives sans conduite compte (en service sans conduite, hors service ou couchette).",
+            "60 heures de service en 7 jours ou 70 heures en 8 jours; un redémarrage de 34 heures consécutives remet à zéro la période de 7/8 jours.",
+            "Fractionnement de couchette : une période d'au moins 7 heures consécutives en couchette et une autre période (en couchette ou non) d'au moins 2 heures; la paire doit totaliser au moins 10 heures. Aucune des deux périodes admissibles ne compte contre la fenêtre de 14 heures.",
+            "Conditions de conduite défavorables : les limites de 11 heures et 14 heures peuvent être prolongées d'au plus 2 heures.",
+            "Exception courte distance : rayon de 150 milles aériens et retour dans les 14 heures."
+          ]
+        },
+        {
+          "heading": "Passage de la frontière",
+          "bullets": [
+            "En conduisant au Canada, les règles canadiennes s'appliquent; aux États-Unis, les règles américaines s'appliquent. Un chauffeur qui entre aux États-Unis doit respecter les limites américaines pour la portion américaine, et inversement.",
+            "Règle pratique : planifier selon la limite la plus stricte applicable à l'endroit où vous conduirez, et tenir des registres qui satisfont les deux.",
+            "Si la répartition et vos heures ne concordent pas, les heures gagnent. Politique MW : un chauffeur n'est jamais puni pour avoir refusé un chargement illégal."
+          ]
+        },
+        {
+          "heading": "Défaillance de l'ELD",
+          "bullets": [
+            "États-Unis (395.34) : noter la défaillance et aviser le transporteur par écrit dans les 24 heures; reconstituer les RODS du jour courant et des 7 jours précédents sur registres papier sauf s'ils sont récupérables de l'ELD; continuer les registres papier. Le transporteur doit réparer, remplacer ou entretenir l'ELD dans les 8 jours. Les registres papier ne peuvent pas continuer au-delà de 8 jours sauf prolongation accordée par la FMCSA.",
+            "Canada : aviser le transporteur dès que le véhicule est stationné; reconstituer les RODS du jour courant et des 14 jours précédents; inscrire le code de défaillance, le moment où elle a été constatée et le moment où elle a été signalée, sur chaque registre papier suivant jusqu'à la réparation. Le transporteur doit réparer ou remplacer dans les 14 jours suivant l'avis, ou au plus tard au retour du chauffeur au terminal d'attache après un voyage prévu si c'est plus tard. Il n'y a pas de prolongation comme aux États-Unis.",
+            "Un véhicule dont l'ELD est défaillant ne peut pas être affecté à un autre voyage une fois le chauffeur de retour au terminal d'attache."
+          ]
+        },
+        {
+          "heading": "Dossier de contrôle routier",
+          "bullets": [
+            "Canada : registres de service du jour courant et des 14 jours précédents, plus les documents justificatifs (p. ex. reçus de carburant, de péage, de balance et de livraison).",
+            "États-Unis : registres ELD du jour courant et des 7 jours précédents; les documents justificatifs en possession du chauffeur doivent être fournis sur demande.",
+            "Trousse d'information ELD dans le véhicule : manuel de l'utilisateur, feuille d'instructions pour le transfert de données, feuille d'instructions pour le signalement de défaillance, et une réserve de registres papier vierges (assez pour au moins 8 jours aux États-Unis).",
+            "Permis, certificat médical, immatriculation, assurance, permis spéciaux, rapport d'inspection quotidienne, connaissements et documents douaniers."
+          ]
+        }
+      ],
+      "checklist": [
+        "ELD fonctionnel, session ouverte, statut de service correct",
+        "Savoir quelles règles nationales s'appliquent au tronçon conduit",
+        "Registres des 14 jours précédents (Canada) / 7 jours (É.-U.) disponibles",
+        "Manuel ELD, instructions de transfert, instructions de défaillance et registres vierges à bord",
+        "Documents justificatifs conservés et remis au transporteur",
+        "Défaillance : aviser le transporteur (Canada : une fois stationné; É.-U. : dans les 24 heures) et passer aux registres papier"
+      ],
+      "keyTakeaways": [
+        "Canada : 13 h de conduite, 14 h de service, 16 h écoulées; 10 h hors service par jour dont 8 consécutives.",
+        "États-Unis : 11 h de conduite, fenêtre de 14 h, pause de 30 minutes après 8 heures cumulatives de conduite, 10 h hors service.",
+        "Remise à zéro du cycle 1 canadien : 36 h; cycle 2 : 72 h. É.-U. : 60/7 ou 70/8 avec redémarrage facultatif de 34 h.",
+        "Usage personnel au Canada : maximum 75 km par jour.",
+        "Défaillance ELD : registres papier jusqu'à 8 jours aux É.-U.; le transporteur répare dans les 14 jours au Canada."
+      ],
+      "sources": [
+        {
+          "title": "Guide d'application des heures de service de la CCMTA (2 juin 2024)",
+          "url": "https://www.ccmta.ca/web/default/files/PDF/HoS%20Application%20Guide%20-%20June%202%202024.pdf"
+        },
+        {
+          "title": "Règlement sur les heures de service des conducteurs de véhicule utilitaire DORS/2005-313",
+          "url": "https://laws-lois.justice.gc.ca/fra/reglements/DORS-2005-313/"
+        },
+        {
+          "title": "Sommaire FMCSA des règlements sur les heures de service",
+          "url": "https://www.fmcsa.dot.gov/regulations/hours-service/summary-hours-service-regulations"
+        },
+        {
+          "title": "FAQ FMCSA sur les défaillances d'ELD",
+          "url": "https://eld.fmcsa.dot.gov/FAQ/Topics?name=ELD_Malfunctions_and_Data_Diagnostic_Events"
+        },
+        {
+          "title": "Documents justificatifs FMCSA",
+          "url": "https://www.fmcsa.dot.gov/hours-service/elds/supporting-documents"
+        },
+        {
+          "title": "BigRoad – Gestion des défaillances d'ELD au Canada",
+          "url": "https://bigroad.com/safety-corner/how-are-eld-malfunctions-managed-differently-in-canada/"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "2.1",
+          "q": "Vous conduisez en Ontario. Après combien d'heures de conduite dans une journée ne pouvez-vous plus conduire?",
+          "options": [
+            "11 heures",
+            "13 heures",
+            "14 heures",
+            "16 heures"
+          ],
+          "answer": 1,
+          "reference": "DORS/2005-313, limite quotidienne de conduite; guide d'application HOS de la CCMTA",
+          "explanation": "Au Canada, au sud du 60e parallèle, un chauffeur ne peut pas conduire après 13 heures de conduite, 14 heures de service ou 16 heures écoulées depuis le début du quart."
+        },
+        {
+          "id": "2.2",
+          "q": "Aux États-Unis, quand un chauffeur de marchandises doit-il prendre une pause de 30 minutes?",
+          "options": [
+            "Après 8 heures cumulatives de conduite sans interruption de 30 minutes",
+            "Après 8 heures de service",
+            "Toutes les 4 heures",
+            "Seulement en utilisant une couchette"
+          ],
+          "answer": 0,
+          "reference": "49 CFR 395.3(a)(3)(ii); sommaire HOS de la FMCSA",
+          "explanation": "La pause est requise après 8 heures cumulatives de conduite. Toute période consécutive de 30 minutes sans conduite compte. Le Canada n'a pas de règle équivalente de pause de 30 minutes."
+        },
+        {
+          "id": "2.3",
+          "q": "Un chauffeur canadien au cycle 1 veut remettre le cycle à zéro. Combien de temps hors service consécutif est requis?",
+          "options": [
+            "24 heures",
+            "34 heures",
+            "36 heures",
+            "72 heures"
+          ],
+          "answer": 2,
+          "reference": "DORS/2005-313, art. 28; guide d'application HOS de la CCMTA, Q89",
+          "explanation": "Le cycle 1 (70 heures en 7 jours) se remet à zéro après au moins 36 heures consécutives hors service. Le cycle 2 (120 heures en 14 jours) se remet à zéro après au moins 72 heures consécutives hors service."
+        },
+        {
+          "id": "2.4",
+          "q": "Votre ELD tombe en panne aux États-Unis et vous passez aux registres papier. Sans prolongation de la FMCSA, combien de temps pouvez-vous continuer les registres papier?",
+          "options": [
+            "Jusqu'à 8 jours après la défaillance",
+            "Jusqu'à 14 jours",
+            "Jusqu'à 30 jours",
+            "Aucune limite"
+          ],
+          "answer": 0,
+          "reference": "49 CFR 395.34; FAQ FMCSA sur les défaillances d'ELD",
+          "explanation": "Aux États-Unis, le transporteur doit réparer l'ELD dans les 8 jours et les registres papier ne peuvent pas continuer au-delà de 8 jours sans prolongation. Au Canada, le transporteur a 14 jours (ou jusqu'au retour du chauffeur au terminal d'attache après un voyage prévu, si c'est plus tard)."
+        },
+        {
+          "id": "2.5",
+          "q": "Au Canada, quelle est la distance maximale qu'un chauffeur peut parcourir avec le véhicule utilitaire pour usage personnel dans une journée tout en l'inscrivant hors service (si toutes les autres conditions sont remplies)?",
+          "options": [
+            "50 km",
+            "75 km",
+            "100 km",
+            "150 km"
+          ],
+          "answer": 1,
+          "reference": "DORS/2005-313, art. 2, définition de véhicule utilitaire conduit à des fins personnelles; guide CCMTA Q44–45",
+          "explanation": "L'usage personnel est limité à 75 km par jour, mesuré selon la distance réelle, et le véhicule ne doit pas être utilisé dans le cadre de l'entreprise du transporteur."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "id": "cargo-securement",
+      "title": "Arrimage, limites de poids et répartition de la charge",
+      "estimatedMinutes": 60,
+      "regulatoryBasis": [
+        "Norme 10 du CCSN de la CCMTA – Arrimage des cargaisons",
+        "49 CFR 392.9 – Inspection du chargement, des dispositifs et systèmes d'arrimage",
+        "49 CFR 393.100–393.136 – Arrimage (y compris 393.106 CMT globale, 393.110 nombre d'attaches)",
+        "23 CFR 658.17 – Limites fédérales de poids (É.-U.)",
+        "Règl. de l'Ont. 413/05 et règlement albertain sur le poids des véhicules utilitaires (limites provinciales)"
+      ],
+      "objectives": [
+        "Appliquer les critères de performance et la règle de la charge maximale de travail globale.",
+        "Déterminer le nombre minimal d'attaches pour un article.",
+        "Réinspecter le chargement aux intervalles requis.",
+        "Comprendre que les limites de poids par essieu et de poids brut diffèrent entre les États-Unis et les provinces canadiennes, et vérifier les poids aux balances.",
+        "Vérifier les scellés et les connaissements avant le départ."
+      ],
+      "sections": [
+        {
+          "heading": "Critères de performance (norme 10 et FMCSA)",
+          "bullets": [
+            "Le système d'arrimage doit résister, séparément : à une décélération avant de 0,8 g, à une accélération arrière de 0,5 g et à une accélération latérale de 0,5 g dans chaque direction.",
+            "Il doit fournir une force vers le bas d'au moins 20 % du poids du chargement.",
+            "Chaque composant doit rester dans sa charge maximale de travail (CMT). La CMT d'une attache est la cote la plus basse de l'un de ses composants ou du point d'ancrage.",
+            "Utiliser une protection d'arête là où les attaches pourraient être coupées ou abrasées."
+          ]
+        },
+        {
+          "heading": "Charge maximale de travail globale",
+          "content": "La CMT globale des attaches qui retiennent un article doit être d'au moins la moitié du poids de l'article. Compter la CMT complète d'une attache qui va d'un côté du véhicule, par-dessus ou autour du chargement, jusqu'à l'autre côté; compter la moitié de la CMT d'une attache fixée du véhicule au chargement, ou fixée au véhicule, passant par-dessus le chargement et revenant du même côté."
+        },
+        {
+          "heading": "Nombre minimal d'attaches (393.110 / norme 10)",
+          "bullets": [
+            "Non bloqué contre le mouvement vers l'avant : 1 attache pour un article de 5 pi (1,52 m) ou moins et de 1 100 lb (500 kg) ou moins.",
+            "Non bloqué : 2 attaches si l'article mesure 5 pi ou moins mais pèse plus de 1 100 lb, ou s'il mesure plus de 5 pi jusqu'à 10 pi (3,04 m), peu importe le poids.",
+            "Non bloqué : 2 attaches pour les articles de plus de 10 pi, plus 1 de plus pour chaque 10 pi supplémentaires ou fraction.",
+            "Bloqué contre le mouvement vers l'avant (panneau de tête, cloison, autre chargement arrimé) : au moins 1 attache pour chaque 10 pi de longueur ou fraction.",
+            "Un chargement qui peut rouler doit être calé, coincé ou berceau. Les articles côte à côte sous des attaches transversales doivent se toucher ou être empêchés de glisser l'un vers l'autre."
+          ]
+        },
+        {
+          "heading": "Règle de réinspection",
+          "bullets": [
+            "Inspecter le chargement et l'arrimage dans les 50 premiers milles (80 km) après le début d'un voyage.",
+            "Réexaminer chaque fois que le chauffeur change de statut de service, ou après 3 heures, ou après 150 milles (É.-U.) / 240 km (Canada), selon la première éventualité.",
+            "Exception : un véhicule scellé que le chauffeur a reçu l'ordre de ne pas ouvrir, ou un chargement chargé de façon que l'inspection soit impraticable. Le chauffeur vérifie quand même l'arrimage externe, les portes et les scellés."
+          ]
+        },
+        {
+          "heading": "Poids et répartition de la charge",
+          "bullets": [
+            "Limites fédérales américaines sur le réseau Interstate (23 CFR 658.17) : 20 000 lb sur tout essieu simple, 34 000 lb sur un essieu tandem, 80 000 lb brut, sauf si la formule des ponts exige moins.",
+            "Il n'existe pas de limite unique pour l'essieu directeur : il est limité par la limite d'essieu simple, les cotes des pneus, la cote de l'essieu et les règles des États/provinces.",
+            "Canada – provincial : l'Ontario limite l'essieu directeur avant d'un tracteur à 7 700 kg et les tandems à 18 000–19 100 kg selon l'écartement et les pneus (Règl. 413/05). Les limites albertaines dépendent de la configuration (p. ex. essieu directeur jusqu'à 7 300 kg et tandem de remorque 17 000 kg en pneus jumelés pour certains tracteurs-remorques; ensembles jusqu'à 63 500 kg).",
+            "Répartir le fret pour qu'aucun groupe d'essieux ne soit en surcharge même si le poids brut est légal. Glisser la sellette ou les tandems de remorque au besoin et repeser.",
+            "Conserver les billets de balance. En cas de surcharge, ne pas quitter la balance/l'expéditeur tant que le chargement n'est pas ajusté ou que les permis ne sont pas obtenus. Appeler la répartition."
+          ]
+        },
+        {
+          "heading": "Scellés et connaissement",
+          "bullets": [
+            "Faire correspondre le numéro de scellé au connaissement et aux documents douaniers avant de quitter l'expéditeur.",
+            "Vérifier le nombre de pièces, le poids, la description de la marchandise et les renseignements sur les marchandises dangereuses par rapport aux documents. Noter tout écart sur le connaissement et aviser la répartition.",
+            "Confirmer que les portes de la remorque sont fermées et verrouillées et que le scellé est posé correctement (voir le chapitre 4 pour VVTT)."
+          ]
+        }
+      ],
+      "checklist": [
+        "Chargement arrimé pour respecter 0,8 g / 0,5 g / 0,5 g et 20 % de force vers le bas",
+        "CMT globale d'au moins 50 % du poids du chargement",
+        "Nombre minimal d'attaches respecté selon la longueur et le blocage",
+        "Attaches, chaînes, tendeurs et points d'ancrage non endommagés; protection d'arête utilisée",
+        "Réinspection dans les 50 premiers milles (80 km), puis au changement de statut / 3 h / 150 mi (240 km)",
+        "Poids par essieu et poids brut dans les limites du territoire; billet de balance conservé",
+        "Numéro de scellé et détails du connaissement vérifiés"
+      ],
+      "keyTakeaways": [
+        "La CMT globale doit être d'au moins la moitié du poids du chargement.",
+        "Les articles non bloqués de plus de 10 pi exigent 2 attaches plus 1 par 10 pi supplémentaires.",
+        "Réinspecter dans les 50 milles (80 km), puis à chaque changement de statut ou toutes les 3 heures / 150 milles (240 km).",
+        "É.-U. : 20 000 lb simple, 34 000 lb tandem, 80 000 lb brut. Les limites canadiennes sont provinciales.",
+        "Ne jamais quitter une balance en surcharge."
+      ],
+      "sources": [
+        {
+          "title": "Norme 10 du CCSN – Arrimage des cargaisons (sommaire)",
+          "url": "https://www.stacouncil.ca/wp-content/uploads/2016/10/NSC-Standard-10.pdf"
+        },
+        {
+          "title": "49 CFR 393.106 Charge maximale de travail globale",
+          "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-393/subpart-I/section-393.106"
+        },
+        {
+          "title": "49 CFR 393.110 Nombre minimal d'attaches",
+          "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-393/subpart-I/section-393.110"
+        },
+        {
+          "title": "49 CFR 392.9 Inspection du chargement",
+          "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-392/subpart-G/section-392.9"
+        },
+        {
+          "title": "23 CFR 658.17 Poids",
+          "url": "https://www.ecfr.gov/current/title-23/section-658.17"
+        },
+        {
+          "title": "Guide ontarien des poids et dimensions (Règl. 413/05)",
+          "url": "https://www.ontario.ca/laws/regulation/050413"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "3.1",
+          "q": "Un article sur plateforme pèse 20 000 lb. Quelle charge maximale de travail globale minimale les attaches doivent-elles fournir?",
+          "options": [
+            "5 000 lb",
+            "10 000 lb",
+            "20 000 lb",
+            "40 000 lb"
+          ],
+          "answer": 1,
+          "reference": "49 CFR 393.106(d); norme 10 du CCSN, partie 2",
+          "explanation": "La CMT globale doit être d'au moins la moitié du poids de l'article : 10 000 lb."
+        },
+        {
+          "id": "3.2",
+          "q": "Un article mesure 22 pi et n'est pas bloqué contre le mouvement vers l'avant. Quel est le nombre minimal d'attaches?",
+          "options": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "answer": 2,
+          "reference": "49 CFR 393.110(b)(3); norme 10 du CCSN",
+          "explanation": "Deux attaches pour les 10 premiers pieds, plus une pour chaque 10 pi supplémentaires ou fraction. 22 pi = 10 + 10 + 2, donc 2 + 1 + 1 = 4 attaches."
+        },
+        {
+          "id": "3.3",
+          "q": "Quand un chauffeur doit-il inspecter pour la première fois le chargement et l'arrimage après le début d'un voyage?",
+          "options": [
+            "Dans les 50 premiers milles (80 km)",
+            "Dans les 150 premiers milles",
+            "Seulement au premier arrêt de carburant",
+            "À la livraison"
+          ],
+          "answer": 0,
+          "reference": "49 CFR 392.9(b)(2); norme 10 du CCSN",
+          "explanation": "Inspecter dans les 50 premiers milles (80 km). Ensuite, réexaminer à un changement de statut, ou après 3 heures ou 150 milles (240 km au Canada), selon la première éventualité."
+        },
+        {
+          "id": "3.4",
+          "q": "Sur le réseau Interstate américain, quel est le poids fédéral maximal sur un essieu tandem?",
+          "options": [
+            "20 000 lb",
+            "34 000 lb",
+            "40 000 lb",
+            "80 000 lb"
+          ],
+          "answer": 1,
+          "reference": "23 CFR 658.17(d)",
+          "explanation": "La limite fédérale tandem est de 34 000 lb; un essieu simple est de 20 000 lb et le poids brut de 80 000 lb, sauf si la formule des ponts exige moins."
+        },
+        {
+          "id": "3.5",
+          "q": "Votre poids brut est légal, mais le tandem moteur est en surcharge à la balance. Que devez-vous faire?",
+          "options": [
+            "Partir parce que le poids brut est légal",
+            "Redistribuer le chargement (p. ex. glisser la sellette ou les tandems) et repeser avant de partir",
+            "Rouler lentement jusqu'à la prochaine province",
+            "Retirer une attache"
+          ],
+          "answer": 1,
+          "reference": "23 CFR 658.17; règlements provinciaux sur le poids",
+          "explanation": "Chaque groupe d'essieux doit respecter sa limite. Redistribuer et repeser, et communiquer avec la répartition si le chargement ne peut pas être ajusté."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "id": "cross-border-customs",
+      "title": "Douanes transfrontalières, manifeste ACE/ACI et sécurité CTPAT",
+      "estimatedMinutes": 60,
+      "regulatoryBasis": [
+        "Information préalable sur les expéditions commerciales (IPEC/ACI) de l'ASFC / manifeste électronique – mode routier",
+        "19 CFR 123.92 – Information électronique sur le fret camion exigée avant l'arrivée (ACE)",
+        "Critères minimaux de sécurité C-TPAT – transporteurs routiers (2019), critères 5 et 6",
+        "Scellés haute sécurité ISO 17712"
+      ],
+      "objectives": [
+        "Connaître les délais de manifeste électronique pour entrer au Canada et aux États-Unis.",
+        "Comprendre les codes-barres et feuilles de tête PAPS et PARS.",
+        "Effectuer l'inspection en 7 points du conteneur et l'inspection en 17 points du tracteur-remorque.",
+        "Poser et vérifier les scellés haute sécurité ISO 17712 selon VVTT.",
+        "Signaler les écarts de scellé à la répartition et à la sécurité MW."
+      ],
+      "sections": [
+        {
+          "heading": "Entrer au Canada – manifeste électronique IPEC de l'ASFC",
+          "bullets": [
+            "Les transporteurs routiers doivent transmettre l'IPEC au moins 1 heure avant l'arrivée au bureau d'entrée.",
+            "Les données doivent être vraies, exactes et complètes; des erreurs comme de mauvaises plaques de tracteur/remorque ou des descriptions vagues peuvent entraîner des retards et des pénalités du RSA.",
+            "Les corrections doivent être envoyées dès qu'elles sont connues. Changer de bureau d'entrée exige de mettre à jour l'IPEC; les changements ne relancent pas l'horloge d'une heure, seule l'annulation et la nouvelle soumission le font.",
+            "PARS (système d'examen avant l'arrivée) : la demande de mainlevée du courtier est liée à un code-barres/numéro PARS sur la feuille de tête que le chauffeur présente."
+          ]
+        },
+        {
+          "heading": "Entrer aux États-Unis – manifeste électronique ACE du CBP",
+          "bullets": [
+            "Le 19 CFR 123.92 exige que le CBP reçoive l'information préalable sur le fret par voie électronique au plus tard 30 minutes ou 1 heure avant l'arrivée, selon le système utilisé.",
+            "En pratique : généralement au moins 1 heure avant l'arrivée; au moins 30 minutes pour les envois FAST admissibles.",
+            "PAPS (système de traitement avant l'arrivée) : le code-barres du numéro de contrôle de l'envoi sur la feuille de tête relie le manifeste du transporteur à la déclaration du courtier.",
+            "Le chauffeur présente la feuille de tête, le passeport/la carte FAST et les documents requis, et répond véridiquement aux agents."
+          ]
+        },
+        {
+          "heading": "Inspections de sécurité du moyen de transport (C-TPAT)",
+          "bullets": [
+            "Inspection en 7 points des conteneurs/remorques vides : 1) paroi avant, 2) côté gauche, 3) côté droit, 4) plancher, 5) plafond/toit, 6) portes intérieures/extérieures y compris les mécanismes de verrouillage, 7) extérieur/dessous de caisse. Les unités frigorifiques ajoutent un 8e point : le logement du ventilateur.",
+            "Inspection en 17 points pour les transporteurs routiers aux frontières terrestres. Tracteur : 1) pare-chocs/pneus/jantes, 2) portes, coffres à outils et mécanismes de verrouillage, 3) boîtier de batterie, 4) reniflard, 5) réservoirs de carburant, 6) compartiments intérieurs de cabine/couchette, 7) carénage/toit. Remorque : 1) zone de sellette/plaque d'appui, 2) extérieur avant/côtés, 3) pare-chocs/portes arrière, 4) paroi avant, 5) côté gauche, 6) côté droit, 7) plancher, 8) plafond/toit, 9) portes intérieures/extérieures et mécanismes de verrouillage, 10) extérieur/dessous de caisse.",
+            "Chercher les compartiments dissimulés, réparations inhabituelles, soudures neuves, odeurs, terre, matières végétales ou ravageurs (inspection agricole).",
+            "Consigner les inspections sur une liste. Après tout arrêt, inspecter les scellés/serrures avant de reprendre et le documenter. Faire une vérification de « dernière chance » avant la frontière."
+          ]
+        },
+        {
+          "heading": "Scellés – ISO 17712 et VVTT",
+          "bullets": [
+            "Les chargements transfrontaliers qui peuvent être scellés doivent utiliser un scellé haute sécurité conforme à ISO 17712 (classe H). Les scellés à boulon et à câble admissibles sont acceptables.",
+            "VVTT : Voir le scellé et les mécanismes de verrouillage; Vérifier le numéro de scellé par rapport aux documents d'expédition; Tirer sur le scellé pour confirmer qu'il est fixé; Tourner un scellé à boulon pour confirmer que les pièces ne se dévissent pas ou ne se séparent pas.",
+            "Si un scellé est brisé (p. ex. examen douanier), inscrire le numéro du scellé de remplacement. Le chauffeur avise immédiatement la répartition, en indiquant qui a brisé le scellé et le nouveau numéro. Le transporteur avise l'expéditeur, le courtier et l'importateur.",
+            "Procédure MW : signaler tout écart de scellé, scellé brisé ou soupçon d'altération immédiatement à la répartition au (269) 325-1241 / (647) 375-6899 et par courriel à dispatch@mwtransport.ca et safety@mwtransport.ca. Conserver les scellés altérés ou trafiqués."
+          ]
+        },
+        {
+          "heading": "Produits agricoles et articles interdits",
+          "bullets": [
+            "Déclarer les aliments, plantes, fruits, viandes, terre et articles en bois selon les exigences; les articles agricoles non déclarés peuvent entraîner des amendes et des retards.",
+            "Ne jamais transporter de colis, d'argent ou de marchandises pour quelqu'un d'autre. Ne pas accepter de paquets d'inconnus.",
+            "Aucun passager sauf autorisation écrite de MW.",
+            "Signaler toute approche ou tentative d'altération du chargement à la police et à la répartition."
+          ]
+        }
+      ],
+      "checklist": [
+        "Passeport / carte FAST valides et sur soi",
+        "Manifeste électronique accepté : 1 h avant l'arrivée au Canada; 1 h (30 min FAST) avant l'arrivée aux É.-U.",
+        "Feuille de tête PARS/PAPS correspondant au manifeste et au connaissement",
+        "Inspection en 17 points du tracteur-remorque faite et consignée",
+        "Scellé haute sécurité ISO 17712 posé; VVTT effectué",
+        "Scellé vérifié après chaque arrêt",
+        "Écart de scellé signalé à la répartition et à la sécurité"
+      ],
+      "keyTakeaways": [
+        "ASFC : IPEC au moins 1 heure avant l'arrivée. CBP : généralement 1 heure, 30 minutes pour FAST admissible.",
+        "Inspection en 7 points pour les conteneurs vides; 17 points (7 tracteur + 10 remorque) pour les transporteurs routiers aux frontières terrestres.",
+        "Utiliser des scellés haute sécurité ISO 17712 et les vérifier selon VVTT.",
+        "Signaler immédiatement les problèmes de scellé à la répartition et à la sécurité; conserver le scellé brisé."
+      ],
+      "sources": [
+        {
+          "title": "ASFC – Mode routier : transmettre les données commerciales électroniques",
+          "url": "https://www.cbsa-asfc.gc.ca/prog/aci-manif-ipec/hcc-ctr-fra.html"
+        },
+        {
+          "title": "19 CFR 123.92 Information électronique pour le fret camion",
+          "url": "https://www.ecfr.gov/current/title-19/chapter-I/part-123/subpart-J/section-123.92"
+        },
+        {
+          "title": "Critères minimaux de sécurité C-TPAT – transporteurs routiers (2019)",
+          "url": "https://www.cbp.gov/sites/default/files/assets/documents/2019-Dec/CTPAT%20Highway%20Carriers%20MSC%202019.pdf"
+        },
+        {
+          "title": "Liste de contrôle C-TPAT d'inspection en 7 points du conteneur",
+          "url": "https://www.cbp.gov/document/guides/ctpat-7-point-container-inspection-checklist"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "4.1",
+          "q": "Quand un transporteur routier doit-il transmettre les données du manifeste électronique IPEC à l'ASFC avant d'arriver à un bureau d'entrée canadien?",
+          "options": [
+            "Au moins 30 minutes avant",
+            "Au moins 1 heure avant",
+            "Au moins 4 heures avant",
+            "À l'arrivée"
+          ],
+          "answer": 1,
+          "reference": "ASFC – Mode routier : transmettre les données commerciales électroniques",
+          "explanation": "L'ASFC exige l'IPEC routier au moins 1 heure avant l'arrivée. Des données tardives ou inexactes peuvent causer des retards et des pénalités du RSA."
+        },
+        {
+          "id": "4.2",
+          "q": "Que signifie VVTT dans la vérification des scellés?",
+          "options": [
+            "Voir, Vérifier, Tirer, Tourner",
+            "Valider, Valeur, Étiqueter, Suivre",
+            "Voir, Valeur, Tester, Tourner",
+            "Vérifier, Vidéo, Tirer, Tracer"
+          ],
+          "answer": 0,
+          "reference": "C-TPAT transporteurs routiers, critère 5.24",
+          "explanation": "Voir le scellé et les mécanismes de verrouillage, Vérifier le numéro par rapport aux documents, Tirer pour confirmer qu'il est fixé, Tourner pour confirmer que le scellé à boulon ne se dévisse pas ou ne se sépare pas."
+        },
+        {
+          "id": "4.3",
+          "q": "Quel scellé est requis sur un envoi C-TPAT transfrontalier scellable?",
+          "options": [
+            "N'importe quel scellé plastique à tirer",
+            "Un scellé haute sécurité conforme à ISO 17712",
+            "Un cadenas seulement",
+            "Aucun scellé si la remorque est verrouillée"
+          ],
+          "answer": 1,
+          "reference": "C-TPAT transporteurs routiers, critère 6.2",
+          "explanation": "Les envois C-TPAT scellables doivent être sécurisés avec un scellé haute sécurité respectant ou dépassant ISO 17712."
+        },
+        {
+          "id": "4.4",
+          "q": "Les douanes américaines brisent votre scellé pendant un examen et en posent un nouveau. Que devez-vous faire?",
+          "options": [
+            "Ne rien dire sauf si on vous le demande à la livraison",
+            "Aviser immédiatement la répartition, indiquer qui a brisé le scellé et donner le nouveau numéro, et conserver les documents",
+            "Remplacer le scellé vous-même plus tard",
+            "Retirer le nouveau scellé"
+          ],
+          "answer": 1,
+          "reference": "C-TPAT transporteurs routiers, critère 6.1 (scellés brisés en transit); procédure MW",
+          "explanation": "Inscrire le numéro du scellé de remplacement et aviser immédiatement la répartition. MW demande aussi aux chauffeurs d'écrire à dispatch@mwtransport.ca et safety@mwtransport.ca en cas d'écart de scellé."
+        },
+        {
+          "id": "4.5",
+          "q": "Combien de points d'inspection composent l'inspection C-TPAT en 17 points pour les transporteurs routiers aux frontières terrestres?",
+          "options": [
+            "7 tracteur + 10 remorque",
+            "10 tracteur + 7 remorque",
+            "8 conteneur + 9 tracteur",
+            "17 remorque seulement"
+          ],
+          "answer": 0,
+          "reference": "C-TPAT transporteurs routiers, critère 5.3",
+          "explanation": "L'inspection en 17 points couvre 7 points du tracteur et 10 points de la remorque."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "id": "defensive-driving",
+      "title": "Conduite défensive, gestion de l'espace et contrôle de la vitesse",
+      "estimatedMinutes": 60,
+      "regulatoryBasis": [
+        "49 CFR 392.80 – Interdiction de texter",
+        "49 CFR 392.82 – Utilisation d'un téléphone mobile tenu en main",
+        "Code de la route de l'Ontario, art. 78.1 – distraction au volant",
+        "Principes de conduite défensive Smith System (meilleure pratique de l'industrie)"
+      ],
+      "objectives": [
+        "Appliquer les cinq clés du Smith System.",
+        "Maintenir une distance de suivi sécuritaire et l'ajuster selon la vitesse, la météo et le poids.",
+        "Gérer les angles morts (No-Zones), la position dans la voie, les virages et le déport.",
+        "Reculer en sécurité selon GOAL.",
+        "Respecter les interdictions de distraction au volant."
+      ],
+      "sections": [
+        {
+          "heading": "Smith System – cinq clés",
+          "bullets": [
+            "Viser haut en dirigeant : regarder 12–15 secondes devant.",
+            "Avoir une vue d'ensemble : balayer les miroirs et les environs en continu.",
+            "Garder les yeux en mouvement : vérifier les miroirs toutes les 5–8 secondes.",
+            "Se garder une issue : conserver de l'espace d'au moins un côté.",
+            "S'assurer d'être vu : utiliser les clignotants, les feux et le klaxon de façon appropriée."
+          ]
+        },
+        {
+          "heading": "Distance de suivi",
+          "bullets": [
+            "Base : au moins 1 seconde par 10 pi de longueur du véhicule sous 40 mi/h; ajouter 1 seconde au-dessus de 40 mi/h. Un tracteur-remorque typique (environ 70 pi) a donc besoin d'environ 7 secondes à vitesse d'autoroute.",
+            "Règle MW (règles de sécurité des chauffeurs) : distance de suivi minimale de 6 secondes à vitesse d'autoroute — davantage dans le trafic, la nuit ou par mauvais temps.",
+            "Ajouter des secondes pour la pluie, la neige, la glace, la nuit, les charges lourdes et les descentes. Sur neige tassée, utiliser 8–10 secondes; si la glace est suspectée, 12–15 secondes (programme hivernal MW).",
+            "Compter les secondes à partir du moment où le véhicule devant passe un point fixe jusqu'à ce que vous l'atteigniez."
+          ]
+        },
+        {
+          "heading": "Angles morts, position dans la voie et virages",
+          "bullets": [
+            "No-Zones : directement devant, directement derrière et le long des deux côtés — l'angle mort du côté droit est le plus grand.",
+            "Éviter de rester à côté d'autres véhicules; dépasser rapidement et en sécurité.",
+            "Déport : les roues de la remorque suivent un trajet plus court que celles du tracteur. Tourner assez large pour que la remorque dégage les bordures, panneaux et piétons, sans empiéter trop tôt sur d'autres voies.",
+            "Signaler tôt, vérifier les miroirs avant, pendant et après les virages et changements de voie."
+          ]
+        },
+        {
+          "heading": "Contrôle de la vitesse",
+          "bullets": [
+            "Les limites de vitesse sont des maximums pour des conditions idéales. Réduire la vitesse dans les courbes, bretelles, par mauvais temps, dans le trafic et en zone de construction.",
+            "Les vitesses conseillées affichées pour les bretelles sont souvent établies pour les voitures; les camions doivent prendre les bretelles plus lentement.",
+            "La distance d'arrêt augmente avec la vitesse et le poids; un camion chargé a besoin de beaucoup plus de distance qu'une voiture."
+          ]
+        },
+        {
+          "heading": "Marche arrière – GOAL",
+          "bullets": [
+            "GOAL : Get Out And Look (descendre et regarder) avant et pendant la marche arrière chaque fois que vous n'êtes pas certain.",
+            "Utiliser un guide lorsque c'est possible; s'entendre sur les signaux manuels; s'arrêter si vous perdez le guide de vue.",
+            "Reculer vers le côté du chauffeur lorsque c'est possible; utiliser les feux de détresse et le klaxon.",
+            "Éviter la marche arrière chaque fois que c'est possible; planifier pour avancer en boucle."
+          ]
+        },
+        {
+          "heading": "Distraction au volant",
+          "bullets": [
+            "États-Unis : le 49 CFR 392.80 interdit de texter en conduisant un VUC; 392.82 interdit d'utiliser un téléphone mobile tenu en main. « Conduire » comprend l'arrêt dans le trafic. Exception : communiquer avec les forces de l'ordre ou les services d'urgence.",
+            "Ontario : il est illégal de tenir ou d'utiliser un téléphone ou un appareil de divertissement tenu en main en conduisant, y compris à l'arrêt dans le trafic ou à un feu rouge; appareils mains libres ou solidement fixés seulement.",
+            "Politique MW : aucun usage de téléphone tenu en main en conduisant — jamais. Se ranger en sécurité pour appeler ou écrire."
+          ]
+        }
+      ],
+      "checklist": [
+        "Distance de suivi au moins au minimum MW; augmentée selon les conditions",
+        "Miroirs vérifiés toutes les 5–8 secondes",
+        "Clignotants utilisés à chaque changement de voie et virage",
+        "GOAL avant de reculer; guide utilisé lorsque disponible",
+        "Téléphone fixé ou mains libres; aucun usage tenu en main"
+      ],
+      "keyTakeaways": [
+        "Regarder 12–15 secondes devant et se garder une issue.",
+        "La distance de suivi minimale MW est de 6 secondes à vitesse d'autoroute; beaucoup plus sur neige et glace.",
+        "L'angle mort du côté droit est le plus grand.",
+        "GOAL : Get Out And Look (descendre et regarder).",
+        "L'usage d'un téléphone tenu en main en conduisant est illégal aux États-Unis et en Ontario et interdit par MW."
+      ],
+      "sources": [
+        {
+          "title": "49 CFR 392.82 Utilisation d'un téléphone mobile tenu en main",
+          "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-392/subpart-H/section-392.82"
+        },
+        {
+          "title": "49 CFR 392.80 Interdiction de texter",
+          "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-392/subpart-H/section-392.80"
+        },
+        {
+          "title": "Ontario – Distraction au volant",
+          "url": "https://www.ontario.ca/page/distracted-driving"
+        },
+        {
+          "title": "FMCSA – Distraction au volant",
+          "url": "https://www.fmcsa.dot.gov/driver-safety/distracted-driving"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "5.1",
+          "q": "Selon les règles de sécurité des chauffeurs MW, quelle est la distance de suivi minimale à vitesse d'autoroute dans de bonnes conditions?",
+          "options": [
+            "2 secondes",
+            "4 secondes",
+            "6 secondes",
+            "10 secondes"
+          ],
+          "answer": 2,
+          "reference": "Règles de sécurité des chauffeurs MW, chapitre 4",
+          "explanation": "MW exige au moins 6 secondes à vitesse d'autoroute, et davantage dans le trafic, la nuit ou par mauvais temps."
+        },
+        {
+          "id": "5.2",
+          "q": "Que signifie GOAL en sécurité de marche arrière?",
+          "options": [
+            "Get Out And Look (descendre et regarder)",
+            "Go On A Line",
+            "Gear On And Low",
+            "Guide On A Lane"
+          ],
+          "answer": 0,
+          "reference": "Meilleure pratique de l'industrie pour la marche arrière",
+          "explanation": "Descendre et regarder avant et pendant la marche arrière chaque fois que vous n'êtes pas certain du dégagement."
+        },
+        {
+          "id": "5.3",
+          "q": "Vous êtes arrêté à un feu rouge aux États-Unis dans un VUC. Pouvez-vous tenir votre téléphone pour composer?",
+          "options": [
+            "Oui, parce que le camion est arrêté",
+            "Non, conduire comprend l'arrêt temporaire dans le trafic",
+            "Oui, si l'appel est pour la répartition",
+            "Oui, sous 10 km/h"
+          ],
+          "answer": 1,
+          "reference": "49 CFR 392.82(a), (b)",
+          "explanation": "L'interdiction du téléphone tenu en main s'applique pendant un arrêt temporaire en raison du trafic ou d'un dispositif de signalisation. Seuls les appels d'urgence aux forces de l'ordre ou aux services d'urgence sont exceptés."
+        },
+        {
+          "id": "5.4",
+          "q": "Dans le Smith System, jusqu'où devant devez-vous viser votre regard?",
+          "options": [
+            "2–3 secondes",
+            "5 secondes",
+            "12–15 secondes",
+            "30 secondes"
+          ],
+          "answer": 2,
+          "reference": "Smith System – Viser haut en dirigeant",
+          "explanation": "Viser haut : regarder 12–15 secondes devant pour repérer les dangers tôt."
+        },
+        {
+          "id": "5.5",
+          "q": "Pourquoi un tracteur-remorque doit-il tourner plus large qu'une voiture à une intersection?",
+          "options": [
+            "Parce que les camions accélèrent plus vite",
+            "Parce que les roues de la remorque se déportent et suivent un trajet plus court que le tracteur",
+            "Parce que les miroirs déforment la distance",
+            "Ce n'est pas le cas; les camions tournent comme les voitures"
+          ],
+          "answer": 1,
+          "reference": "Principe du déport (conduite défensive)",
+          "explanation": "Les roues de la remorque coupent à l'intérieur du trajet du tracteur; le chauffeur doit donc virer assez large pour que la remorque dégage le coin."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "id": "winter-adverse-weather",
+      "title": "Conduite hivernale, en montagne et par mauvais temps",
+      "estimatedMinutes": 60,
+      "regulatoryBasis": [
+        "Exigences de pneus d'hiver et de chaînes de la Colombie-Britannique (1er oct.–30 avr. sur les routes désignées; certaines se terminent le 31 mars)",
+        "Lois provinciales et étatiques sur le chaînage (p. ex. cols de Washington, Oregon, Californie)",
+        "Programme de formation hivernale MW et règles de sécurité des chauffeurs"
+      ],
+      "objectives": [
+        "Reconnaître les dangers de glace noire et de pluie verglaçante.",
+        "Freiner et descendre les pentes en sécurité sur surfaces glissantes.",
+        "Respecter les lois de chaînage et chaîner en sécurité.",
+        "Réagir aux voiles blancs et décider quand s'arrêter.",
+        "Préparer une trousse d'urgence hivernale et prévenir le figeage du carburant."
+      ],
+      "sections": [
+        {
+          "heading": "Glace noire et pluie verglaçante",
+          "bullets": [
+            "La glace noire est la plus probable entre environ -4 °C et +4 °C, sur les tabliers de pont, les zones ombragées, les bretelles et les viaducs.",
+            "Signes d'avertissement : la route paraît mouillée mais il n'y a pas d'embruns des autres véhicules; température près du point de congélation.",
+            "La pluie verglaçante crée un vernis; si elle commence, réduire la vitesse et trouver un endroit sûr pour s'arrêter si l'adhérence est perdue."
+          ]
+        },
+        {
+          "heading": "Freinage et traction",
+          "bullets": [
+            "Ne jamais utiliser le frein moteur (Jake) ou le ralentisseur sur neige ou glace; il peut bloquer les roues motrices et causer une mise en portefeuille.",
+            "Freiner tôt, légèrement et en douceur. Avec l'ABS, appliquer une pression ferme et constante; ne pas pomper.",
+            "Faire des manœuvres douces de direction, de freinage et d'accélération.",
+            "Sur les pentes enneigées de 6 % ou plus, maintenir environ 25–30 km/h (15–20 mi/h) ou moins (programme hivernal MW). Sélectionner un rapport bas avant la descente."
+          ]
+        },
+        {
+          "heading": "Chaînes",
+          "bullets": [
+            "C.-B. : les chauffeurs doivent respecter les panneaux de pneus d'hiver et de chaînes du 1er octobre au 30 avril; sur certaines routes qui ne traversent pas de cols ou de zones à fortes chutes de neige, les exigences se terminent le 31 mars.",
+            "Les amendes en C.-B. visent notamment les véhicules utilitaires qui ne transportent pas de chaînes lorsqu'elles sont requises et le contournement d'une zone de chaînage active.",
+            "Les États montagneux américains (Washington, Oregon, Californie et autres) ont leurs propres exigences de chaînes; vérifier avant d'y entrer.",
+            "MW : transporter des chaînes d'octobre à avril sur les routes de montagne et savoir les installer. Chaîner uniquement dans les zones désignées : entièrement hors des voies de circulation, vêtements haute visibilité, feux de détresse, frein de stationnement serré."
+          ]
+        },
+        {
+          "heading": "Visibilité et voiles blancs",
+          "bullets": [
+            "Dégager toute neige et glace des feux, vitres, miroirs et du toit avant de bouger.",
+            "Dans un voile blanc, ralentir, augmenter la distance de suivi, utiliser les feux de croisement et quitter à la prochaine sortie ou halte routière sûre si vous ne voyez pas.",
+            "Ne jamais s'arrêter dans une voie de circulation. Si vous devez vous arrêter sur l'accotement, utiliser les feux de détresse et les triangles."
+          ]
+        },
+        {
+          "heading": "Préparation hivernale",
+          "bullets": [
+            "Trousse hivernale (MW : 1er octobre au 30 avril) : nourriture, eau, couvertures/sac de couchage, vêtements d'hiver, pelle, grattoir, aides de traction, câbles de survoltage, lampe de poche, triangles.",
+            "Carburant : garder les réservoirs au moins à moitié pleins; utiliser du diesel d'hiver — le carburant d'été peut figer vers -9,5 °C (15 °F). Le DEF gèle à -11 °C (12 °F).",
+            "Consulter les rapports routiers (DriveBC, 511, sites provinciaux/étatiques) avant le départ et parler tôt à la répartition en cas de tempête.",
+            "Le chauffeur a toute l'autorité pour s'arrêter en raison de la météo. Aucun chargement ne vaut une vie."
+          ]
+        }
+      ],
+      "checklist": [
+        "Inspection hivernale faite; neige et glace dégagées",
+        "Chaînes à bord et en bon état sur les routes de montagne (oct.–avr.)",
+        "Trousse hivernale en cabine",
+        "Carburant d'hiver; réservoirs au moins à moitié pleins",
+        "Météo de l'itinéraire et rapports routiers consultés",
+        "Répartition informée des retards ou des décisions d'arrêt"
+      ],
+      "keyTakeaways": [
+        "Pas de frein moteur sur glace ou neige.",
+        "Les exigences de panneaux de chaînes/pneus d'hiver en C.-B. vont du 1er oct. au 30 avr. (certaines routes se terminent le 31 mars).",
+        "La glace noire est la plus probable près du point de congélation, sur les ponts et les zones ombragées.",
+        "Les chauffeurs peuvent s'arrêter en raison de la météo sans pénalité."
+      ],
+      "sources": [
+        {
+          "title": "C.-B. – Routes désignées de pneus d'hiver et de chaînes",
+          "url": "https://www2.gov.bc.ca/gov/content/transportation/driving-and-cycling/traveller-information/seasonal/winter-driving/winter-tire-and-chain-up-routes"
+        },
+        {
+          "title": "C.-B. – Application des exigences de pneus d'hiver et de chaînes",
+          "url": "https://www2.gov.bc.ca/gov/topic.page?id=FBE381ED971A4C70AC88DC31C023C934"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "6.1",
+          "q": "Sur glace ou neige tassée, comment devez-vous utiliser le frein moteur (Jake)?",
+          "options": [
+            "Au maximum",
+            "Ne pas l'utiliser",
+            "Seulement en charge",
+            "Seulement sur route plate"
+          ],
+          "answer": 1,
+          "reference": "Programme de formation hivernale MW, module 3",
+          "explanation": "Le frein moteur agit sur les roues motrices et peut rompre l'adhérence, causant une mise en portefeuille sur surfaces glissantes."
+        },
+        {
+          "id": "6.2",
+          "q": "En Colombie-Britannique, pendant quelle période les chauffeurs doivent-ils respecter les panneaux de pneus d'hiver et de chaînes?",
+          "options": [
+            "Du 1er octobre au 30 avril (certaines routes se terminent le 31 mars)",
+            "De décembre à février seulement",
+            "Toute l'année",
+            "Seulement pendant les tempêtes déclarées"
+          ],
+          "answer": 0,
+          "reference": "Gouvernement de la C.-B. – routes de pneus d'hiver et de chaînes",
+          "explanation": "La C.-B. exige le respect des panneaux de pneus d'hiver et de chaînes du 1er octobre au 30 avril; certaines routes se terminent le 31 mars."
+        },
+        {
+          "id": "6.3",
+          "q": "Où la glace noire est-elle la plus susceptible de se former en premier?",
+          "options": [
+            "Sur les tabliers de pont et les zones ombragées près du point de congélation",
+            "Sur l'asphalte fraîchement posé en été",
+            "Seulement dans les stationnements",
+            "Seulement sous -20 °C"
+          ],
+          "answer": 0,
+          "reference": "Programme de formation hivernale MW, module 2",
+          "explanation": "Les tabliers de pont se refroidissent par le dessus et le dessous, et les zones ombragées restent gelées plus longtemps, surtout entre environ -4 °C et +4 °C."
+        },
+        {
+          "id": "6.4",
+          "q": "Avec des freins ABS sur glace, comment devez-vous freiner?",
+          "options": [
+            "Pomper rapidement la pédale",
+            "Appliquer une pression ferme et constante",
+            "Utiliser seulement la valve manuelle de remorque",
+            "Donner des coups de frein"
+          ],
+          "answer": 1,
+          "reference": "Programme de formation hivernale MW, module 3",
+          "explanation": "L'ABS module la pression automatiquement; maintenir une pression ferme et constante et ne pas pomper."
+        },
+        {
+          "id": "6.5",
+          "q": "Un blizzard réduit la visibilité presque à zéro sur une route rurale. Quelle est l'action la plus sûre?",
+          "options": [
+            "Continuer à vitesse normale",
+            "S'arrêter sur l'accotement de la voie de circulation et attendre",
+            "Ralentir et quitter à la prochaine sortie ou halte sûre; ne jamais s'arrêter dans une voie de circulation",
+            "Suivre de près le véhicule devant pour utiliser ses feux"
+          ],
+          "answer": 2,
+          "reference": "Programme de formation hivernale MW, modules 6–7",
+          "explanation": "Réduire la vitesse, augmenter l'espacement et quitter l'autoroute à un endroit sûr. S'arrêter dans une voie de circulation risque d'être heurté."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "id": "accident-emergency",
+      "title": "Protocole d'accident, de panne et d'urgence",
+      "estimatedMinutes": 60,
+      "regulatoryBasis": [
+        "49 CFR 392.22 – Signaux d'urgence; véhicules utilitaires arrêtés",
+        "49 CFR 382.303 – Dépistage post-accident",
+        "Règles de sécurité des chauffeurs MW, chapitre 7"
+      ],
+      "objectives": [
+        "Sécuriser les lieux et placer correctement les dispositifs d'avertissement.",
+        "Savoir qui appeler et dans quel ordre.",
+        "Savoir ce qu'il ne faut pas dire sur les lieux.",
+        "Recueillir photos, témoins et renseignements policiers.",
+        "Comprendre les déclencheurs de dépistage post-accident de drogues et d'alcool."
+      ],
+      "sections": [
+        {
+          "heading": "Sécurité des lieux",
+          "bullets": [
+            "S'arrêter, rester calme, vérifier s'il y a des blessés. Allumer immédiatement les feux de détresse.",
+            "Placer les dispositifs d'avertissement dès que possible et dans les 10 minutes (49 CFR 392.22).",
+            "Route à double sens : un dispositif à environ 10 pi (3 m) du véhicule du côté de la circulation vers le trafic approchant; un à environ 100 pi (30 m) vers le trafic approchant; un à environ 100 pi (30 m) dans la direction opposée, au centre de la voie ou de l'accotement occupé.",
+            "Autoroute divisée ou à sens unique : un dispositif à moins de 10 pi de l'arrière du côté de la circulation, et un à 100 pi et un à 200 pi vers le trafic approchant.",
+            "Près d'une courbe, d'une crête ou d'un obstacle : placer le dispositif d'avertissement à 100–500 pi vers l'obstacle.",
+            "Aucun signal produisant une flamme près de carburant qui fuit ou d'un chargement inflammable.",
+            "Porter des vêtements haute visibilité; rester hors des voies de circulation."
+          ]
+        },
+        {
+          "heading": "Qui appeler",
+          "bullets": [
+            "Composer le 911 si quelqu'un est blessé, s'il y a un incendie, un déversement de carburant, des marchandises dangereuses ou un danger pour la circulation.",
+            "Puis appeler la répartition MW : (269) 325-1241 ou (647) 375-6899, et écrire à safety@mwtransport.ca.",
+            "Ordre MW : protéger les lieux, composer le 911 si quelqu'un est blessé, puis appeler la répartition."
+          ]
+        },
+        {
+          "heading": "Ce qu'il ne faut PAS dire ou signer",
+          "bullets": [
+            "Ne jamais admettre la faute ni discuter de responsabilité sur les lieux. Donner les faits seulement, à la police et à la répartition.",
+            "Ne signer aucune déclaration d'un autre chauffeur, assureur ou remorqueur au sujet de la responsabilité. Les renvoyer à la sécurité MW.",
+            "Ne pas publier l'incident sur les médias sociaux.",
+            "Être courtois et s'enquérir du bien-être des autres sans discuter de faute."
+          ]
+        },
+        {
+          "heading": "Documentation",
+          "bullets": [
+            "Si c'est sécuritaire, photographier tous les véhicules, les dommages, les plaques, l'état de la route, les traces de freinage, les panneaux, les feux, la météo et les positions finales avant que les véhicules soient déplacés.",
+            "Noter : date, heure, lieu, noms, permis, assurance et coordonnées des autres chauffeurs; noms et téléphones des témoins; nom de l'agent, numéro de badge, détachement et numéro de rapport/d'événement; toute contravention délivrée.",
+            "Écrire ce qui s'est passé pendant que c'est frais. Remettre tous les documents et photos à safety@mwtransport.ca."
+          ]
+        },
+        {
+          "heading": "Dépistage post-accident de drogues et d'alcool (É.-U. – 49 CFR 382.303)",
+          "bullets": [
+            "Décès : le dépistage est requis peu importe qu'une contravention soit délivrée.",
+            "Blessure corporelle avec traitement médical immédiat hors des lieux, OU dommage invalidant exigeant le remorquage d'un véhicule : le dépistage est requis si le chauffeur du VUC reçoit une contravention pour une infraction de circulation découlant de l'accident (dans les 8 heures pour l'alcool; dans les 32 heures pour les drogues).",
+            "Le test d'alcool devrait être fait dans les 2 heures et doit cesser d'être tenté après 8 heures; le test de drogues dans les 32 heures.",
+            "Le chauffeur doit rester facilement disponible pour le dépistage, sinon il peut être réputé avoir refusé.",
+            "Canada : aucune règle fédérale équivalente à 382.303; la police peut dépister, et la politique MW s'applique. Coopérer pleinement."
+          ]
+        },
+        {
+          "heading": "Pannes",
+          "bullets": [
+            "Se ranger le plus loin possible de la route, feux de détresse allumés, dispositifs d'avertissement en place dans les 10 minutes.",
+            "Appeler la répartition/l'entretien. Rester dans la cabine ceinture bouclée si l'accotement est étroit, ou se tenir bien à l'écart de la circulation si c'est sécuritaire.",
+            "Ne jamais tenter de réparations du côté de la circulation."
+          ]
+        }
+      ],
+      "checklist": [
+        "Feux de détresse allumés",
+        "Triangles placés dans les 10 minutes (espacement correct selon le type de route)",
+        "911 composé s'il y a des blessés/dangers",
+        "Répartition MW appelée : (269) 325-1241 / (647) 375-6899",
+        "Aucune admission de faute; aucune déclaration de responsabilité signée",
+        "Photos, témoins et renseignements policiers recueillis",
+        "Disponible pour le dépistage post-accident si requis",
+        "Rapport et photos envoyés à safety@mwtransport.ca"
+      ],
+      "keyTakeaways": [
+        "Triangles dans les 10 minutes : 10 pi / 100 pi / 100 pi sur routes à double sens; 10 pi derrière et 100 pi et 200 pi vers le trafic sur autoroutes divisées.",
+        "Protéger les lieux, composer le 911 au besoin, puis la répartition.",
+        "Ne jamais admettre la faute ni signer de déclarations de responsabilité.",
+        "Dépistage post-accident américain : tout décès; ou contravention plus blessure traitée hors des lieux ou remorquage."
+      ],
+      "sources": [
+        {
+          "title": "49 CFR 392.22 Signaux d'urgence; véhicules utilitaires arrêtés",
+          "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-392/subpart-C/section-392.22"
+        },
+        {
+          "title": "49 CFR 382.303 Dépistage post-accident",
+          "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-382/subpart-C/section-382.303"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "7.1",
+          "q": "Votre camion tombe en panne sur l'accotement d'une autoroute divisée aux États-Unis. Où vont les triangles d'avertissement?",
+          "options": [
+            "10 pi derrière, et 100 pi et 200 pi derrière vers le trafic approchant",
+            "10 pi derrière, 100 pi derrière et 100 pi devant",
+            "Les trois à l'arrière de la remorque",
+            "Un seul à 50 pi derrière"
+          ],
+          "answer": 0,
+          "reference": "49 CFR 392.22(b)(2)(v)",
+          "explanation": "Sur une autoroute divisée ou à sens unique : un dispositif à moins de 10 pi de l'arrière du côté de la circulation, et des dispositifs à 100 pi et 200 pi vers le trafic approchant. Sur une route à double sens, le troisième dispositif va à 100 pi dans la direction opposée."
+        },
+        {
+          "id": "7.2",
+          "q": "Dans quel délai les dispositifs d'avertissement doivent-ils être placés après un arrêt sur une route?",
+          "options": [
+            "5 minutes",
+            "10 minutes",
+            "30 minutes",
+            "1 heure"
+          ],
+          "answer": 1,
+          "reference": "49 CFR 392.22(b)(1)",
+          "explanation": "Dès que possible, mais en tout état de cause dans les 10 minutes."
+        },
+        {
+          "id": "7.3",
+          "q": "Sur les lieux d'une collision, l'autre chauffeur vous demande de signer une note disant que l'accident était de votre faute. Que faites-vous?",
+          "options": [
+            "La signer par politesse",
+            "Refuser poliment, ne pas discuter de faute, et le renvoyer à la sécurité MW",
+            "Argumenter sur qui a raison",
+            "Offrir de payer les dommages"
+          ],
+          "answer": 1,
+          "reference": "Règles de sécurité des chauffeurs MW, chapitre 7",
+          "explanation": "Ne jamais admettre la faute ni signer de déclarations de responsabilité de tiers. Donner les faits seulement à la police et à la répartition."
+        },
+        {
+          "id": "7.4",
+          "q": "Selon les règles FMCSA, quand le dépistage post-accident de drogues et d'alcool est-il requis même si le chauffeur du VUC n'est PAS verbalisé?",
+          "options": [
+            "Tout accrochage mineur",
+            "Lorsque l'accident entraîne un décès",
+            "Lorsque le chauffeur est en retard",
+            "Jamais"
+          ],
+          "answer": 1,
+          "reference": "49 CFR 382.303(a)(1), (b)(1) et tableau",
+          "explanation": "Un décès exige le dépistage peu importe la contravention. Une blessure traitée hors des lieux ou un remorquage exige le dépistage seulement si le chauffeur du VUC est verbalisé."
+        },
+        {
+          "id": "7.5",
+          "q": "Après une collision avec blessés, quel est le bon ordre d'actions selon les règles MW?",
+          "options": [
+            "Appeler le client, prendre des photos, puis la répartition",
+            "Protéger les lieux, composer le 911, puis appeler la répartition MW",
+            "Se rendre au terminal, puis signaler",
+            "Appeler la répartition, puis quitter les lieux"
+          ],
+          "answer": 1,
+          "reference": "Règles de sécurité des chauffeurs MW, chapitre 7",
+          "explanation": "Protéger les lieux, composer le 911 si quelqu'un est blessé, puis appeler la répartition au (269) 325-1241 ou (647) 375-6899."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "id": "fatigue-drugs-health",
+      "title": "Gestion de la fatigue, conformité drogues et alcool et santé du chauffeur",
+      "estimatedMinutes": 60,
+      "regulatoryBasis": [
+        "49 CFR partie 382 – Usage et dépistage de substances contrôlées et d'alcool",
+        "49 CFR 382.201, 382.205, 382.207, 382.213, 382.215",
+        "Drug and Alcohol Clearinghouse de la FMCSA (partie 382, sous-partie G)",
+        "Tolérance zéro en Ontario pour les chauffeurs commerciaux (alcool et cannabis)",
+        "DORS/2005-313 – chauffeur déclaré hors service en cas de fatigue ou d'affaiblissement"
+      ],
+      "objectives": [
+        "Connaître les limites d'alcool aux États-Unis et au Canada.",
+        "Comprendre les types de dépistage de drogues et le Clearinghouse.",
+        "Divulguer les médicaments sur ordonnance qui peuvent affecter la conduite.",
+        "Reconnaître les signes de fatigue et d'apnée du sommeil.",
+        "Exercer le droit et le devoir de s'arrêter lorsque c'est dangereux."
+      ],
+      "sections": [
+        {
+          "heading": "Alcool",
+          "bullets": [
+            "États-Unis (382.201) : aucun chauffeur ne peut exercer des fonctions sensibles à la sécurité avec une concentration d'alcool de 0,04 ou plus.",
+            "États-Unis (382.207) : aucune fonction sensible à la sécurité dans les 4 heures suivant la consommation d'alcool.",
+            "États-Unis (382.205) : aucune consommation d'alcool en service.",
+            "Ontario : tolérance zéro — les chauffeurs commerciaux (véhicules exigeant un permis A–F ou un CVOR) ne doivent avoir aucun alcool ni aucune drogue, y compris le cannabis, dans leur organisme en conduisant.",
+            "Politique MW : tolérance zéro pour l'alcool ou les drogues, y compris le cannabis, dans les 8 heures précédant la conduite ou pendant le service."
+          ]
+        },
+        {
+          "heading": "Drogues et médicaments",
+          "bullets": [
+            "États-Unis (382.213) : aucun usage de drogue de l'annexe I; autres substances contrôlées seulement si prescrites par un praticien autorisé connaissant les antécédents du chauffeur et ayant indiqué que la substance n'affectera pas la conduite sécuritaire. Les employeurs peuvent exiger que les chauffeurs déclarent l'usage thérapeutique de médicaments.",
+            "Le cannabis demeure interdit pour les chauffeurs de VUC selon les règles fédérales américaines même là où il est légal.",
+            "Informer la sécurité MW de tout médicament sur ordonnance ou en vente libre qui cause de la somnolence ou met en garde contre l'utilisation de machines."
+          ]
+        },
+        {
+          "heading": "Dépistage et Clearinghouse",
+          "bullets": [
+            "Types de dépistage : préemploi, aléatoire, soupçon raisonnable, post-accident, retour au travail et suivi.",
+            "Refuser un test est traité comme une infraction.",
+            "Le Drug & Alcohol Clearinghouse de la FMCSA consigne les infractions; les chauffeurs au statut « prohibited » ne peuvent pas exercer de fonctions sensibles à la sécurité tant qu'ils n'ont pas terminé le processus de retour au travail."
+          ]
+        },
+        {
+          "heading": "Fatigue et apnée du sommeil",
+          "bullets": [
+            "Signes d'avertissement : paupières lourdes, bâillements, dérive de voie, sorties manquées, difficulté à se souvenir des derniers kilomètres.",
+            "Signes d'apnée du sommeil : ronflement fort, halètement pendant le sommeil, maux de tête matinaux, somnolence diurne. Signaler les préoccupations à votre médecin; une apnée non traitée augmente le risque d'accident.",
+            "Dormir 7–9 heures, garder un horaire régulier, éviter les repas lourds et l'alcool avant le sommeil.",
+            "Seul le sommeil corrige la fatigue. Le café et l'air frais sont temporaires."
+          ]
+        },
+        {
+          "heading": "Droit de s'arrêter",
+          "bullets": [
+            "Si vous êtes trop fatigué ou vous sentez en danger, arrêtez-vous au prochain endroit sûr et avisez la répartition.",
+            "Politique MW : la fatigue est un affaiblissement. Si vous êtes fatigué, vous arrêtez — avisez la répartition, stationnez en sécurité, sans questions.",
+            "Les règles canadiennes d'heures de service permettent de déclarer un chauffeur hors service si conduire compromettrait la sécurité ou la santé."
+          ]
+        }
+      ],
+      "checklist": [
+        "Aucun alcool dans les 4 heures avant le service (É.-U.) et zéro alcool/drogue en conduite commerciale en Ontario",
+        "Médicaments divulgués à la sécurité s'ils peuvent affecter la conduite",
+        "Reposé avant le quart; signes de fatigue surveillés",
+        "Coopérer à tous les dépistages requis",
+        "S'arrêter et appeler la répartition en cas de fatigue"
+      ],
+      "keyTakeaways": [
+        "Limite d'alcool VUC aux É.-U. : 0,04; aucun alcool dans les 4 heures avant le service. Chauffeurs commerciaux ontariens : zéro alcool et drogues.",
+        "Les médicaments sur ordonnance sont permis seulement si un praticien indique qu'ils n'affaibliront pas la conduite; les divulguer à la sécurité.",
+        "Refuser un test = infraction.",
+        "Les chauffeurs ont le droit et le devoir de s'arrêter en cas de fatigue."
+      ],
+      "sources": [
+        {
+          "title": "49 CFR 382.201 Concentration d'alcool",
+          "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-382/subpart-B/section-382.201"
+        },
+        {
+          "title": "49 CFR 382.207 Consommation avant le service",
+          "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-382/subpart-B/section-382.207"
+        },
+        {
+          "title": "49 CFR 382.213 Usage de substances contrôlées",
+          "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-382/subpart-B/section-382.213"
+        },
+        {
+          "title": "Drug & Alcohol Clearinghouse de la FMCSA",
+          "url": "https://clearinghouse.fmcsa.dot.gov/"
+        },
+        {
+          "title": "Ontario – Conduite avec facultés affaiblies (tolérance zéro pour les chauffeurs commerciaux)",
+          "url": "https://www.ontario.ca/page/impaired-driving"
+        },
+        {
+          "title": "FMCSA – Apnée obstructive du sommeil",
+          "url": "https://www.fmcsa.dot.gov/tags/obstructive-sleep-apnea"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "8.1",
+          "q": "Selon les règles FMCSA, quelle concentration d'alcool signifie qu'un chauffeur ne peut pas exercer de fonctions sensibles à la sécurité?",
+          "options": [
+            "0,01 ou plus",
+            "0,02 ou plus",
+            "0,04 ou plus",
+            "0,08 ou plus"
+          ],
+          "answer": 2,
+          "reference": "49 CFR 382.201",
+          "explanation": "Aucun chauffeur ne peut exercer des fonctions sensibles à la sécurité avec une concentration d'alcool de 0,04 ou plus. Les chauffeurs commerciaux ontariens sont tenus à zéro alcool."
+        },
+        {
+          "id": "8.2",
+          "q": "Selon les règles américaines, combien de temps après avoir consommé de l'alcool un chauffeur doit-il attendre avant d'exercer des fonctions sensibles à la sécurité?",
+          "options": [
+            "1 heure",
+            "4 heures",
+            "8 heures",
+            "24 heures"
+          ],
+          "answer": 1,
+          "reference": "49 CFR 382.207",
+          "explanation": "Aucune fonction sensible à la sécurité dans les quatre heures suivant la consommation d'alcool. La politique MW est plus stricte : aucun alcool dans les 8 heures précédant la conduite."
+        },
+        {
+          "id": "8.3",
+          "q": "On vous prescrit un médicament qui peut causer de la somnolence. Que devez-vous faire?",
+          "options": [
+            "Le prendre et conduire comme d'habitude",
+            "Confirmer avec le praticien prescripteur qu'il n'affectera pas la conduite sécuritaire, et informer la sécurité MW",
+            "Cesser de le prendre sans le dire à personne",
+            "Le prendre seulement en conduisant la nuit"
+          ],
+          "answer": 1,
+          "reference": "49 CFR 382.213(b), (d)",
+          "explanation": "Une substance contrôlée prescrite ne peut être utilisée que si le praticien indique qu'elle n'affectera pas la conduite sécuritaire, et les employeurs peuvent exiger la divulgation de l'usage thérapeutique."
+        },
+        {
+          "id": "8.4",
+          "q": "Vous remarquez des paupières lourdes et vous ne vous souvenez pas des derniers kilomètres. Que devez-vous faire?",
+          "options": [
+            "Ouvrir la fenêtre et continuer",
+            "Boire du café et accélérer pour arriver plus tôt",
+            "Vous ranger au prochain endroit sûr, vous reposer et aviser la répartition",
+            "Monter le volume de la radio"
+          ],
+          "answer": 2,
+          "reference": "Règles de sécurité des chauffeurs MW, chapitre 4; dispositions sur la fatigue du DORS/2005-313",
+          "explanation": "Seul le sommeil corrige la fatigue. La politique MW permet aux chauffeurs de s'arrêter lorsqu'ils sont fatigués, sans questions."
+        },
+        {
+          "id": "8.5",
+          "q": "Que se passe-t-il si un chauffeur refuse un test de drogues ou d'alcool requis?",
+          "options": [
+            "Rien",
+            "C'est traité comme une infraction",
+            "Le chauffeur reçoit seulement un avertissement",
+            "Le test est reporté sans conséquence"
+          ],
+          "answer": 1,
+          "reference": "49 CFR partie 382 (refus)",
+          "explanation": "Le refus de se soumettre à un test requis est traité comme une infraction et est signalé au Clearinghouse."
+        }
+      ]
+    }
+  ]
+}

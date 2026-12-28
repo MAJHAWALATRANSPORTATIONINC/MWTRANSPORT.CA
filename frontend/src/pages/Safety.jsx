@@ -11,8 +11,8 @@ export default function Safety() {
   const { d, lang } = useLang();
   const p = d.safetyPage;
   const w = lang === "fr"
-    ? { eyebrow: "Programme de formation hivernale", title: "Programme de formation hivernale — 8 modules + test noté", text: "Conçu par IA pour nos chauffeurs de classe 1/AZ : glace noire, chaînage, frein moteur, carburant, survie au grand froid et plus.", cta: "Ouvrir le centre de formation" }
-    : { eyebrow: "Winter Training Program", title: "Winter Training Program — 8 Modules + Scored Test", text: "AI-built for our Class 1/AZ drivers: black ice, chain-up laws, engine-brake rules, fuel gelling, extreme-cold survival and more.", cta: "Open the Training Center" };
+    ? { eyebrow: "Portail de formation des chauffeurs", title: "Formation commerciale — 8 chapitres + quiz", text: "Inspections, heures de service, arrimage, douanes, conduite défensive, hiver, urgences et fatigue — avec quiz notés et dossier d'achèvement imprimable.", cta: "Ouvrir le portail de formation" }
+    : { eyebrow: "Driver Training Portal", title: "Commercial Driver Training — 8 Chapters + Quizzes", text: "Inspections, hours of service, cargo, customs, defensive driving, winter, emergencies and fatigue — with scored quizzes and a printable completion record.", cta: "Open the Training Portal" };
 
   return (
     <div data-testid="safety-page">

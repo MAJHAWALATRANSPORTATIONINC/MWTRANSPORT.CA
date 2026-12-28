@@ -144,6 +144,53 @@ video[data-testid$="-player"] {
     background: #000;
 }
 
+@media print {
+    body {
+        background: #fff !important;
+        background-image: none !important;
+        color: #111 !important;
+    }
+    .mw-grain::after,
+    .no-print,
+    [data-testid="site-header"],
+    [data-testid="site-footer"],
+    [data-testid="chat-open-btn"],
+    [data-testid="chat-panel"],
+    [data-testid="mobile-cta-bar"],
+    [data-testid="shipper-reach"] {
+        display: none !important;
+    }
+    body * {
+        visibility: hidden;
+    }
+    #training-certificate,
+    #training-certificate *,
+    #training-wallet-card,
+    #training-wallet-card * {
+        visibility: visible !important;
+        color: #111 !important;
+        background: #fff !important;
+        box-shadow: none !important;
+    }
+    #training-certificate {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        border: 1px solid #111 !important;
+        padding: 24px !important;
+    }
+    #training-wallet-card {
+        position: absolute;
+        left: 0;
+        top: 980px;
+        width: 360px;
+        border: 2px solid #111 !important;
+        padding: 16px !important;
+        page-break-before: always;
+    }
+}
+
 @media (max-width: 640px) {
     .mw-map-city,
     .mw-map-region {

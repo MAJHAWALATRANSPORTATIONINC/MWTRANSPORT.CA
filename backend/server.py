@@ -51,7 +51,7 @@ CAREERS (applications at /careers, emailed to hr@mwtransport.ca):
 - Dispatch team: Nimrat Sandhu and Simran, dispatchers on duty 24/7.
 
 TRAINING & SAFETY:
-- Winter Training Program (/training): 8 AI-built modules (winter pre-trip, black ice, engine-brake rules, chain-up laws, fuel/DEF, shutdown decisions, survival kit, post-trip) + scored winter test.
+- Driver Training Portal (/training): 8 compliance chapters (inspections, HOS/ELD, cargo securement, customs, defensive driving, winter, emergencies, fatigue) with end-of-chapter quizzes (4/5 to pass) and a printable completion record.
 - Driver Safety Rules (/safety-rules): 8 chapters (HOS/ELD, inspections, load securement, defensive driving, winter, border, incident protocol, equipment care) + rules quiz + printable signed PDF.
 
 BEHAVIOR:

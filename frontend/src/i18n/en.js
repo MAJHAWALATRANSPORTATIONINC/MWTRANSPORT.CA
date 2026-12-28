@@ -69,7 +69,7 @@ export const en = {
     servicesH: "Services",
     legalH: "Legal",
     contactH: "Contact",
-    links: ["About Us", "Careers / Drivers", "Safety & Compliance", "Request a Quote", "Contact", "Payment Options"],
+    links: ["About Us", "Careers / Drivers", "Safety & Compliance", "Driver Training", "Request a Quote", "Contact", "Payment Options"],
     serviceLinks: [
       "Dry Van / General Freight",
       "Flatbed & Oversize",
@@ -784,10 +784,10 @@ export const en = {
   },
   trainingPage: {
     hero: {
-      eyebrow: "Training Center",
-      title: "Train Like Winter Is Coming",
+      eyebrow: "Driver Training Portal",
+      title: "Chapter-by-Chapter Commercial Driver Training",
       description:
-        "Our AI-built training program turns every Majha Wala driver into a winter professional — eight modules, real numbers, and a scored test to prove it.",
+        "Eight compliance chapters for Canada–US operations, end-of-chapter quizzes, and a printable Driver Compliance & Completion Record.",
     },
     quizTitle: "Winter Knowledge Test",
     quizDesc: "10 questions from the 8 modules above. Score 7/10 or better to pass.",

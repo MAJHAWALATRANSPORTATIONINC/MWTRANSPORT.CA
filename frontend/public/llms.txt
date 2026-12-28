@@ -20,6 +20,7 @@ USDOT 4163476 · MC 1600290 · $750,000 BIPD liability insurance · FMCSA-compli
 - / — homepage with coverage map and fleet photos
 - /services — full service details
 - /safety — safety program and FMCSA record
+- /training — chapter-by-chapter commercial driver training portal with quizzes and a printable completion record
 - /about — company story and ownership
 - /quote — freight quote request form
 - /contact — phone, emails, terminal addresses and maps

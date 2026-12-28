@@ -110,8 +110,8 @@ const TOPICS = [
       "glace noire",
     ],
     reply: {
-      en: "The Winter Training Program is at /training. It includes 8 modules: winter pre-trip, black ice, engine-brake rules, chain-up laws, fuel/DEF, shutdown decisions, survival kit, and post-trip, plus a scored winter test.",
-      fr: "Le programme de formation hivernale est à /training. Il comprend 8 modules : inspection hivernale, glace noire, frein moteur, chaînes, carburant/DEF, décisions d'arrêt, trousse de survie et inspection après voyage, plus un test hivernal noté.",
+      en: "The Driver Training Portal is at /training. It has 8 compliance chapters (inspections, HOS/ELD, cargo, customs, defensive driving, winter, emergencies, fatigue), end-of-chapter quizzes with a 4/5 pass mark, and a printable completion record.",
+      fr: "Le portail de formation des chauffeurs est à /training. Il compte 8 chapitres de conformité (inspections, HOS/ELD, arrimage, douanes, conduite défensive, hiver, urgences, fatigue), des quiz de fin de chapitre avec note de passage 4/5, et un dossier d'achèvement imprimable.",
     },
   },
   {
