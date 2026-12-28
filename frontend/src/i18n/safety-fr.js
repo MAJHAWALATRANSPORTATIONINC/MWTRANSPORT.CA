@@ -103,7 +103,7 @@ export const rulesPage = {
       rules: [
         "Ne dépassez jamais les limites HOS — 13 h de conduite / 14 h de service par jour au Canada; 11/14 selon les règles américaines au sud.",
         "Enregistrez chaque changement de statut sur l'ELD au moment où il se produit — aucune saisie après coup, sans exception.",
-        "Prenez la pause obligatoire de 30 minutes dans les 8 premières heures de conduite.",
+        "Règle américaine (FMCSA) : prenez une pause de 30 minutes après 8 heures cumulatives de conduite. Le Canada n'a pas de règle équivalente de pause de 30 minutes.",
         "Si la répartition et votre horloge HOS ne concordent pas, l'horloge gagne. Avisez la répartition immédiatement — refuser un chargement illégal n'est jamais puni.",
         "Gardez les 14 derniers jours de registres disponibles pour inspection en tout temps.",
         "Signalez toute panne d'ELD à la répartition dans les 24 heures et tenez des registres papier jusqu'à la réparation.",
@@ -164,7 +164,7 @@ export const rulesPage = {
       title: "7. Protocole incident, accident et panne",
       rules: [
         "Après toute collision : protégez la scène, composez le 911 si quelqu'un est blessé, puis appelez la répartition — dans cet ordre.",
-        "Placez les triangles d'avertissement dans les 10 minutes : 30 m derrière, 30 m devant sur routes divisées, selon la réglementation.",
+        "Placez les triangles d'avertissement dans les 10 minutes (49 CFR §392.22). Autoroute divisée ou à sens unique : 10 pi derrière, puis 100 pi et 200 pi derrière vers le trafic approchant. Route à double sens : 10 pi vers le trafic approchant, 100 pi derrière et 100 pi devant.",
         "Photographiez tout avant le déplacement des véhicules, si c'est sécuritaire.",
         "N'admettez jamais la faute sur place — les faits seulement, à la police et à la répartition.",
         "Les tests d'alcool et de drogues post-accident sont obligatoires selon la FMCSA et les règles canadiennes — coopérez pleinement.",
@@ -198,7 +198,7 @@ export const rulesPage = {
     retake: "Recommencer",
     questions: [
       { q: "Temps de conduite quotidien maximal au Canada (HOS) :", options: ["10 heures", "11 heures", "13 heures", "16 heures"], answer: 2 },
-      { q: "La pause de 30 minutes doit être prise dans les premières :", options: ["4 heures", "8 heures", "10 heures", "12 heures"], answer: 1 },
+      { q: "Aux États-Unis (FMCSA), la pause de 30 minutes est requise après :", options: ["4 heures de service", "8 heures cumulatives de conduite", "10 heures de conduite", "12 heures écoulées"], answer: 1 },
       { q: "Le chargement doit être revérifié dans les premiers :", options: ["80 km (50 milles)", "10 km", "500 km", "Le lendemain"], answer: 0 },
       { q: "Nombre minimal de sangles par pièce :", options: ["1", "2", "4", "8"], answer: 1 },
       { q: "Distance de suivi minimale à vitesse d'autoroute :", options: ["2 secondes", "4 secondes", "6 secondes", "1 seconde"], answer: 2 },

@@ -103,7 +103,7 @@ export const rulesPage = {
       rules: [
         "Never exceed HOS limits — 13 hours driving / 14 hours on-duty per day in Canada; 11/14 under US rules when running south.",
         "Log every duty-status change on the ELD the moment it happens — no back-filling, no exceptions.",
-        "Take the required 30-minute break within the first 8 hours of driving.",
+        "U.S. (FMCSA) rule: take a 30-minute break after 8 cumulative hours of driving. Canada has no equivalent 30-minute break rule.",
         "If dispatch and your HOS clock disagree, the clock wins. Tell dispatch immediately — you will never be punished for refusing an illegal load.",
         "Keep the previous 14 days of logs available for inspection at all times.",
         "Report any ELD malfunction to dispatch within 24 hours and keep paper logs until it is fixed.",
@@ -164,7 +164,7 @@ export const rulesPage = {
       title: "7. Incident, Accident & Breakdown Protocol",
       rules: [
         "After any collision: protect the scene, call 911 if anyone is hurt, then call dispatch — in that order.",
-        "Set out warning triangles within 10 minutes: 30 m behind, 30 m ahead on divided highways, per regulation.",
+        "Set out warning triangles within 10 minutes (49 CFR §392.22). Divided or one-way highway: 10 ft behind, then 100 ft and 200 ft behind toward approaching traffic. Two-way road: 10 ft toward approaching traffic, 100 ft behind, and 100 ft ahead.",
         "Take photos of everything before units are moved, if it is safe to do so.",
         "Never admit fault or discuss responsibility at the scene — facts only, to police and dispatch.",
         "Post-accident drug and alcohol testing is mandatory per FMCSA/Canadian rules — cooperate fully.",
@@ -198,7 +198,7 @@ export const rulesPage = {
     retake: "Retake",
     questions: [
       { q: "Maximum daily driving time in Canada under HOS:", options: ["10 hours", "11 hours", "13 hours", "16 hours"], answer: 2 },
-      { q: "The 30-minute break must be taken within the first:", options: ["4 hours", "8 hours", "10 hours", "12 hours"], answer: 1 },
+      { q: "In the United States (FMCSA), the 30-minute break is required after:", options: ["4 hours on duty", "8 cumulative hours of driving", "10 hours of driving", "12 hours elapsed"], answer: 1 },
       { q: "Loads must be re-inspected within the first:", options: ["80 km (50 miles)", "10 km", "500 km", "Next day"], answer: 0 },
       { q: "Minimum tie-downs per piece of cargo:", options: ["1", "2", "4", "8"], answer: 1 },
       { q: "Minimum following distance at highway speed:", options: ["2 seconds", "4 seconds", "6 seconds", "1 second"], answer: 2 },

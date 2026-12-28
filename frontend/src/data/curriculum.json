@@ -1,0 +1,1499 @@
+{
+  "meta": {
+    "programTitle": "MW Transport Professional Driver Training Program",
+    "programTitleFr": "Programme de formation professionnelle des chauffeurs MW Transport",
+    "carrier": "Majha Wala Transportation Inc.",
+    "website": "mwtransport.ca",
+    "usdot": "4163476",
+    "mc": "1600290",
+    "operation": "Canada–US cross-border carrier; terminals in Edmonton AB (HQ), Vaughan ON and Caledon ON",
+    "version": "1.0-research-draft",
+    "preparedOn": "2026-12-27",
+    "languages": [
+      "en"
+    ],
+    "languageNote": "Content is written in English. The live site is bilingual (EN/FR toggle stored in localStorage 'mw-lang'), so a French translation matching frontend/src/i18n/safety-fr.js style is required before publishing.",
+    "purpose": "Chapter-by-chapter driver training with an end-of-chapter knowledge check, designed to document that Majha Wala Transportation trains its drivers (due diligence / liability reduction). It supplements, and does not replace, provincial licensing curricula (e.g., Ontario MELT, Alberta Class 1 MELT), company policy, or the regulations themselves.",
+    "contacts": {
+      "dispatchPhones": [
+        "(269) 325-1241",
+        "(647) 375-6899"
+      ],
+      "dispatchEmail": "dispatch@mwtransport.ca",
+      "safetyEmail": "safety@mwtransport.ca"
+    },
+    "assessment": {
+      "questionsPerChapter": 5,
+      "totalQuestions": 40,
+      "recommendedChapterPassMark": "4 of 5 (80%)",
+      "recommendedFinalExam": "Optional cumulative exam drawn from all chapters; 32 of 40 (80%) to pass",
+      "retakePolicy": "Driver reviews the chapter, then retakes the quiz. Record every attempt.",
+      "completionRecord": {
+        "fields": [
+          "Driver full name",
+          "Licence number and class/jurisdiction",
+          "Employee/driver ID",
+          "Chapter number and title",
+          "Date started",
+          "Date completed",
+          "Quiz score and attempts",
+          "Driver signature",
+          "Trainer/Safety manager name and signature",
+          "Language of training (EN/FR)"
+        ],
+        "retentionNote": "Keep signed completion records in the driver qualification file. Retention periods vary by jurisdiction and insurer; confirm with Safety and the insurer.",
+        "acknowledgementText": "I confirm that I completed this chapter, understood the material, had the opportunity to ask questions, and agree to follow these procedures and all applicable Canadian and US regulations."
+      }
+    },
+    "correctionsToBrief": [
+      "Warning triangles (49 CFR 392.22): on a two-way road the three devices go 10 ft from the vehicle toward approaching traffic, 100 ft toward approaching traffic, and 100 ft in the opposite direction. The 200 ft placement applies only on divided or one-way highways (10 ft behind, plus 100 ft and 200 ft toward approaching traffic). The brief's '10 ft, 100 ft, 200 ft' is only the divided-highway case.",
+      "Steer axle weight: there is no universal 12,000 lb / 5,500 kg steer limit. US federal law caps any single axle at 20,000 lb (23 CFR 658.17), and the steer is also limited by tire and axle ratings. Ontario caps a tractor front steering axle at 7,700 kg (O. Reg. 413/05). Alberta limits vary by configuration (e.g., 7,300 kg on some tractor-trailers). Drivers must follow the scale ticket, permits and the lowest applicable limit.",
+      "Tandem axle weight: US federal 34,000 lb is correct. Canada is provincial: Alberta tandem trailer axle 17,000 kg (duals); Ontario tandem up to 18,000–19,100 kg depending on spread and tires. 17,000 kg is not a Canada-wide number.",
+      "Tire tread: US 4/32 in steer and 2/32 in other (49 CFR 393.75) is correct. Canadian limits are in millimetres and differ: NSC Standard 11 about 3 mm steer / 2 mm other; Ontario Reg. 625 3 mm front tires (vehicles over 4,500 kg) / 1.5 mm elsewhere. The existing winter module's 6/32 steer and 4/32 other is a stricter company winter practice, not the legal minimum.",
+      "The 30-minute break is a US rule (after 8 cumulative hours of driving). Canada has no 30-minute break rule; Canada instead requires 10 hours off-duty per day including 8 consecutive.",
+      "Roadside logs: Canada requires the current day plus the previous 14 days of records of duty status; the US requires the current day plus the previous 7 days.",
+      "Post-accident testing in Canada: FMCSA Part 382 applies to MW drivers while operating in the US. Canada has no federal post-accident testing rule equivalent to 382.303; provincial/company policy and police testing apply. Framed accordingly in Chapter 7 and 8."
+    ]
+  },
+  "chapters": [
+    {
+      "number": 1,
+      "id": "inspections",
+      "title": "Pre-Trip, En-Route and Post-Trip Inspections",
+      "estimatedMinutes": 60,
+      "regulatoryBasis": [
+        "CCMTA NSC Standard 13 – Trip Inspection (adopted by provinces; Ontario: Highway Traffic Act s. 107 and O. Reg. 199/07, Schedule 1)",
+        "49 CFR 396.11 – Driver vehicle inspection report(s)",
+        "49 CFR 396.13 – Driver inspection before driving",
+        "49 CFR 393.75 – Tires",
+        "CVSA North American Standard Out-of-Service Criteria (roadside)"
+      ],
+      "objectives": [
+        "Complete a systematic daily inspection that meets Canadian trip-inspection rules and US pre-trip requirements.",
+        "Tell a minor defect from a major defect and know when the vehicle must not move.",
+        "Perform the air brake checks: governor cut-out, applied leakage, low-air warning and spring-brake pop-out.",
+        "Apply the correct tire tread limits for the US and for Canada.",
+        "Complete and submit inspection reports (Canadian daily inspection report / US DVIR) and review the previous report before driving."
+      ],
+      "sections": [
+        {
+          "heading": "Why inspections matter",
+          "content": "A documented inspection is the driver's first line of defence and the carrier's evidence of due diligence. In Canada, NSC Standard 13 (in Ontario, O. Reg. 199/07) requires a daily inspection of every system and component in Schedule 1 before the vehicle is driven. In the US, 49 CFR 396.13 requires the driver to be satisfied the vehicle is in safe operating condition before driving, and to review and sign the last DVIR if one lists defects."
+        },
+        {
+          "heading": "Canadian daily (trip) inspection – key rules (Ontario O. Reg. 199/07)",
+          "content": "Schedule 1 applies to trucks, tractors and trailers. The inspection must cover every system and component in Column 1 and be adequate to find any minor defect (Column 2) or major defect (Column 3). A daily inspection is valid for 24 hours. The driver must keep monitoring the vehicle during the trip.",
+          "bullets": [
+            "Report contents: plate number and jurisdiction, operator name, date and time, location of inspection, printed name of the inspector, odometer reading, any major and minor defects (or a statement that none were found), and the inspector's signed statement that the vehicle was inspected per the regulation.",
+            "Minor defect found en route: record it on the report and notify the operator by a means likely to reach them quickly. The driver may continue only after recording it.",
+            "Major defect: the vehicle must not be driven until repaired (HTA s. 107(11); major defects are prescribed in O. Reg. 199/07 s. 2).",
+            "Submit the completed report to the operator as soon as possible and no later than 20 days after the inspection ceases to be valid.",
+            "Roadside inspection reports or notices issued by enforcement must be submitted to the operator as soon as possible and no later than 20 days after receipt."
+          ]
+        },
+        {
+          "heading": "Minor vs major defects – Schedule 1 examples",
+          "table": {
+            "columns": [
+              "System",
+              "Minor defect (record, report, may continue)",
+              "Major defect (do not drive until repaired)"
+            ],
+            "rows": [
+              [
+                "Air brake system",
+                "Audible air leak; slow air pressure build-up",
+                "Pushrod stroke beyond adjustment limit; air loss exceeds prescribed limit; inoperative tractor protection system; low air warning fails or is activated; inoperative service, parking or emergency brake"
+              ],
+              [
+                "Coupling devices",
+                "Coupler or mounting has loose or missing fastener",
+                "Coupler insecure or movement exceeds limit; coupling or locking mechanism damaged or fails to lock; defective, incorrect or missing safety chain or cable"
+              ],
+              [
+                "Cargo securement",
+                "Insecure or improper load covering",
+                "Insecure cargo; absence, failure or deterioration of required securement device or covering"
+              ],
+              [
+                "Lamps and reflectors",
+                "A required lamp does not function; reflector missing or partly missing",
+                "When lamps are required: both low-beam headlamps fail, or both rearmost tail lamps fail. At all times: a rearmost turn-signal lamp fails, or both rearmost brake lamps fail"
+              ],
+              [
+                "Tires",
+                "Damaged tread or sidewall; tire leaking if leak cannot be heard",
+                "Flat tire; leak that can be felt or heard; tread below wear limit; tire contacting another tire or vehicle component; marked 'Not for highway use'; exposed cords"
+              ],
+              [
+                "Wheels, hubs, fasteners",
+                "Hub oil below minimum (sight glass); leaking wheel seal",
+                "Loose, missing or ineffective fastener; cracked or broken wheel or rim; evidence of imminent wheel, hub or bearing failure"
+              ],
+              [
+                "Steering",
+                "Steering wheel lash greater than normal",
+                "Steering wheel insecure or not responding normally; lash exceeds prescribed limit"
+              ],
+              [
+                "Emergency equipment",
+                "Emergency equipment missing, damaged or defective",
+                "—"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "US DVIR – 49 CFR 396.11 and 396.13",
+          "bullets": [
+            "At the end of each day's work the driver prepares a written (or electronic) report on each vehicle operated, covering at least: service brakes including trailer brake connections, parking brake, steering, lighting and reflectors, tires, horn, wipers, mirrors, coupling devices, wheels and rims, and emergency equipment.",
+            "The report lists any defect that would affect safe operation or cause a breakdown. Under 396.11, no report is required if no defect is found — but MW company policy requires a report every shift, and Canadian rules require a daily inspection report regardless.",
+            "The driver signs the report. The carrier must repair safety-affecting defects and certify the repair (or that repair is unnecessary) before the vehicle is operated again, and keep DVIRs for three months.",
+            "Before driving, the next driver reviews the last DVIR and signs it to acknowledge review and that required repairs were certified (396.13)."
+          ]
+        },
+        {
+          "heading": "Air brake checks (CDL inspection procedure)",
+          "bullets": [
+            "Governor cut-out: chock wheels, build air; governor cuts out at approximately 120–140 psi.",
+            "Applied leakage test: engine off, key on, parking brakes released (and trailer supply valve open on combinations), fully apply the foot brake and hold for one minute after the gauge stabilizes. Pressure must not drop more than 3 psi in one minute for a single vehicle, or 4 psi for a combination.",
+            "Low-air warning: fan the brakes down; the warning (buzzer, light or wig-wag) must activate before pressure drops below 55 psi (or the manufacturer's specified level).",
+            "Spring brake / tractor protection: keep fanning; the parking brake valve should pop out between 20 and 45 psi. On combinations the trailer air supply valve should pop out at the same time or before the tractor valve.",
+            "Drain air tanks at least once per shift in winter; moisture freezes and can disable brakes."
+          ]
+        },
+        {
+          "heading": "Tires, lights and coupling",
+          "bullets": [
+            "US (49 CFR 393.75): front (steer) tires at least 4/32 inch tread; all other tires at least 2/32 inch. No tire with exposed ply or belt, tread or sidewall separation, flat or audible leak, or a cut exposing ply.",
+            "Canada: limits are in millimetres. NSC Standard 11 maintenance standard: about 3 mm on front tires and 2 mm on rear tires. Ontario Reg. 625: 3 mm on front tires of vehicles over 4,500 kg and 1.5 mm elsewhere. Tread below the wear limit is a major defect on the Ontario daily inspection.",
+            "MW winter practice (existing winter module): 6/32 inch steers and 4/32 inch drives/trailers — stricter than the legal minimum.",
+            "Coupling: fifth wheel locked, jaws closed around the kingpin shank (not the head), release handle seated, no gap between fifth wheel and trailer apron, safety chains/cables correct, gladhands sealed with no leaks, electrical cord secure. Do a tug test in low gear."
+          ]
+        },
+        {
+          "heading": "En-route and post-trip",
+          "bullets": [
+            "At every stop, walk around: tires, lights, coupling, air lines, load securement, leaks, and seal integrity.",
+            "Post-trip: inspect again, record defects, and submit the report so maintenance can repair before the next driver.",
+            "Never move a unit with a major defect or an out-of-service condition. Red-tag it and call maintenance/dispatch."
+          ]
+        }
+      ],
+      "checklist": [
+        "Valid daily inspection report / DVIR in the vehicle, signed",
+        "Previous DVIR reviewed and signed (US, 396.13)",
+        "Air brake checks completed: cut-out, leakage, low-air warning, spring brakes",
+        "Tires meet tread limits, inflated, no damage; wheels and fasteners secure",
+        "All required lamps and reflectors working",
+        "Fifth wheel locked, gladhands and electrical cord secure, tug test done",
+        "Emergency equipment present: triangles/reflectors, fire extinguisher, spare fuses",
+        "Defects recorded and reported; major defects repaired before moving"
+      ],
+      "keyTakeaways": [
+        "A Canadian daily inspection is valid for 24 hours and must be documented even when no defects are found.",
+        "Minor defects are recorded and reported; major defects mean the vehicle does not move.",
+        "Combination vehicles: applied air loss must not exceed 4 psi in one minute.",
+        "US tread minimums are 4/32 inch (steer) and 2/32 inch (other); Canadian limits are in mm and differ by province.",
+        "In the US a DVIR is only required when defects are found, but MW requires one every shift."
+      ],
+      "sources": [
+        {
+          "title": "Ontario O. Reg. 199/07 Commercial Motor Vehicle Inspections (Schedule 1)",
+          "url": "https://www.ontario.ca/laws/regulation/070199"
+        },
+        {
+          "title": "49 CFR 396.11 Driver vehicle inspection reports",
+          "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-396/subpart-A/section-396.11"
+        },
+        {
+          "title": "49 CFR 396.13 Driver inspection",
+          "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-396/section-396.13"
+        },
+        {
+          "title": "49 CFR 393.75 Tires",
+          "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-393/subpart-G/section-393.75"
+        },
+        {
+          "title": "CDL air brake check procedure (Georgia DDS, Section 11)",
+          "url": "https://dds.georgia.gov/section-11m12"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "1.1",
+          "q": "During your Ontario pre-trip you find a coupling locking mechanism that fails to lock. Under Schedule 1 this is a major defect. What do you do?",
+          "options": [
+            "Record it and drive carefully to the next terminal",
+            "Do not drive the vehicle until the defect is repaired",
+            "Record it as a minor defect and continue",
+            "Drive only if dispatch approves by phone"
+          ],
+          "answer": 1,
+          "reference": "O. Reg. 199/07 Schedule 1, Part 4 (Coupling Devices) and s. 2; HTA s. 107(11)",
+          "explanation": "A coupling or locking mechanism that is damaged or fails to lock is a major defect. A vehicle with a major defect must not be driven until it is repaired."
+        },
+        {
+          "id": "1.2",
+          "q": "How long is a Canadian daily inspection valid?",
+          "options": [
+            "12 hours",
+            "24 hours",
+            "48 hours",
+            "Until the end of the trip"
+          ],
+          "answer": 1,
+          "reference": "O. Reg. 199/07 s. 6(3)",
+          "explanation": "A daily inspection is valid for 24 hours. After that a new inspection and report are required."
+        },
+        {
+          "id": "1.3",
+          "q": "During the applied leakage test on a tractor-trailer, what is the maximum allowable air pressure drop in one minute?",
+          "options": [
+            "2 psi",
+            "3 psi",
+            "4 psi",
+            "6 psi"
+          ],
+          "answer": 2,
+          "reference": "CDL air brake inspection procedure (combination vehicle)",
+          "explanation": "With the brakes fully applied, pressure must not drop more than 4 psi in one minute on a combination vehicle (3 psi for a single vehicle)."
+        },
+        {
+          "id": "1.4",
+          "q": "You are running in the United States. What is the minimum tread depth for a steer (front) tire under FMCSA rules?",
+          "options": [
+            "2/32 inch",
+            "4/32 inch",
+            "6/32 inch",
+            "1/32 inch"
+          ],
+          "answer": 1,
+          "reference": "49 CFR 393.75(b)",
+          "explanation": "US rules require at least 4/32 inch on front tires of a truck or truck tractor and at least 2/32 inch on other tires. Canadian limits are expressed in millimetres and differ."
+        },
+        {
+          "id": "1.5",
+          "q": "In the US, before driving a tractor, what must you do with the last driver vehicle inspection report (DVIR) if it lists defects?",
+          "options": [
+            "Nothing, it belongs to the previous driver",
+            "Review it and sign it to acknowledge the review and that required repairs were certified",
+            "Mail it to FMCSA",
+            "Keep it only if you found new defects"
+          ],
+          "answer": 1,
+          "reference": "49 CFR 396.13(b)–(c)",
+          "explanation": "Before driving, the driver must review the last DVIR when one was required and sign it to acknowledge review and certification of repairs."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "id": "hos-eld",
+      "title": "Hours of Service and ELD Compliance – Canada and US Cross-Border",
+      "estimatedMinutes": 75,
+      "regulatoryBasis": [
+        "Commercial Vehicle Drivers Hours of Service Regulations, SOR/2005-313 (Canada)",
+        "CCMTA Hours of Service Application Guide (June 2, 2024)",
+        "49 CFR Part 395 – Hours of Service of Drivers (US)",
+        "49 CFR 395.8, 395.11, 395.22, 395.34 – RODS, supporting documents, ELD and malfunctions"
+      ],
+      "objectives": [
+        "Apply Canadian daily limits (13 h driving, 14 h on-duty, 16 h elapsed) and US limits (11 h driving, 14 h window, 30-minute break).",
+        "Apply Canadian cycles (Cycle 1: 70 h/7 days; Cycle 2: 120 h/14 days) and US 60/70-hour limits.",
+        "Use sleeper-berth splits correctly in each country.",
+        "Follow ELD malfunction procedures in Canada and the US.",
+        "Carry the roadside inspection packet required in each country."
+      ],
+      "sections": [
+        {
+          "heading": "Canada – daily limits (south of 60°N)",
+          "bullets": [
+            "No driving after 13 hours of driving time in a day.",
+            "No driving after 14 hours of on-duty time in a day.",
+            "No driving after 16 hours of elapsed time from the start of the work shift (the work shift starts after at least 8 consecutive hours off-duty).",
+            "Daily off-duty: at least 10 hours off-duty in a day, including at least 8 consecutive hours off-duty; the remaining 2 hours must be in blocks of at least 30 minutes and not part of the 8 consecutive hours.",
+            "A driver must have taken at least 24 consecutive hours off-duty in the preceding 14 days.",
+            "Canada has no 30-minute break requirement like the US rule."
+          ]
+        },
+        {
+          "heading": "Canada – cycles and resets",
+          "bullets": [
+            "Cycle 1: no driving after 70 hours on-duty in any 7 days. Reset with at least 36 consecutive hours off-duty.",
+            "Cycle 2: no driving after 120 hours on-duty in any 14 days. Reset with at least 72 consecutive hours off-duty.",
+            "Cycle 2: a driver must take at least 24 consecutive hours off-duty before accumulating more than 70 hours on-duty since the last 24-hour off-duty period.",
+            "Switching cycles requires the reset for the cycle being left (36 h from Cycle 1, 72 h from Cycle 2).",
+            "Deferral of daily off-duty time (s. 16) allows up to 2 hours of daily off-duty to be deferred to the next day under strict conditions; it cannot be combined with sleeper-berth splitting."
+          ]
+        },
+        {
+          "heading": "Canada – sleeper berth and personal use",
+          "bullets": [
+            "Single driver: daily off-duty may be split into no more than 2 sleeper-berth periods, neither shorter than 2 hours, totalling at least 10 hours.",
+            "Team drivers: sleeper periods of at least 4 hours each, totalling at least 8 hours.",
+            "The 16-hour elapsed clock excludes qualifying sleeper periods (2 h or more for singles that pair to at least 10 h).",
+            "Personal use of the commercial vehicle is recorded as off-duty only if conditions are met, including: not used in the course of business, trailer unhitched, and no more than 75 km driven for personal use in a day (actual distance travelled)."
+          ]
+        },
+        {
+          "heading": "United States – property-carrying drivers (49 CFR 395)",
+          "bullets": [
+            "11-hour driving limit after 10 consecutive hours off duty.",
+            "14-hour window: no driving beyond the 14th consecutive hour after coming on duty; off-duty time does not extend the window.",
+            "30-minute break required after 8 cumulative hours of driving without a 30-minute interruption; any non-driving period of 30 consecutive minutes counts (on-duty not driving, off-duty or sleeper).",
+            "60 hours on duty in 7 days or 70 hours in 8 days; a 34-consecutive-hour restart resets the 7/8-day period.",
+            "Sleeper berth split: one period of at least 7 consecutive hours in the sleeper berth and another period (in or out of the sleeper) of at least 2 hours; the pair must total at least 10 hours. Neither qualifying period counts against the 14-hour window.",
+            "Adverse driving conditions: the 11-hour and 14-hour limits may be extended by up to 2 hours.",
+            "Short-haul exception: 150 air-mile radius and return within 14 hours."
+          ]
+        },
+        {
+          "heading": "Crossing the border",
+          "bullets": [
+            "While driving in Canada, Canadian rules apply; while driving in the US, US rules apply. A driver who enters the US must be in compliance with US limits for the US portion, and vice versa.",
+            "Practical rule: plan to the stricter limit that applies to where you will be driving, and keep records that satisfy both.",
+            "If dispatch and your hours disagree, the hours win. MW policy: drivers are never punished for refusing an illegal load."
+          ]
+        },
+        {
+          "heading": "ELD malfunction",
+          "bullets": [
+            "US (395.34): note the malfunction and notify the carrier in writing within 24 hours; reconstruct RODS for the current day and previous 7 days on paper logs unless retrievable from the ELD; continue paper logs. The carrier must repair, replace or service the ELD within 8 days. Paper logging may not continue beyond 8 days unless FMCSA grants an extension.",
+            "Canada: notify the motor carrier as soon as the vehicle is parked; reconstruct RODS for the current day and previous 14 days; record the malfunction code, when it was noticed and when it was reported, on each subsequent paper log until repaired. The carrier must repair or replace within 14 days after being notified, or at the latest when the driver returns to the home terminal from a planned trip if later. There is no extension provision like the US.",
+            "A vehicle with a malfunctioning ELD may not be dispatched on another trip once the driver returns to the home terminal."
+          ]
+        },
+        {
+          "heading": "Roadside inspection packet",
+          "bullets": [
+            "Canada: records of duty status for the current day and the previous 14 days, plus supporting documents (e.g., fuel, toll, scale and delivery receipts).",
+            "US: ELD records for the current day and previous 7 days; supporting documents in the driver's possession must be provided on request.",
+            "ELD information packet in the vehicle: user's manual, instruction sheet for data transfer, instruction sheet for malfunction reporting, and a supply of blank paper logs (enough for at least 8 days in the US).",
+            "Licence, medical certificate, vehicle registration, insurance, permits, daily inspection report, bills of lading and customs documents."
+          ]
+        }
+      ],
+      "checklist": [
+        "ELD functioning, logged in, correct duty status",
+        "Know which country's rules apply to the leg you are driving",
+        "Previous 14 days (Canada) / 7 days (US) of records available",
+        "ELD manual, transfer instructions, malfunction instructions and blank logs on board",
+        "Supporting documents kept and submitted to the carrier",
+        "Malfunction: notify carrier (Canada: when parked; US: within 24 hours) and switch to paper logs"
+      ],
+      "keyTakeaways": [
+        "Canada: 13 h driving, 14 h on-duty, 16 h elapsed; 10 h off-duty daily including 8 consecutive.",
+        "US: 11 h driving, 14 h window, 30-minute break after 8 cumulative hours driving, 10 h off duty.",
+        "Canada Cycle 1 reset 36 h; Cycle 2 reset 72 h. US 60/7 or 70/8 with optional 34 h restart.",
+        "Personal use in Canada: max 75 km per day.",
+        "ELD malfunction: paper logs up to 8 days in the US; carrier repairs within 14 days in Canada."
+      ],
+      "sources": [
+        {
+          "title": "CCMTA Commercial Vehicle Drivers Hours of Service Application Guide (June 2, 2024)",
+          "url": "https://www.ccmta.ca/web/default/files/PDF/HoS%20Application%20Guide%20-%20June%202%202024.pdf"
+        },
+        {
+          "title": "Commercial Vehicle Drivers Hours of Service Regulations SOR/2005-313",
+          "url": "https://laws-lois.justice.gc.ca/eng/regulations/sor-2005-313/"
+        },
+        {
+          "title": "FMCSA Summary of Hours of Service Regulations",
+          "url": "https://www.fmcsa.dot.gov/regulations/hours-service/summary-hours-service-regulations"
+        },
+        {
+          "title": "FMCSA ELD Malfunctions FAQ",
+          "url": "https://eld.fmcsa.dot.gov/FAQ/Topics?name=ELD_Malfunctions_and_Data_Diagnostic_Events"
+        },
+        {
+          "title": "FMCSA Supporting Documents",
+          "url": "https://www.fmcsa.dot.gov/hours-service/elds/supporting-documents"
+        },
+        {
+          "title": "BigRoad – How ELD malfunctions are managed differently in Canada",
+          "url": "https://bigroad.com/safety-corner/how-are-eld-malfunctions-managed-differently-in-canada/"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "2.1",
+          "q": "You are driving in Ontario. After how many hours of driving in a day may you no longer drive?",
+          "options": [
+            "11 hours",
+            "13 hours",
+            "14 hours",
+            "16 hours"
+          ],
+          "answer": 1,
+          "reference": "SOR/2005-313 daily driving limit; CCMTA HOS Application Guide",
+          "explanation": "In Canada south of 60°N a driver may not drive after 13 hours of driving time, 14 hours of on-duty time, or 16 hours elapsed since the work shift began."
+        },
+        {
+          "id": "2.2",
+          "q": "In the United States, when must a property-carrying driver take a 30-minute break?",
+          "options": [
+            "After 8 cumulative hours of driving without a 30-minute interruption",
+            "After 8 hours on duty",
+            "Every 4 hours",
+            "Only when using a sleeper berth"
+          ],
+          "answer": 0,
+          "reference": "49 CFR 395.3(a)(3)(ii); FMCSA HOS summary",
+          "explanation": "The break is required after 8 cumulative hours of driving. Any consecutive 30-minute non-driving period counts. Canada has no equivalent 30-minute break rule."
+        },
+        {
+          "id": "2.3",
+          "q": "A Canadian driver on Cycle 1 wants to reset the cycle. How much consecutive off-duty time is required?",
+          "options": [
+            "24 hours",
+            "34 hours",
+            "36 hours",
+            "72 hours"
+          ],
+          "answer": 2,
+          "reference": "SOR/2005-313 s. 28; CCMTA HOS Application Guide Q89",
+          "explanation": "Cycle 1 (70 hours in 7 days) resets after at least 36 consecutive hours off-duty. Cycle 2 (120 hours in 14 days) resets after at least 72 consecutive hours off-duty."
+        },
+        {
+          "id": "2.4",
+          "q": "Your ELD malfunctions while you are in the US and you switch to paper logs. Without an FMCSA extension, how long may you keep using paper logs?",
+          "options": [
+            "Up to 8 days after the malfunction",
+            "Up to 14 days",
+            "Up to 30 days",
+            "No limit"
+          ],
+          "answer": 0,
+          "reference": "49 CFR 395.34; FMCSA ELD malfunction FAQ",
+          "explanation": "In the US the carrier must fix the ELD within 8 days and paper logs cannot continue beyond 8 days without an extension. In Canada the carrier has 14 days (or until the driver returns to the home terminal from a planned trip, if later)."
+        },
+        {
+          "id": "2.5",
+          "q": "In Canada, what is the maximum distance a driver may drive the commercial vehicle for personal use in a day and still record it as off-duty (if all other conditions are met)?",
+          "options": [
+            "50 km",
+            "75 km",
+            "100 km",
+            "150 km"
+          ],
+          "answer": 1,
+          "reference": "SOR/2005-313 s. 2 definition of commercial vehicle driven for personal use; CCMTA HOS Application Guide Q44–45",
+          "explanation": "Personal use is limited to 75 km per day, measured by actual distance travelled, and the vehicle must not be used in the course of the carrier's business."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "id": "cargo-securement",
+      "title": "Cargo Securement, Weight Limits and Load Distribution",
+      "estimatedMinutes": 60,
+      "regulatoryBasis": [
+        "CCMTA NSC Standard 10 – Cargo Securement",
+        "49 CFR 392.9 – Inspection of cargo, cargo securement devices and systems",
+        "49 CFR 393.100–393.136 – Cargo securement (incl. 393.106 aggregate WLL, 393.110 number of tiedowns)",
+        "23 CFR 658.17 – Federal weight limits (US)",
+        "Ontario O. Reg. 413/05 and Alberta Commercial Vehicle Weight Regulation (provincial limits)"
+      ],
+      "objectives": [
+        "Apply the performance criteria and aggregate working load limit rule.",
+        "Determine the minimum number of tiedowns for an article.",
+        "Re-inspect cargo at the required intervals.",
+        "Understand that axle and gross weight limits differ between the US and Canadian provinces, and verify weights at scales.",
+        "Verify seals and bills of lading before departure."
+      ],
+      "sections": [
+        {
+          "heading": "Performance criteria (NSC 10 and FMCSA)",
+          "bullets": [
+            "The securement system must withstand, separately: 0.8 g forward deceleration, 0.5 g rearward acceleration, and 0.5 g lateral acceleration in either direction.",
+            "It must provide a downward force of at least 20% of the cargo weight.",
+            "Every component must stay within its working load limit (WLL). The WLL of a tiedown is the lowest rating of any of its components or of the anchor point.",
+            "Use edge protection where tiedowns could be cut or abraded."
+          ]
+        },
+        {
+          "heading": "Aggregate working load limit",
+          "content": "The aggregate WLL of the tiedowns securing an article must be at least one-half the weight of the article. Count the full WLL of a tiedown that goes from one side of the vehicle, over or around the cargo, to the other side; count half the WLL of a tiedown attached from the vehicle to the cargo, or attached to the vehicle, passing over the cargo and back to the same side."
+        },
+        {
+          "heading": "Minimum number of tiedowns (393.110 / NSC 10)",
+          "bullets": [
+            "Not blocked against forward movement: 1 tiedown for an article 5 ft (1.52 m) or less and 1,100 lb (500 kg) or less.",
+            "Not blocked: 2 tiedowns if the article is 5 ft or less but over 1,100 lb, or longer than 5 ft up to 10 ft (3.04 m), regardless of weight.",
+            "Not blocked: 2 tiedowns for articles longer than 10 ft, plus 1 more for every additional 10 ft or fraction.",
+            "Blocked against forward movement (headerboard, bulkhead, other secured cargo): at least 1 tiedown for every 10 ft of length or fraction.",
+            "Cargo that can roll must be chocked, wedged or cradled. Articles side by side under transverse tiedowns must touch or be prevented from shifting toward each other."
+          ]
+        },
+        {
+          "heading": "Re-inspection rule",
+          "bullets": [
+            "Inspect cargo and securement within the first 50 miles (80 km) after beginning a trip.",
+            "Re-examine whenever the driver changes duty status, or after 3 hours, or after 150 miles (US) / 240 km (Canada), whichever comes first.",
+            "Exception: a sealed vehicle the driver is ordered not to open, or cargo loaded so inspection is impracticable. The driver still checks external securement, doors and seals."
+          ]
+        },
+        {
+          "heading": "Weights and load distribution",
+          "bullets": [
+            "US federal Interstate limits (23 CFR 658.17): 20,000 lb on any single axle, 34,000 lb on a tandem axle, 80,000 lb gross, unless the bridge formula requires less.",
+            "There is no single steer-axle limit: the steer is limited by the single-axle limit, tire ratings, axle rating and state/provincial rules.",
+            "Canada – provincial: Ontario limits a tractor front steering axle to 7,700 kg and tandems to 18,000–19,100 kg depending on spread and tires (O. Reg. 413/05). Alberta limits depend on configuration (e.g., steering axle up to 7,300 kg and tandem trailer axle 17,000 kg on duals for some tractor-trailers; combinations up to 63,500 kg).",
+            "Distribute freight so no axle group is overweight even if gross weight is legal. Slide the fifth wheel or trailer tandems as needed and re-weigh.",
+            "Keep scale tickets. If overweight, do not leave the scale/shipper until the load is adjusted or permits are arranged. Call dispatch."
+          ]
+        },
+        {
+          "heading": "Seals and bill of lading",
+          "bullets": [
+            "Match the seal number to the bill of lading and customs paperwork before leaving the shipper.",
+            "Check piece count, weight, commodity description and dangerous goods information against the paperwork. Note any discrepancy on the BOL and tell dispatch.",
+            "Confirm trailer doors are closed and latched and the seal is applied correctly (see Chapter 4 for VVTT)."
+          ]
+        }
+      ],
+      "checklist": [
+        "Cargo secured to meet 0.8 g / 0.5 g / 0.5 g and 20% downward force",
+        "Aggregate WLL at least 50% of cargo weight",
+        "Minimum tiedown count met for article length and blocking",
+        "Tiedowns, chains, binders and anchor points undamaged; edge protection used",
+        "Re-inspection within first 50 miles (80 km), then at duty change / 3 h / 150 mi (240 km)",
+        "Axle and gross weights within limits for the jurisdiction; scale ticket kept",
+        "Seal number and BOL details verified"
+      ],
+      "keyTakeaways": [
+        "Aggregate WLL must be at least half the cargo weight.",
+        "Unblocked articles longer than 10 ft need 2 tiedowns plus 1 per additional 10 ft.",
+        "Re-inspect within 50 miles (80 km), then at each duty-status change or every 3 hours / 150 miles (240 km).",
+        "US: 20,000 lb single, 34,000 lb tandem, 80,000 lb gross. Canadian limits are provincial.",
+        "Never leave a scale overweight."
+      ],
+      "sources": [
+        {
+          "title": "NSC Standard 10 Cargo Securement (summary)",
+          "url": "https://www.stacouncil.ca/wp-content/uploads/2016/10/NSC-Standard-10.pdf"
+        },
+        {
+          "title": "49 CFR 393.106 Aggregate working load limit",
+          "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-393/subpart-I/section-393.106"
+        },
+        {
+          "title": "49 CFR 393.110 Minimum number of tiedowns",
+          "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-393/subpart-I/section-393.110"
+        },
+        {
+          "title": "49 CFR 392.9 Inspection of cargo",
+          "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-392/subpart-G/section-392.9"
+        },
+        {
+          "title": "23 CFR 658.17 Weight",
+          "url": "https://www.ecfr.gov/current/title-23/section-658.17"
+        },
+        {
+          "title": "Ontario Vehicle Weights and Dimensions guidebook (O. Reg. 413/05)",
+          "url": "https://www.ontario.ca/laws/regulation/050413"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "3.1",
+          "q": "A flatbed article weighs 20,000 lb. What minimum aggregate working load limit must the tiedowns provide?",
+          "options": [
+            "5,000 lb",
+            "10,000 lb",
+            "20,000 lb",
+            "40,000 lb"
+          ],
+          "answer": 1,
+          "reference": "49 CFR 393.106(d); NSC Standard 10 Part 2",
+          "explanation": "The aggregate WLL must be at least one-half the weight of the article: 10,000 lb."
+        },
+        {
+          "id": "3.2",
+          "q": "An article is 22 ft long and is not blocked against forward movement. What is the minimum number of tiedowns?",
+          "options": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "answer": 2,
+          "reference": "49 CFR 393.110(b)(3); NSC Standard 10",
+          "explanation": "Two tiedowns for the first 10 ft, plus one for each additional 10 ft or fraction. 22 ft = 10 + 10 + 2, so 2 + 1 + 1 = 4 tiedowns."
+        },
+        {
+          "id": "3.3",
+          "q": "When must a driver first inspect the cargo and securement after starting a trip?",
+          "options": [
+            "Within the first 50 miles (80 km)",
+            "Within the first 150 miles",
+            "At the first fuel stop only",
+            "At delivery"
+          ],
+          "answer": 0,
+          "reference": "49 CFR 392.9(b)(2); NSC Standard 10",
+          "explanation": "Inspect within the first 50 miles (80 km). After that, re-examine at a change of duty status, or after 3 hours or 150 miles (240 km in Canada), whichever comes first."
+        },
+        {
+          "id": "3.4",
+          "q": "On the US Interstate system, what is the federal maximum weight on a tandem axle?",
+          "options": [
+            "20,000 lb",
+            "34,000 lb",
+            "40,000 lb",
+            "80,000 lb"
+          ],
+          "answer": 1,
+          "reference": "23 CFR 658.17(d)",
+          "explanation": "The federal tandem limit is 34,000 lb; a single axle is 20,000 lb and gross weight is 80,000 lb, unless the bridge formula requires less."
+        },
+        {
+          "id": "3.5",
+          "q": "Your gross weight is legal, but the drive tandem is overweight at the scale. What should you do?",
+          "options": [
+            "Leave because gross weight is legal",
+            "Redistribute the load (e.g., slide fifth wheel or tandems) and re-weigh before leaving",
+            "Drive slowly to the next province",
+            "Remove a tiedown"
+          ],
+          "answer": 1,
+          "reference": "23 CFR 658.17; provincial weight regulations",
+          "explanation": "Each axle group must be within its limit. Redistribute and re-weigh, and contact dispatch if the load cannot be adjusted."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "id": "cross-border-customs",
+      "title": "Cross-Border Customs, ACE/ACI eManifest and CTPAT Security",
+      "estimatedMinutes": 60,
+      "regulatoryBasis": [
+        "CBSA Advance Commercial Information (ACI) / eManifest – highway mode",
+        "19 CFR 123.92 – Electronic information for truck cargo required in advance of arrival (ACE)",
+        "C-TPAT Minimum Security Criteria – Highway Carriers (2019), criteria 5 and 6",
+        "ISO 17712 high-security seals"
+      ],
+      "objectives": [
+        "Know eManifest timing for entering Canada and the US.",
+        "Understand PAPS and PARS barcodes and lead sheets.",
+        "Perform the 7-point container inspection and the 17-point tractor-trailer inspection.",
+        "Apply and verify ISO 17712 high-security seals using VVTT.",
+        "Report seal discrepancies to MW Dispatch and Safety."
+      ],
+      "sections": [
+        {
+          "heading": "Entering Canada – CBSA ACI eManifest",
+          "bullets": [
+            "Highway carriers must transmit ACI at least 1 hour before arrival at the port of entry.",
+            "Data must be true, accurate and complete; errors such as wrong tractor/trailer plates or vague cargo descriptions can lead to delays and AMPS penalties.",
+            "Corrections must be sent as soon as known. Changing the port of entry requires updating the ACI; changes do not restart the 1-hour clock, only cancelling and re-submitting does.",
+            "PARS (Pre-Arrival Review System): the broker's release request is linked to a PARS barcode/number on the lead sheet the driver presents."
+          ]
+        },
+        {
+          "heading": "Entering the US – CBP ACE eManifest",
+          "bullets": [
+            "19 CFR 123.92 requires CBP to receive advance cargo information electronically no later than 30 minutes or 1 hour before arrival, depending on the system used.",
+            "In practice: generally at least 1 hour before arrival; at least 30 minutes for qualifying FAST shipments.",
+            "PAPS (Pre-Arrival Processing System): the shipment control number barcode on the lead sheet links the carrier manifest to the broker's entry.",
+            "The driver presents the lead sheet, passport/FAST card, and required documents, and answers officers truthfully."
+          ]
+        },
+        {
+          "heading": "Conveyance security inspections (C-TPAT)",
+          "bullets": [
+            "7-point inspection of empty containers/trailers: 1) front wall, 2) left side, 3) right side, 4) floor, 5) ceiling/roof, 6) inside/outside doors including locking mechanisms, 7) outside/undercarriage. Refrigerated units add an 8th point: fan housing.",
+            "17-point inspection for land-border highway carriers. Tractor: 1) bumper/tires/rims, 2) doors, tool compartments and locking mechanisms, 3) battery box, 4) air breather, 5) fuel tanks, 6) interior cab compartments/sleeper, 7) fairing/roof. Trailer: 1) fifth wheel area/skid plate, 2) exterior front/sides, 3) rear bumper/doors, 4) front wall, 5) left side, 6) right side, 7) floor, 8) ceiling/roof, 9) inside/outside doors and locking mechanisms, 10) outside/undercarriage.",
+            "Look for false compartments, unusual repairs, new welds, odours, soil, plant material or pests (agricultural inspection).",
+            "Record inspections on a checklist. After any stop, inspect seals/locks before resuming and document it. Do a 'last chance' check before the border."
+          ]
+        },
+        {
+          "heading": "Seals – ISO 17712 and VVTT",
+          "bullets": [
+            "Cross-border loads that can be sealed must use a high-security seal meeting ISO 17712 (class H). Qualifying bolt and cable seals are acceptable.",
+            "VVTT: View the seal and locking mechanisms; Verify the seal number against shipping documents; Tug the seal to confirm it is affixed; Twist and turn a bolt seal to confirm parts do not unscrew or separate.",
+            "If a seal is broken (e.g., customs exam), record the replacement seal number. The driver immediately notifies dispatch, stating who broke the seal and the new number. The carrier notifies shipper, broker and importer.",
+            "MW procedure: report any seal discrepancy, broken seal or suspected tampering immediately to dispatch at (269) 325-1241 / (647) 375-6899 and by email to dispatch@mwtransport.ca and safety@mwtransport.ca. Retain altered or tampered seals."
+          ]
+        },
+        {
+          "heading": "Agricultural and prohibited items",
+          "bullets": [
+            "Declare food, plants, fruit, meat, soil and wood items as required; undeclared agricultural items can lead to fines and delays.",
+            "Never carry parcels, cash or goods for anyone else. Do not accept packages from strangers.",
+            "No passengers unless authorized by MW in writing.",
+            "Report any approach or attempt to tamper with the load to police and dispatch."
+          ]
+        }
+      ],
+      "checklist": [
+        "Passport / FAST card valid and carried",
+        "eManifest accepted: 1 h before arrival in Canada; 1 h (30 min FAST) before arrival in the US",
+        "PARS/PAPS lead sheet matches manifest and BOL",
+        "17-point tractor-trailer inspection completed and recorded",
+        "ISO 17712 high-security seal applied; VVTT completed",
+        "Seal checked after every stop",
+        "Seal discrepancy reported to dispatch and safety"
+      ],
+      "keyTakeaways": [
+        "CBSA: ACI at least 1 hour before arrival. CBP: generally 1 hour, 30 minutes for qualifying FAST.",
+        "7-point inspection for empty containers; 17-point (7 tractor + 10 trailer) for land-border highway carriers.",
+        "Use ISO 17712 high-security seals and verify with VVTT.",
+        "Report seal problems immediately to dispatch and safety; keep the broken seal."
+      ],
+      "sources": [
+        {
+          "title": "CBSA – Highway mode: Transmit electronic commercial data",
+          "url": "https://www.cbsa-asfc.gc.ca/prog/aci-manif-ipec/hcc-ctr-eng.html"
+        },
+        {
+          "title": "19 CFR 123.92 Electronic information for truck cargo",
+          "url": "https://www.ecfr.gov/current/title-19/chapter-I/part-123/subpart-J/section-123.92"
+        },
+        {
+          "title": "C-TPAT Minimum Security Criteria – Highway Carriers (2019)",
+          "url": "https://www.cbp.gov/sites/default/files/assets/documents/2019-Dec/CTPAT%20Highway%20Carriers%20MSC%202019.pdf"
+        },
+        {
+          "title": "C-TPAT 7-Point Container Inspection Checklist",
+          "url": "https://www.cbp.gov/document/guides/ctpat-7-point-container-inspection-checklist"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "4.1",
+          "q": "When must a highway carrier transmit ACI eManifest data to CBSA before arriving at a Canadian port of entry?",
+          "options": [
+            "At least 30 minutes before",
+            "At least 1 hour before",
+            "At least 4 hours before",
+            "On arrival"
+          ],
+          "answer": 1,
+          "reference": "CBSA – Highway mode: Transmit electronic commercial data",
+          "explanation": "CBSA requires highway ACI at least 1 hour before arrival. Late or inaccurate data can cause delays and AMPS penalties."
+        },
+        {
+          "id": "4.2",
+          "q": "What does VVTT stand for in seal verification?",
+          "options": [
+            "View, Verify, Tug, Twist",
+            "Validate, Value, Tag, Track",
+            "View, Value, Test, Turn",
+            "Verify, Video, Tug, Trace"
+          ],
+          "answer": 0,
+          "reference": "C-TPAT Highway Carrier MSC 5.24",
+          "explanation": "View the seal and locking mechanisms, Verify the number against documents, Tug to confirm it is affixed, Twist to confirm the bolt seal does not unscrew or separate."
+        },
+        {
+          "id": "4.3",
+          "q": "Which seal is required on a sealable cross-border C-TPAT shipment?",
+          "options": [
+            "Any plastic pull-up seal",
+            "A high-security seal meeting ISO 17712",
+            "A padlock only",
+            "No seal if the trailer is locked"
+          ],
+          "answer": 1,
+          "reference": "C-TPAT Highway Carrier MSC 6.2",
+          "explanation": "Sealable C-TPAT shipments must be secured with a high-security seal meeting or exceeding ISO 17712."
+        },
+        {
+          "id": "4.4",
+          "q": "US customs breaks your seal during an exam and applies a new one. What must you do?",
+          "options": [
+            "Say nothing unless asked at delivery",
+            "Immediately notify dispatch, state who broke the seal and give the new seal number, and keep the paperwork",
+            "Replace the seal yourself later",
+            "Remove the new seal"
+          ],
+          "answer": 1,
+          "reference": "C-TPAT Highway Carrier MSC 6.1 (seals broken in transit); MW procedure",
+          "explanation": "Record the replacement seal number and notify dispatch immediately. MW also asks drivers to email dispatch@mwtransport.ca and safety@mwtransport.ca for seal discrepancies."
+        },
+        {
+          "id": "4.5",
+          "q": "How many inspection points make up the C-TPAT 17-point inspection for highway carriers at land borders?",
+          "options": [
+            "7 tractor + 10 trailer",
+            "10 tractor + 7 trailer",
+            "8 container + 9 tractor",
+            "17 trailer only"
+          ],
+          "answer": 0,
+          "reference": "C-TPAT Highway Carrier MSC 5.3",
+          "explanation": "The 17-point inspection covers 7 tractor points and 10 trailer points."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "id": "defensive-driving",
+      "title": "Defensive Driving, Space Management and Speed Control",
+      "estimatedMinutes": 60,
+      "regulatoryBasis": [
+        "49 CFR 392.80 – Prohibition against texting",
+        "49 CFR 392.82 – Using a hand-held mobile telephone",
+        "Ontario Highway Traffic Act s. 78.1 – distracted driving",
+        "Smith System defensive driving principles (industry best practice)"
+      ],
+      "objectives": [
+        "Apply the Smith System five keys.",
+        "Maintain a safe following distance and adjust for speed, weather and weight.",
+        "Manage blind spots (No-Zones), lane position, turns and off-tracking.",
+        "Back safely using GOAL.",
+        "Comply with distracted driving bans."
+      ],
+      "sections": [
+        {
+          "heading": "Smith System – five keys",
+          "bullets": [
+            "Aim high in steering: look 12–15 seconds ahead.",
+            "Get the big picture: scan mirrors and surroundings continuously.",
+            "Keep your eyes moving: check mirrors every 5–8 seconds.",
+            "Leave yourself an out: keep space on at least one side.",
+            "Make sure they see you: use signals, lights and horn appropriately."
+          ]
+        },
+        {
+          "heading": "Following distance",
+          "bullets": [
+            "Baseline: at least 1 second per 10 ft of vehicle length below 40 mph; add 1 second above 40 mph. A typical tractor-trailer (about 70 ft) therefore needs about 7 seconds at highway speed.",
+            "MW company rule (Driver Safety Rules): minimum 6-second following distance at highway speed — more in traffic, at night or in bad weather.",
+            "Add seconds for rain, snow, ice, night, heavy loads and downgrades. On packed snow use 8–10 seconds; when ice is suspected, 12–15 seconds (MW winter program).",
+            "Count seconds from when the vehicle ahead passes a fixed point until you reach it."
+          ]
+        },
+        {
+          "heading": "Blind spots, lane position and turns",
+          "bullets": [
+            "No-Zones: directly in front, directly behind, and along both sides — the right side blind spot is largest.",
+            "Avoid staying alongside other vehicles; pass quickly and safely.",
+            "Off-tracking: trailer wheels follow a shorter path than tractor wheels. Turn wide enough that the trailer clears curbs, signs and pedestrians, without swinging into other lanes early.",
+            "Signal early, check mirrors before, during and after turns and lane changes."
+          ]
+        },
+        {
+          "heading": "Speed control",
+          "bullets": [
+            "Speed limits are maximums for ideal conditions. Reduce speed for curves, ramps, weather, traffic and construction.",
+            "Posted advisory speeds for ramps are often set for cars; trucks should take ramps slower.",
+            "Stopping distance increases with speed and weight; a loaded truck needs much more distance than a car."
+          ]
+        },
+        {
+          "heading": "Backing – GOAL",
+          "bullets": [
+            "GOAL: Get Out And Look before and during backing whenever you are unsure.",
+            "Use a spotter when available; agree on hand signals; stop if you lose sight of the spotter.",
+            "Back toward the driver's side when possible; use flashers and horn.",
+            "Avoid backing whenever possible; plan to pull through."
+          ]
+        },
+        {
+          "heading": "Distracted driving",
+          "bullets": [
+            "US: 49 CFR 392.80 prohibits texting while driving a CMV; 392.82 prohibits using a hand-held mobile telephone. 'Driving' includes being stopped in traffic. Exception: contacting law enforcement or emergency services.",
+            "Ontario: illegal to hold or use a hand-held phone or entertainment device while driving, including when stopped in traffic or at a red light; hands-free or securely mounted devices only.",
+            "MW policy: no hand-held phone use while driving — ever. Pull over safely to call or message."
+          ]
+        }
+      ],
+      "checklist": [
+        "Following distance at least MW minimum; increased for conditions",
+        "Mirrors checked every 5–8 seconds",
+        "Signals used for every lane change and turn",
+        "GOAL before backing; spotter used when available",
+        "Phone mounted or hands-free; no hand-held use"
+      ],
+      "keyTakeaways": [
+        "Look 12–15 seconds ahead and keep an out.",
+        "MW minimum following distance is 6 seconds at highway speed; much more on snow and ice.",
+        "Right-side No-Zone is the largest blind spot.",
+        "GOAL: Get Out And Look.",
+        "Hand-held phone use while driving is illegal in the US and Ontario and banned by MW."
+      ],
+      "sources": [
+        {
+          "title": "49 CFR 392.82 Using a hand-held mobile telephone",
+          "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-392/subpart-H/section-392.82"
+        },
+        {
+          "title": "49 CFR 392.80 Prohibition against texting",
+          "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-392/subpart-H/section-392.80"
+        },
+        {
+          "title": "Ontario – Distracted driving",
+          "url": "https://www.ontario.ca/page/distracted-driving"
+        },
+        {
+          "title": "FMCSA Distracted Driving",
+          "url": "https://www.fmcsa.dot.gov/driver-safety/distracted-driving"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "5.1",
+          "q": "Under MW's Driver Safety Rules, what is the minimum following distance at highway speed in good conditions?",
+          "options": [
+            "2 seconds",
+            "4 seconds",
+            "6 seconds",
+            "10 seconds"
+          ],
+          "answer": 2,
+          "reference": "MW Driver Safety Rules, Chapter 4",
+          "explanation": "MW requires at least 6 seconds at highway speed, and more in traffic, at night or in bad weather."
+        },
+        {
+          "id": "5.2",
+          "q": "What does GOAL stand for in backing safety?",
+          "options": [
+            "Get Out And Look",
+            "Go On A Line",
+            "Gear On And Low",
+            "Guide On A Lane"
+          ],
+          "answer": 0,
+          "reference": "Industry backing best practice",
+          "explanation": "Get Out And Look before and during backing whenever you are unsure of clearance."
+        },
+        {
+          "id": "5.3",
+          "q": "You are stopped at a red light in the US in a CMV. May you hold your phone to dial?",
+          "options": [
+            "Yes, because the truck is stopped",
+            "No, driving includes being temporarily stopped in traffic",
+            "Yes, if the call is to dispatch",
+            "Yes, under 10 km/h"
+          ],
+          "answer": 1,
+          "reference": "49 CFR 392.82(a), (b)",
+          "explanation": "The hand-held phone ban applies while temporarily stationary because of traffic or a traffic control device. Only emergency calls to law enforcement or emergency services are excepted."
+        },
+        {
+          "id": "5.4",
+          "q": "In the Smith System, how far ahead should you aim your vision?",
+          "options": [
+            "2–3 seconds",
+            "5 seconds",
+            "12–15 seconds",
+            "30 seconds"
+          ],
+          "answer": 2,
+          "reference": "Smith System – Aim high in steering",
+          "explanation": "Aim high: look 12–15 seconds ahead to spot hazards early."
+        },
+        {
+          "id": "5.5",
+          "q": "Why must a tractor-trailer turn wider than a car at an intersection?",
+          "options": [
+            "Because trucks accelerate faster",
+            "Because the trailer wheels off-track and follow a shorter path than the tractor",
+            "Because mirrors distort distance",
+            "It doesn't; trucks turn the same as cars"
+          ],
+          "answer": 1,
+          "reference": "Off-tracking principle (defensive driving)",
+          "explanation": "Trailer wheels cut inside the tractor's path, so the driver must swing wide enough for the trailer to clear the corner."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "id": "winter-adverse-weather",
+      "title": "Winter, Mountain and Adverse Weather Driving",
+      "estimatedMinutes": 60,
+      "regulatoryBasis": [
+        "British Columbia winter tire and chain requirements (Oct 1–Apr 30 on designated routes; some end Mar 31)",
+        "Provincial and state chain laws (e.g., Washington, Oregon, California mountain passes)",
+        "MW Winter Training Program and Driver Safety Rules"
+      ],
+      "objectives": [
+        "Recognize black ice and freezing rain hazards.",
+        "Brake and descend grades safely on slippery surfaces.",
+        "Comply with chain-up laws and chain up safely.",
+        "Respond to whiteouts and decide when to stop.",
+        "Prepare a winter emergency kit and prevent fuel gelling."
+      ],
+      "sections": [
+        {
+          "heading": "Black ice and freezing rain",
+          "bullets": [
+            "Black ice is most likely between about -4°C and +4°C, on bridge decks, shaded areas, ramps and overpasses.",
+            "Warning signs: road looks wet but there is no spray from other vehicles; temperature near freezing.",
+            "Freezing rain creates a glaze; if it starts, reduce speed and find a safe place to stop if traction is lost."
+          ]
+        },
+        {
+          "heading": "Braking and traction",
+          "bullets": [
+            "Never use the engine (Jake) brake or retarder on snow or ice; it can lock the drive wheels and cause a jackknife.",
+            "Brake early, lightly and smoothly. With ABS, apply firm steady pressure; do not pump.",
+            "Make gentle steering, braking and throttle inputs.",
+            "On snow-covered grades of 6% or steeper, hold about 25–30 km/h (15–20 mph) or less (MW winter program). Select a low gear before the descent."
+          ]
+        },
+        {
+          "heading": "Chains",
+          "bullets": [
+            "BC: drivers must obey winter tire and chain signs from October 1 to April 30; on select highways not through mountain passes or high-snowfall areas, requirements end March 31.",
+            "BC fines include commercial vehicles not carrying chains when required and bypassing an active chain-up area.",
+            "US mountain states (Washington, Oregon, California and others) have their own chain requirements; check before entering.",
+            "MW: carry chains October to April on mountain routes and know how to install them. Chain up only in designated areas: fully off travel lanes, hi-vis gear, hazards on, parking brake set."
+          ]
+        },
+        {
+          "heading": "Visibility and whiteouts",
+          "bullets": [
+            "Clear all snow and ice from lights, windows, mirrors and the roof before moving.",
+            "In a whiteout, slow down, increase following distance, use low beams, and pull off at the next safe exit or truck stop if you cannot see.",
+            "Never stop in a travel lane. If forced to stop on the shoulder, use hazards and warning triangles."
+          ]
+        },
+        {
+          "heading": "Winter readiness",
+          "bullets": [
+            "Winter kit (MW: October 1 to April 30): food, water, blankets/sleeping bag, winter clothing, shovel, scraper, traction aids, booster cables, flashlight, triangles.",
+            "Fuel: keep tanks at least half full; use winter-blend diesel — summer fuel can gel around -9.5°C (15°F). DEF freezes at -11°C (12°F).",
+            "Check road reports (DriveBC, 511, provincial/state sites) before departure and talk to dispatch early about storms.",
+            "The driver has full authority to shut down for weather. No load is worth a life."
+          ]
+        }
+      ],
+      "checklist": [
+        "Winter inspection done; snow and ice cleared",
+        "Chains on board and in good condition on mountain routes (Oct–Apr)",
+        "Winter kit in cab",
+        "Winter fuel; tanks at least half full",
+        "Route weather and road reports checked",
+        "Dispatch informed of delays or shutdown decisions"
+      ],
+      "keyTakeaways": [
+        "No engine brake on ice or snow.",
+        "BC chain/winter tire sign requirements run Oct 1–Apr 30 (some routes end Mar 31).",
+        "Black ice is most likely near freezing, on bridges and shaded areas.",
+        "Drivers may shut down for weather without penalty."
+      ],
+      "sources": [
+        {
+          "title": "BC – Designated winter tire and chain routes",
+          "url": "https://www2.gov.bc.ca/gov/content/transportation/driving-and-cycling/traveller-information/seasonal/winter-driving/winter-tire-and-chain-up-routes"
+        },
+        {
+          "title": "BC – Enforcement of winter tires and chains requirements",
+          "url": "https://www2.gov.bc.ca/gov/topic.page?id=FBE381ED971A4C70AC88DC31C023C934"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "6.1",
+          "q": "On ice or packed snow, how should you use the engine (Jake) brake?",
+          "options": [
+            "On maximum",
+            "Do not use it",
+            "Only when loaded",
+            "Only on flat roads"
+          ],
+          "answer": 1,
+          "reference": "MW Winter Training Program, Module 3",
+          "explanation": "The engine brake acts on the drive wheels and can break traction, causing a jackknife on slippery surfaces."
+        },
+        {
+          "id": "6.2",
+          "q": "In British Columbia, during what period must drivers obey winter tire and chain signs?",
+          "options": [
+            "October 1 to April 30 (some routes end March 31)",
+            "December to February only",
+            "All year",
+            "Only during declared storms"
+          ],
+          "answer": 0,
+          "reference": "BC Government – winter tire and chain routes",
+          "explanation": "BC requires compliance with winter tire and chain signs from October 1 to April 30; select highways end March 31."
+        },
+        {
+          "id": "6.3",
+          "q": "Where is black ice most likely to form first?",
+          "options": [
+            "On bridge decks and shaded areas near freezing",
+            "On freshly paved asphalt in summer",
+            "Only in parking lots",
+            "Only below -20°C"
+          ],
+          "answer": 0,
+          "reference": "MW Winter Training Program, Module 2",
+          "explanation": "Bridge decks cool from above and below, and shaded areas stay frozen longer, especially between about -4°C and +4°C."
+        },
+        {
+          "id": "6.4",
+          "q": "With ABS brakes on ice, how should you brake?",
+          "options": [
+            "Pump the pedal rapidly",
+            "Apply firm, steady pressure",
+            "Use the trailer hand valve only",
+            "Stab the brakes"
+          ],
+          "answer": 1,
+          "reference": "MW Winter Training Program, Module 3",
+          "explanation": "ABS modulates pressure automatically; hold firm, steady pressure and do not pump."
+        },
+        {
+          "id": "6.5",
+          "q": "A blizzard reduces visibility to near zero on a rural highway. What is the safest action?",
+          "options": [
+            "Keep going at normal speed",
+            "Stop on the shoulder of the travel lane and wait",
+            "Slow down and leave at the next safe exit or truck stop; never stop in a travel lane",
+            "Follow the vehicle ahead closely to use its lights"
+          ],
+          "answer": 2,
+          "reference": "MW Winter Training Program, Modules 6–7",
+          "explanation": "Reduce speed, increase spacing and get off the highway at a safe location. Stopping in a travel lane risks being struck."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "id": "accident-emergency",
+      "title": "Accident, Breakdown and Emergency Response Protocol",
+      "estimatedMinutes": 60,
+      "regulatoryBasis": [
+        "49 CFR 392.22 – Emergency signals; stopped commercial motor vehicles",
+        "49 CFR 382.303 – Post-accident testing",
+        "MW Driver Safety Rules, Chapter 7"
+      ],
+      "objectives": [
+        "Secure the scene and place warning devices correctly.",
+        "Know who to call and in what order.",
+        "Know what not to say at the scene.",
+        "Collect photos, witness and police information.",
+        "Understand post-accident drug and alcohol testing triggers."
+      ],
+      "sections": [
+        {
+          "heading": "Scene safety",
+          "bullets": [
+            "Stop, stay calm, check for injuries. Turn on hazard flashers immediately.",
+            "Place warning devices as soon as possible and within 10 minutes (49 CFR 392.22).",
+            "Two-way road: one device about 10 ft (3 m) from the vehicle on the traffic side toward approaching traffic; one about 100 ft (30 m) toward approaching traffic; one about 100 ft (30 m) in the opposite direction, in the centre of the lane or shoulder occupied.",
+            "Divided or one-way highway: one device within 10 ft of the rear on the traffic side, and one at 100 ft and one at 200 ft toward approaching traffic.",
+            "Near a curve, hill crest or obstruction: place the warning device 100–500 ft toward the obstruction.",
+            "No flame-producing signals near leaking fuel or flammable cargo.",
+            "Wear hi-vis clothing; stay out of traffic lanes."
+          ]
+        },
+        {
+          "heading": "Who to call",
+          "bullets": [
+            "Call 911 if anyone is hurt, there is a fire, fuel spill, dangerous goods, or traffic hazard.",
+            "Then call MW Dispatch: (269) 325-1241 or (647) 375-6899, and email safety@mwtransport.ca.",
+            "MW order: protect the scene, call 911 if anyone is hurt, then call dispatch."
+          ]
+        },
+        {
+          "heading": "What NOT to say or sign",
+          "bullets": [
+            "Never admit fault or discuss responsibility at the scene. Give facts only, to police and dispatch.",
+            "Do not sign any statement from another driver, insurer or tow operator about liability. Refer them to MW Safety.",
+            "Do not post about the incident on social media.",
+            "Be courteous and check on others' welfare without discussing fault."
+          ]
+        },
+        {
+          "heading": "Documentation",
+          "bullets": [
+            "If safe, photograph all vehicles, damage, licence plates, road conditions, skid marks, signs, signals, weather, and the final positions before vehicles are moved.",
+            "Record: date, time, location, other drivers' names, licence, insurance and contact details; witness names and phone numbers; police officer name, badge number, detachment and report/occurrence number; any citations issued.",
+            "Write down what happened while it is fresh. Submit all documents and photos to safety@mwtransport.ca."
+          ]
+        },
+        {
+          "heading": "Post-accident drug and alcohol testing (US – 49 CFR 382.303)",
+          "bullets": [
+            "Fatality: testing required regardless of whether a citation is issued.",
+            "Bodily injury with immediate medical treatment away from the scene, OR disabling damage requiring a vehicle to be towed: testing required if the CMV driver receives a citation for a moving violation arising from the accident (within 8 hours for alcohol; within 32 hours for drugs).",
+            "Alcohol test should be done within 2 hours and must stop being attempted after 8 hours; drug test within 32 hours.",
+            "The driver must remain readily available for testing or may be deemed to have refused.",
+            "Canada: no federal equivalent to 382.303; police may test, and MW company policy applies. Cooperate fully."
+          ]
+        },
+        {
+          "heading": "Breakdowns",
+          "bullets": [
+            "Pull as far off the road as possible, hazards on, warning devices out within 10 minutes.",
+            "Call dispatch/maintenance. Stay in the cab with seatbelt on if the shoulder is narrow, or stand well away from traffic if safe.",
+            "Never attempt repairs on the traffic side."
+          ]
+        }
+      ],
+      "checklist": [
+        "Hazards on",
+        "Warning triangles placed within 10 minutes (correct spacing for road type)",
+        "911 called if injuries/hazards",
+        "MW Dispatch called: (269) 325-1241 / (647) 375-6899",
+        "No admission of fault; no liability statements signed",
+        "Photos, witness and police information collected",
+        "Available for post-accident testing if required",
+        "Report and photos sent to safety@mwtransport.ca"
+      ],
+      "keyTakeaways": [
+        "Triangles within 10 minutes: 10 ft / 100 ft / 100 ft on two-way roads; 10 ft behind and 100 ft and 200 ft toward traffic on divided highways.",
+        "Protect the scene, call 911 if needed, then dispatch.",
+        "Never admit fault or sign liability statements.",
+        "US post-accident testing: any fatality; or citation plus injury treated away from scene or tow-away."
+      ],
+      "sources": [
+        {
+          "title": "49 CFR 392.22 Emergency signals; stopped commercial motor vehicles",
+          "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-392/subpart-C/section-392.22"
+        },
+        {
+          "title": "49 CFR 382.303 Post-accident testing",
+          "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-382/subpart-C/section-382.303"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "7.1",
+          "q": "Your truck breaks down on the shoulder of a divided highway in the US. Where do the warning triangles go?",
+          "options": [
+            "10 ft behind, and 100 ft and 200 ft behind toward approaching traffic",
+            "10 ft behind, 100 ft behind and 100 ft ahead",
+            "All three at the rear of the trailer",
+            "Only one 50 ft behind"
+          ],
+          "answer": 0,
+          "reference": "49 CFR 392.22(b)(2)(v)",
+          "explanation": "On a divided or one-way highway: one device within 10 ft of the rear on the traffic side, and devices at 100 ft and 200 ft toward approaching traffic. On a two-way road the third device goes 100 ft in the opposite direction."
+        },
+        {
+          "id": "7.2",
+          "q": "Within how long must warning devices be placed after stopping on a highway?",
+          "options": [
+            "5 minutes",
+            "10 minutes",
+            "30 minutes",
+            "1 hour"
+          ],
+          "answer": 1,
+          "reference": "49 CFR 392.22(b)(1)",
+          "explanation": "As soon as possible, but in any event within 10 minutes."
+        },
+        {
+          "id": "7.3",
+          "q": "At a collision scene, the other driver asks you to sign a note saying the crash was your fault. What do you do?",
+          "options": [
+            "Sign it to be polite",
+            "Politely decline, do not discuss fault, and refer them to MW Safety",
+            "Argue about who is right",
+            "Offer to pay for damage"
+          ],
+          "answer": 1,
+          "reference": "MW Driver Safety Rules, Chapter 7",
+          "explanation": "Never admit fault or sign third-party liability statements. Give facts only to police and dispatch."
+        },
+        {
+          "id": "7.4",
+          "q": "Under FMCSA rules, when is post-accident drug and alcohol testing required even if the CMV driver is NOT cited?",
+          "options": [
+            "Any minor fender-bender",
+            "When the accident involves a human fatality",
+            "When the driver is late",
+            "Never"
+          ],
+          "answer": 1,
+          "reference": "49 CFR 382.303(a)(1), (b)(1) and table",
+          "explanation": "A fatality requires testing regardless of citation. Injury treated away from the scene or a tow-away requires testing only if the CMV driver is cited."
+        },
+        {
+          "id": "7.5",
+          "q": "After a collision with injuries, what is the correct order of actions under MW rules?",
+          "options": [
+            "Call the customer, take photos, then dispatch",
+            "Protect the scene, call 911, then call MW Dispatch",
+            "Drive to the terminal, then report",
+            "Call dispatch, then leave the scene"
+          ],
+          "answer": 1,
+          "reference": "MW Driver Safety Rules, Chapter 7",
+          "explanation": "Protect the scene, call 911 if anyone is hurt, then call dispatch at (269) 325-1241 or (647) 375-6899."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "id": "fatigue-drugs-health",
+      "title": "Fatigue Management, Drug and Alcohol Compliance and Driver Health",
+      "estimatedMinutes": 60,
+      "regulatoryBasis": [
+        "49 CFR Part 382 – Controlled Substances and Alcohol Use and Testing",
+        "49 CFR 382.201, 382.205, 382.207, 382.213, 382.215",
+        "FMCSA Drug and Alcohol Clearinghouse (Part 382 Subpart G)",
+        "Ontario zero tolerance for commercial drivers (alcohol and cannabis)",
+        "SOR/2005-313 – driver declared out of service when fatigued or impaired"
+      ],
+      "objectives": [
+        "Know alcohol limits in the US and Canada.",
+        "Understand drug testing types and the Clearinghouse.",
+        "Disclose prescription medication that may affect driving.",
+        "Recognize fatigue and sleep apnea warning signs.",
+        "Exercise the right and duty to stop when unsafe."
+      ],
+      "sections": [
+        {
+          "heading": "Alcohol",
+          "bullets": [
+            "US (382.201): no driver may perform safety-sensitive functions with an alcohol concentration of 0.04 or greater.",
+            "US (382.207): no safety-sensitive functions within 4 hours after using alcohol.",
+            "US (382.205): no on-duty use of alcohol.",
+            "Ontario: zero tolerance — commercial drivers (vehicles requiring an A–F licence or CVOR) must have no alcohol and no drugs, including cannabis, in their system when driving.",
+            "MW policy: zero tolerance for alcohol or drugs, including cannabis, within 8 hours of driving or while on duty."
+          ]
+        },
+        {
+          "heading": "Drugs and medications",
+          "bullets": [
+            "US (382.213): no Schedule I drug use; other controlled substances only if prescribed by a licensed medical practitioner familiar with the driver's history who has advised the substance will not adversely affect safe driving. Employers may require drivers to report therapeutic drug use.",
+            "Cannabis remains prohibited for CMV drivers under US federal rules even where legal.",
+            "Tell MW Safety about any prescription or over-the-counter medication that causes drowsiness or warns against operating machinery."
+          ]
+        },
+        {
+          "heading": "Testing and the Clearinghouse",
+          "bullets": [
+            "Testing types: pre-employment, random, reasonable suspicion, post-accident, return-to-duty and follow-up.",
+            "Refusing a test is treated as a violation.",
+            "The FMCSA Drug & Alcohol Clearinghouse records violations; drivers with a 'prohibited' status may not perform safety-sensitive functions until completing the return-to-duty process."
+          ]
+        },
+        {
+          "heading": "Fatigue and sleep apnea",
+          "bullets": [
+            "Warning signs: heavy eyelids, yawning, drifting lanes, missing exits, difficulty remembering the last few kilometres.",
+            "Sleep apnea warning signs: loud snoring, gasping during sleep, morning headaches, daytime sleepiness. Report concerns to your doctor; untreated apnea increases crash risk.",
+            "Get 7–9 hours of sleep, keep a regular schedule, avoid heavy meals and alcohol before sleep.",
+            "Only sleep fixes fatigue. Coffee and fresh air are temporary."
+          ]
+        },
+        {
+          "heading": "Right to stop",
+          "bullets": [
+            "If you are too tired or feel unsafe, stop at the next safe location and tell dispatch.",
+            "MW policy: fatigue is impairment. If you're tired, you stop — tell dispatch, park safely, no questions asked.",
+            "Canadian HOS rules allow a driver to be declared out of service if driving would jeopardize safety or health."
+          ]
+        }
+      ],
+      "checklist": [
+        "No alcohol within 4 hours before duty (US) and zero alcohol/drugs in Ontario commercial driving",
+        "Medications disclosed to Safety if they may affect driving",
+        "Rested before the shift; fatigue signs monitored",
+        "Cooperate with all required testing",
+        "Stop and call dispatch if fatigued"
+      ],
+      "keyTakeaways": [
+        "US CMV alcohol limit 0.04; no alcohol within 4 hours before duty. Ontario commercial drivers: zero alcohol and drugs.",
+        "Prescription drugs are allowed only if a practitioner advises they won't impair driving; disclose to Safety.",
+        "Refusal to test = violation.",
+        "Drivers have the right and duty to stop when fatigued."
+      ],
+      "sources": [
+        {
+          "title": "49 CFR 382.201 Alcohol concentration",
+          "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-382/subpart-B/section-382.201"
+        },
+        {
+          "title": "49 CFR 382.207 Pre-duty use",
+          "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-382/subpart-B/section-382.207"
+        },
+        {
+          "title": "49 CFR 382.213 Controlled substance use",
+          "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-382/subpart-B/section-382.213"
+        },
+        {
+          "title": "FMCSA Drug & Alcohol Clearinghouse",
+          "url": "https://clearinghouse.fmcsa.dot.gov/"
+        },
+        {
+          "title": "Ontario – Impaired driving (zero tolerance for commercial drivers)",
+          "url": "https://www.ontario.ca/page/impaired-driving"
+        },
+        {
+          "title": "FMCSA – Obstructive sleep apnea",
+          "url": "https://www.fmcsa.dot.gov/tags/obstructive-sleep-apnea"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "8.1",
+          "q": "Under FMCSA rules, what alcohol concentration means a driver may not perform safety-sensitive functions?",
+          "options": [
+            "0.01 or greater",
+            "0.02 or greater",
+            "0.04 or greater",
+            "0.08 or greater"
+          ],
+          "answer": 2,
+          "reference": "49 CFR 382.201",
+          "explanation": "No driver may perform safety-sensitive functions with an alcohol concentration of 0.04 or greater. Ontario commercial drivers are held to zero alcohol."
+        },
+        {
+          "id": "8.2",
+          "q": "Under US rules, how long after using alcohol must a driver wait before performing safety-sensitive functions?",
+          "options": [
+            "1 hour",
+            "4 hours",
+            "8 hours",
+            "24 hours"
+          ],
+          "answer": 1,
+          "reference": "49 CFR 382.207",
+          "explanation": "No safety-sensitive functions within four hours after using alcohol. MW policy is stricter: no alcohol within 8 hours of driving."
+        },
+        {
+          "id": "8.3",
+          "q": "You are prescribed a medication that may cause drowsiness. What should you do?",
+          "options": [
+            "Take it and drive as usual",
+            "Confirm with the prescribing practitioner that it will not affect safe driving, and inform MW Safety",
+            "Stop taking it without telling anyone",
+            "Only take it while driving at night"
+          ],
+          "answer": 1,
+          "reference": "49 CFR 382.213(b), (d)",
+          "explanation": "A prescribed controlled substance may be used only if the practitioner advises it will not adversely affect safe driving, and employers may require disclosure of therapeutic drug use."
+        },
+        {
+          "id": "8.4",
+          "q": "You notice heavy eyelids and can't remember the last few kilometres. What should you do?",
+          "options": [
+            "Open the window and keep driving",
+            "Drink coffee and speed up to arrive sooner",
+            "Pull over at the next safe location, rest, and tell dispatch",
+            "Turn the radio up"
+          ],
+          "answer": 2,
+          "reference": "MW Driver Safety Rules, Chapter 4; SOR/2005-313 fatigue provisions",
+          "explanation": "Only sleep fixes fatigue. MW policy allows drivers to stop when tired with no questions asked."
+        },
+        {
+          "id": "8.5",
+          "q": "What happens if a driver refuses a required drug or alcohol test?",
+          "options": [
+            "Nothing",
+            "It is treated as a violation",
+            "The driver gets a warning only",
+            "The test is rescheduled with no consequence"
+          ],
+          "answer": 1,
+          "reference": "49 CFR Part 382 (refusal)",
+          "explanation": "A refusal to submit to a required test is treated as a violation and is reported to the Clearinghouse."
+        }
+      ]
+    }
+  ]
+}

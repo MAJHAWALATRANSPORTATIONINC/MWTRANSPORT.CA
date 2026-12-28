@@ -69,7 +69,7 @@ export const fr = {
     servicesH: "Services",
     legalH: "Légal",
     contactH: "Contact",
-    links: ["À propos", "Carrières / Chauffeurs", "Sécurité et conformité", "Demander une soumission", "Contact", "Options de paiement"],
+    links: ["À propos", "Carrières / Chauffeurs", "Sécurité et conformité", "Formation des chauffeurs", "Demander une soumission", "Contact", "Options de paiement"],
     serviceLinks: [
       "Fourgon sec / Marchandises générales",
       "Plateforme et hors gabarit",
@@ -783,10 +783,10 @@ export const fr = {
   },
   trainingPage: {
     hero: {
-      eyebrow: "Centre de formation",
-      title: "Entraînez-vous comme si l'hiver arrivait",
+      eyebrow: "Portail de formation des chauffeurs",
+      title: "Formation commerciale chapitre par chapitre",
       description:
-        "Notre programme de formation conçu par IA fait de chaque chauffeur Majha Wala un professionnel de l'hiver — huit modules, des chiffres réels et un test noté pour le prouver.",
+        "Huit chapitres de conformité Canada–É.-U., des quiz de fin de chapitre et un dossier de conformité et d'achèvement imprimable.",
     },
     quizTitle: "Test de connaissances hivernales",
     quizDesc: "10 questions tirées des 8 modules ci-dessus. 7/10 ou mieux pour réussir.",

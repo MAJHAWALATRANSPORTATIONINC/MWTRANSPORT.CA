@@ -5,7 +5,7 @@ import { useLang } from "@/i18n";
 
 export default function Footer() {
   const { d } = useLang();
-  const linkTargets = ["/about", "/careers", "/safety", "/quote", "/contact", "/pay"];
+  const linkTargets = ["/about", "/careers", "/safety", "/training", "/quote", "/contact", "/pay"];
   const legalTargets = ["/terms", "/privacy"];
   const legalTestIds = ["footer-link-terms", "footer-link-privacy"];
 
