@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
 
-const BASE = "https://mwtransport.ca";
+const BASE = "https://majhawalatransport.com";
 
 export default function Seo({ title, description, path }) {
   const url = `${BASE}${path}`;

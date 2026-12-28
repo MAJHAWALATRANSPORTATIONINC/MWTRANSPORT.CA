@@ -179,7 +179,7 @@ export const legalFr = {
       {
         title: "Aperçu",
         blocks: [
-          { t: "p", text: "Majha Wala Transportation Inc. (« nous », la « Société ») respecte la vie privée des visiteurs de mwtransport.ca ainsi que de nos clients, chauffeurs et partenaires d'affaires. La présente Politique de confidentialité décrit les renseignements personnels que nous recueillons, comment nous les utilisons et les choix qui s'offrent à vous. Nous traitons les renseignements personnels conformément à la législation canadienne applicable en matière de protection de la vie privée, notamment la Loi sur la protection des renseignements personnels et les documents électroniques (LPRPDE) et le droit provincial applicable." },
+          { t: "p", text: "Majha Wala Transportation Inc. (« nous », la « Société ») respecte la vie privée des visiteurs de majhawalatransport.com ainsi que de nos clients, chauffeurs et partenaires d'affaires. La présente Politique de confidentialité décrit les renseignements personnels que nous recueillons, comment nous les utilisons et les choix qui s'offrent à vous. Nous traitons les renseignements personnels conformément à la législation canadienne applicable en matière de protection de la vie privée, notamment la Loi sur la protection des renseignements personnels et les documents électroniques (LPRPDE) et le droit provincial applicable." },
         ],
       },
       {

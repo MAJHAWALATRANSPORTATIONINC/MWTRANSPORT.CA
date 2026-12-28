@@ -1,7 +1,7 @@
 export const SITE = {
   name: "Majha Wala Transportation Inc.",
   shortName: "MW Transport",
-  domain: "mwtransport.ca",
+  domain: "majhawalatransport.com",
   usdot: "4163476",
   mc: "1600290",
   phone: "(269) 325-1241",

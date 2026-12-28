@@ -67,7 +67,7 @@ const Hero = () => {
               animate={{ y: 0 }}
               transition={{ delay: 0.42, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
             >
-              TRANSPORT.CA
+              TRANSPORT.COM
             </motion.span>
           </span>
         </h1>
@@ -79,7 +79,7 @@ const Hero = () => {
           className="font-mono-accent mt-7 text-xs font-semibold uppercase tracking-[0.4em] text-slate-300"
           data-testid="hero-tagline"
         >
-          {d.home.heroLines.map((l) => l.replace(".", "")).join(" · ")}
+          {d.home.heroLines.map((l) => l.replace(/\.$/, "")).join(" · ")}
         </motion.p>
 
         <motion.p

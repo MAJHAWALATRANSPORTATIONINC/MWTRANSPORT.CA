@@ -30,7 +30,7 @@ export const fr = {
   },
   mobileCta: { call: "Répartition", quote: "Soumission" },
   marquee: [
-    "MWTRANSPORT.CA",
+    "MAJHAWALATRANSPORT.COM",
     "Vancouver C.-B.",
     "Edmonton AB",
     "Winnipeg MB",
@@ -89,9 +89,9 @@ export const fr = {
   },
   home: {
     heroEyebrow: "USDOT 4163476 · MC 1600290 · Edmonton, Alberta",
-    heroLines: ["Fiable.", "Ponctuel.", "Transfrontalier."],
+    heroLines: ["É.-U. et Canada.", "Transfrontalier.", "Fourgon sec."],
     heroSub:
-      "Majha Wala Transportation Inc. transporte des marchandises en fourgon sec, sur plateforme et hors gabarit d'un océan à l'autre au Canada et partout aux États-Unis — en toute sécurité, en toute conformité et dans les délais, pour chaque chargement.",
+      "Majha Wala Transportation Inc. est un transporteur de fret transfrontalier É.-U. et Canada et de fourgon sec, acheminant des marchandises en fourgon sec, sur plateforme et hors gabarit d'un océan à l'autre au Canada et partout aux États-Unis — en toute sécurité, en toute conformité et dans les délais, pour chaque chargement.",
     quoteBtn: "Demander une soumission",
     driverBtn: "Conduisez avec nous",
     chips: ["USDOT 4163476", "MC 1600290", "Assuré BIPD 750 K$", "Approuvé CTPAT", "Conforme ELD et HOS"],

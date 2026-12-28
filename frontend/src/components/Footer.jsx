@@ -18,7 +18,7 @@ export default function Footer() {
               <img src={SITE.logo} alt="Majha Wala Transportation Inc. logo" className="h-full w-full object-contain" />
             </span>
             <span className="leading-tight">
-              <span className="font-condensed block text-xl font-black uppercase leading-none tracking-wide text-white">MW <span className="text-orange-500">Transport.ca</span></span>
+              <span className="font-condensed block text-xl font-black uppercase leading-none tracking-wide text-white">MW <span className="text-orange-500">Transport.com</span></span>
               <span className="font-mono-accent mt-1 block text-[9px] uppercase tracking-[0.25em] text-slate-400">Majha Wala Transportation Inc.</span>
             </span>
           </div>

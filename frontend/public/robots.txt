@@ -25,4 +25,4 @@ Disallow: /api/
 Disallow: /admin
 Disallow: /login
 
-Sitemap: https://mwtransport.ca/sitemap.xml
+Sitemap: https://majhawalatransport.com/sitemap.xml
