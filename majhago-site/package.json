@@ -1,0 +1,9 @@
+{
+  "name": "majhago-site",
+  "private": true,
+  "description": "Static promotional site for Majha Wala Transportation Inc., served on majhago.com and majhewala.com.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "python3 -m http.server 4173 --directory dist"
+  }
+}
