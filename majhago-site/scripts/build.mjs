@@ -157,6 +157,7 @@ function layout({ pageId, seoKey, body, currentPath }) {
         <p>${esc(c.address.full)}</p>
         <p>USDOT ${esc(c.usdot)} · MC ${esc(c.mc)}</p>
         <p><a href="${esc(c.mainSite)}">${esc(copy.mainSiteLabel)}</a> · <a href="${esc(c.mainSiteCareers)}">Careers</a> · <a href="${esc(c.mainSiteTraining)}">Driver training</a></p>
+        <p><a href="/terms/">${esc(copy.termsLink)}</a></p>
       </div>
     </div>
     <div class="wrap legal-line">© ${year} ${esc(c.legalName)} · <span data-site-domain>${esc(c.primaryDomain)}</span></div>
@@ -255,6 +256,7 @@ const pages = {
       <div class="wrap notice-block">
         <h2>${esc(copy.home.discountTitle)}</h2>
         <p>${esc(copy.home.discountText)}</p>
+        <p class="notice-link"><a href="/terms/#promotion-terms">${esc(copy.home.promotionTermsLink)}</a></p>
         <h2>${esc(copy.home.shareTitle)}</h2>
         <p>${esc(copy.home.shareText)}</p>
         <div class="actions">
@@ -478,6 +480,51 @@ const pages = {
       </div>
     </section>`,
   },
+  terms: {
+    file: "terms/index.html",
+    seoKey: "terms",
+    body: `
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">${esc(copy.terms.eyebrow)}</p>
+        <h1>${esc(copy.terms.pageTitle)}</h1>
+        <p class="lede">${esc(copy.terms.carriageTitle)}</p>
+      </div>
+    </section>
+    <section class="band">
+      <div class="wrap terms-body">
+        ${copy.terms.sections
+          .map((section, i) => {
+            const blocks = section.blocks
+              .map((block) => {
+                if (block.t === "ul") {
+                  return `<ul>${block.items.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>`;
+                }
+                if (section.title === "Contact") {
+                  const marker = "Email: ";
+                  const at = block.text.lastIndexOf(marker);
+                  const lead = at === -1 ? block.text : block.text.slice(0, at + marker.length);
+                  return `<p>${esc(lead)}${mailLink("dispatch")}</p>`;
+                }
+                return `<p>${esc(block.text)}</p>`;
+              })
+              .join("");
+            return `<article class="terms-section" id="term-${i + 1}">
+              <h2>${esc(section.title)}</h2>
+              ${blocks}
+            </article>`;
+          })
+          .join("")}
+        <p><a href="${esc(copy.terms.privacyHref)}">${esc(copy.terms.privacyLink)}</a></p>
+        <article class="terms-section" id="promotion-terms">
+          <h2>${esc(copy.terms.promotionTitle)}</h2>
+          <ol>
+            ${copy.terms.promotionItems.map((item) => `<li>${esc(item)}</li>`).join("")}
+          </ol>
+        </article>
+      </div>
+    </section>`,
+  },
   notFound: {
     file: "404.html",
     seoKey: "notFound",
@@ -518,7 +565,7 @@ cpSync(join(root, "src/fonts"), join(dist, "fonts"), { recursive: true });
 cpSync(join(root, "src/images"), join(dist, "images"), { recursive: true });
 cpSync(join(root, "src/favicon.svg"), join(dist, "favicon.svg"));
 
-const sitemapPaths = ["/", "/freight/", "/coverage/", "/about/", "/quote/", "/contact/"];
+const sitemapPaths = ["/", "/freight/", "/coverage/", "/about/", "/quote/", "/contact/", "/terms/"];
 writeFileSync(
   join(dist, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>
