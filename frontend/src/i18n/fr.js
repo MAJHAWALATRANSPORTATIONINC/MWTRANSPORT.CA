@@ -142,6 +142,14 @@ export const fr = {
         button: "Demander une soumission",
       },
     },
+    customerDiscount: {
+      heading: "Réductions pour certains clients",
+      text: "Nous offrons à certains clients jusqu'à 10 % de réduction sur une facture, jusqu'à un maximum de 250 $. Nous choisissons qui la reçoit, et nous vous contacterons directement si vous êtes sélectionné. Tous les clients ne recevront pas une réduction.",
+      shareHeading: "Vous aimez travailler avec nous?",
+      shareText: "Partagez notre site web avec quelqu'un qui a besoin de faire transporter du fret. Nous l'apprécions, mais le partage ne donne pas droit à une réduction et ne la garantit pas.",
+      shareButton: "Partager ce site",
+      copied: "Lien du site copié",
+    },
     why: {
       eyebrow: "Pourquoi Majha Wala",
       title: "Un transporteur digne de confiance",
