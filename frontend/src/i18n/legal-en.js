@@ -179,7 +179,7 @@ export const legalEn = {
       {
         title: "Overview",
         blocks: [
-          { t: "p", text: "Majha Wala Transportation Inc. (\"we\", \"us\", the \"Company\") respects the privacy of visitors to mwtransport.ca and of our customers, drivers and business partners. This Privacy Policy describes what personal information we collect, how we use it, and the choices available to you. We handle personal information in accordance with applicable Canadian privacy legislation, including the Personal Information Protection and Electronic Documents Act (PIPEDA) and applicable provincial law." },
+          { t: "p", text: "Majha Wala Transportation Inc. (\"we\", \"us\", the \"Company\") respects the privacy of visitors to majhawalatransport.com and of our customers, drivers and business partners. This Privacy Policy describes what personal information we collect, how we use it, and the choices available to you. We handle personal information in accordance with applicable Canadian privacy legislation, including the Personal Information Protection and Electronic Documents Act (PIPEDA) and applicable provincial law." },
         ],
       },
       {

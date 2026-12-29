@@ -12,7 +12,7 @@ const Logo = () => (
     </span>
     <span className="leading-none">
       <span className="font-condensed block text-lg font-black uppercase leading-none tracking-wide text-white sm:text-2xl">
-        MW <span className="text-orange-500">Transport.ca</span>
+        MW <span className="text-orange-500">Transport.com</span>
       </span>
       <span className="font-mono-accent mt-1 hidden whitespace-nowrap text-[9px] uppercase tracking-[0.25em] text-slate-400 sm:block">
         Majha Wala Transportation Inc.

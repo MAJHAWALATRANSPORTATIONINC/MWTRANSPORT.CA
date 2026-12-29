@@ -30,7 +30,7 @@ export const en = {
   },
   mobileCta: { call: "Call Dispatch", quote: "Request a Quote" },
   marquee: [
-    "MWTRANSPORT.CA",
+    "MAJHAWALATRANSPORT.COM",
     "Vancouver BC",
     "Edmonton AB",
     "Winnipeg MB",
@@ -89,9 +89,9 @@ export const en = {
   },
   home: {
     heroEyebrow: "USDOT 4163476 · MC 1600290 · Edmonton, Alberta",
-    heroLines: ["Reliable.", "On-Time.", "Cross-Border."],
+    heroLines: ["U.S. & Canada.", "Cross-Border.", "Dry Van."],
     heroSub:
-      "Majha Wala Transportation Inc. moves dry van, general freight, flatbed and oversize loads coast to coast across Canada and throughout the United States — safely, compliantly and on schedule, every single load.",
+      "Majha Wala Transportation Inc. is a U.S. & Canada cross-border freight and dry van carrier, moving dry van, general freight, flatbed and oversize loads coast to coast across Canada and throughout the United States — safely, compliantly and on schedule, every single load.",
     quoteBtn: "Request a Quote",
     driverBtn: "Drive With Us",
     chips: ["USDOT 4163476", "MC 1600290", "$750K BIPD Insured", "CTPAT Approved", "ELD & HOS Compliant"],
@@ -142,6 +142,14 @@ export const en = {
         text: "Tell us about your freight — if it fits on a trailer, we will find the way.",
         button: "Request a Quote",
       },
+    },
+    customerDiscount: {
+      heading: "Discounts for selected customers",
+      text: "We offer some customers up to 10% off an invoice, to a maximum of $250. We choose who receives it, and we'll contact you directly if you're selected. Not every customer will receive a discount.",
+      shareHeading: "Like working with us?",
+      shareText: "Share our website with someone who needs freight moved. We appreciate it, but sharing doesn't earn or guarantee a discount.",
+      shareButton: "Share this website",
+      copied: "Website link copied",
     },
     why: {
       eyebrow: "Why Majha Wala",
