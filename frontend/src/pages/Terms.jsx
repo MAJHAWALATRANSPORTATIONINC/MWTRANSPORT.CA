@@ -1,4 +1,5 @@
-import { Link } from "react-router-dom";
+import { useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { Reveal } from "@/components/Reveal";
 import { SITE } from "@/data/site";
 import { useLang } from "@/i18n";
@@ -20,6 +21,19 @@ const Blocks = ({ blocks }) => (
 export default function Terms() {
   const { d } = useLang();
   const p = d.termsPage;
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (!hash) return undefined;
+    const id = decodeURIComponent(hash.replace("#", ""));
+    const scrollToHash = () => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ block: "start" });
+    };
+    scrollToHash();
+    const timer = window.setTimeout(scrollToHash, 80);
+    return () => window.clearTimeout(timer);
+  }, [hash, p.sections.length]);
 
   return (
     <div data-testid="terms-page">
@@ -38,7 +52,7 @@ export default function Terms() {
           {p.sections.map((s, i) => (
             <a
               key={s.title}
-              href={`#term-${i + 1}`}
+              href={`#${s.id || `term-${i + 1}`}`}
               data-testid={`terms-toc-link-${i + 1}`}
               className="group flex items-baseline gap-3 rounded-md px-3 py-2 text-sm text-slate-400 transition-colors hover:bg-[#111827] hover:text-white"
             >
@@ -49,7 +63,7 @@ export default function Terms() {
         </nav>
         {p.sections.map((s, i) => (
           <Reveal key={s.title} className="border-b border-slate-800/70 py-10">
-            <h2 id={`term-${i + 1}`} className="font-condensed flex scroll-mt-32 items-baseline gap-4 text-2xl font-extrabold uppercase tracking-wide text-white sm:text-3xl">
+            <h2 id={s.id || `term-${i + 1}`} className="font-condensed flex scroll-mt-32 items-baseline gap-4 text-2xl font-extrabold uppercase tracking-wide text-white sm:text-3xl">
               <span className="font-mono-accent text-sm text-orange-600">{String(i + 1).padStart(2, "0")}</span> {s.title}
             </h2>
             <Blocks blocks={s.blocks} />
