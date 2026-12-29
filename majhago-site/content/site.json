@@ -116,7 +116,12 @@
       "whereTitle": "Where we run",
       "whereLede": "We are based in Edmonton and haul coast to coast in Canada and throughout the United States, including loads that cross the border.",
       "ctaTitle": "Ready to talk about a load?",
-      "ctaText": "Call either number, write dispatch, or open a quote email with the lane details filled in."
+      "ctaText": "Call either number, write dispatch, or open a quote email with the lane details filled in.",
+      "discountTitle": "Discounts for selected customers",
+      "discountText": "We offer some customers up to 10% off an invoice, to a maximum of $250. We choose who receives it, and we'll contact you directly if you're selected. Not every customer will receive a discount.",
+      "shareTitle": "Like working with us?",
+      "shareText": "Share our website with someone who needs freight moved. We appreciate it, but sharing doesn't earn or guarantee a discount.",
+      "shareButton": "Share our website"
     },
     "freight": {
       "eyebrow": "Freight",

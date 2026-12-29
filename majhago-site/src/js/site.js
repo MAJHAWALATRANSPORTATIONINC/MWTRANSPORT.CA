@@ -54,6 +54,20 @@
     });
   }
 
+  var shareBtn = document.querySelector("[data-share-home]");
+  if (shareBtn) {
+    shareBtn.addEventListener("click", function () {
+      var url = window.location.origin + "/";
+      if (navigator.share) {
+        navigator.share({ url: url }).catch(function () {});
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).catch(function () {});
+      }
+    });
+  }
+
   var form = document.querySelector("[data-quote-form]");
   if (!form) return;
 

@@ -487,6 +487,28 @@ h3 {
   margin-bottom: 0.3rem;
 }
 
+.notice-block h2,
+.notice-block p {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--ink);
+  max-width: 46rem;
+}
+
+.notice-block h2 {
+  font-family: "Outfit", "Segoe UI", sans-serif;
+  font-weight: 600;
+  margin: 0 0 0.75rem;
+}
+
+.notice-block p {
+  margin: 0 0 1.5rem;
+}
+
+.notice-block h2 + p:last-of-type {
+  margin-bottom: 0;
+}
+
 .cta-panel {
   background: var(--forest-deep);
   color: #f4efe4;

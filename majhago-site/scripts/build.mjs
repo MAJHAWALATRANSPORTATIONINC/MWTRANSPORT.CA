@@ -252,6 +252,17 @@ const pages = {
       </div>
     </section>
     <section class="band">
+      <div class="wrap notice-block">
+        <h2>${esc(copy.home.discountTitle)}</h2>
+        <p>${esc(copy.home.discountText)}</p>
+        <h2>${esc(copy.home.shareTitle)}</h2>
+        <p>${esc(copy.home.shareText)}</p>
+        <div class="actions">
+          <button class="btn btn-ghost" type="button" data-share-home>${esc(copy.home.shareButton)}</button>
+        </div>
+      </div>
+    </section>
+    <section class="band">
       <div class="wrap">
         <div class="cta-panel">
           <h2>${esc(copy.home.ctaTitle)}</h2>
