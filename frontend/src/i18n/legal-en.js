@@ -168,6 +168,17 @@ export const legalEn = {
           { t: "p", text: "Questions regarding these Terms may be directed to: Majha Wala Transportation Inc., Unit 401, 2624 Mill Woods Road East NW, Edmonton, AB T6L 5K7, Canada · Phone: (269) 325-1241 · (647) 375-6899 · Email: dispatch@mwtransport.ca" },
         ],
       },
+      {
+        id: "promotion-terms",
+        title: "Promotion terms",
+        blocks: [
+          { t: "p", text: "1. A discount is up to 10% off one invoice, to a maximum of $250." },
+          { t: "p", text: "2. We choose which customers receive a discount and confirm it to them in writing. It applies only to the invoice named in that confirmation." },
+          { t: "p", text: "3. No discount is automatic. Sharing our website doesn't earn or guarantee one." },
+          { t: "p", text: "4. A discount can't be exchanged for cash." },
+          { t: "p", text: "5. We may change or end this promotion at any time, but we'll honour any discount already confirmed in writing." },
+        ],
+      },
     ],
     privacyLink: "See also our Privacy Policy",
   },

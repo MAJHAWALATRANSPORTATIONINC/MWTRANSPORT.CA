@@ -149,6 +149,7 @@ export const fr = {
       shareText: "Partagez notre site web avec quelqu'un qui a besoin de faire transporter du fret. Nous l'apprécions, mais le partage ne donne pas droit à une réduction et ne la garantit pas.",
       shareButton: "Partager ce site",
       copied: "Lien du site copié",
+      termsLink: "Conditions de la promotion",
     },
     why: {
       eyebrow: "Pourquoi Majha Wala",

@@ -62,14 +62,23 @@ const CustomerDiscountSection = () => {
               {copy.shareText}
             </p>
           </div>
-          <button
-            type="button"
-            onClick={shareHome}
-            data-testid="customer-discount-share-btn"
-            className={`inline-flex items-center gap-2 rounded-md border border-slate-600 px-4 py-2.5 ${HOME_COPY_CLASS} transition-colors hover:border-orange-500 hover:text-orange-400`}
-          >
-            <Share2 size={16} /> {copy.shareButton}
-          </button>
+          <div className="flex flex-wrap items-center gap-4">
+            <button
+              type="button"
+              onClick={shareHome}
+              data-testid="customer-discount-share-btn"
+              className={`inline-flex items-center gap-2 rounded-md border border-slate-600 px-4 py-2.5 ${HOME_COPY_CLASS} transition-colors hover:border-orange-500 hover:text-orange-400`}
+            >
+              <Share2 size={16} /> {copy.shareButton}
+            </button>
+            <Link
+              to="/terms#promotion-terms"
+              data-testid="customer-discount-terms-link"
+              className={`${HOME_COPY_CLASS} font-semibold text-orange-400 underline underline-offset-4 hover:text-orange-300`}
+            >
+              {copy.termsLink}
+            </Link>
+          </div>
         </div>
       </div>
     </section>

@@ -168,6 +168,17 @@ export const legalFr = {
           { t: "p", text: "Les questions concernant les présentes Conditions peuvent être adressées à : Majha Wala Transportation Inc., Unit 401, 2624 Mill Woods Road East NW, Edmonton, AB T6L 5K7, Canada · Téléphone : (269) 325-1241 · (647) 375-6899 · Courriel : dispatch@mwtransport.ca" },
         ],
       },
+      {
+        id: "promotion-terms",
+        title: "Conditions de la promotion",
+        blocks: [
+          { t: "p", text: "1. Une réduction peut atteindre 10 % d'une facture, jusqu'à un maximum de 250 $." },
+          { t: "p", text: "2. Nous choisissons quels clients reçoivent une réduction et la leur confirmons par écrit. Elle s'applique uniquement à la facture nommée dans cette confirmation." },
+          { t: "p", text: "3. Aucune réduction n'est automatique. Le partage de notre site web ne donne pas droit à une réduction et ne la garantit pas." },
+          { t: "p", text: "4. Une réduction ne peut pas être échangée contre de l'argent." },
+          { t: "p", text: "5. Nous pouvons modifier ou mettre fin à cette promotion en tout temps, mais nous honorerons toute réduction déjà confirmée par écrit." },
+        ],
+      },
     ],
     privacyLink: "Consultez également notre Politique de confidentialité",
   },
