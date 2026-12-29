@@ -143,6 +143,14 @@ export const en = {
         button: "Request a Quote",
       },
     },
+    customerDiscount: {
+      heading: "Discounts for selected customers",
+      text: "We offer some customers up to 10% off an invoice, to a maximum of $250. We choose who receives it, and we'll contact you directly if you're selected. Not every customer will receive a discount.",
+      shareHeading: "Like working with us?",
+      shareText: "Share our website with someone who needs freight moved. We appreciate it, but sharing doesn't earn or guarantee a discount.",
+      shareButton: "Share this website",
+      copied: "Website link copied",
+    },
     why: {
       eyebrow: "Why Majha Wala",
       title: "A Carrier Shippers Can Trust",

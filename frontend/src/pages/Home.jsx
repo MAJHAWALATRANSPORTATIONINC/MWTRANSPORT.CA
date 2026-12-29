@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { Truck, Globe2, MapPinned, CalendarClock, Construction, Snowflake, Container, ShieldCheck, ArrowRight, CheckCircle2, Phone, Quote as QuoteIcon } from "lucide-react";
+import { Truck, Globe2, MapPinned, CalendarClock, Construction, Snowflake, Container, ShieldCheck, ArrowRight, CheckCircle2, Phone, Quote as QuoteIcon, Share2 } from "lucide-react";
 import Marquee from "@/components/Marquee";
 import LogoWatermark from "@/components/LogoWatermark";
 import CoverageSection from "@/components/CoverageSection";
@@ -15,11 +15,66 @@ import TerminalCards from "@/components/TerminalCards";
 import ShipperReach from "@/components/ShipperReach";
 import { Reveal, Eyebrow, SectionHeading } from "@/components/Reveal";
 import { SITE, IMAGES } from "@/data/site";
+import { copyText } from "@/lib/copy";
 import { useLang } from "@/i18n";
 import RotatingImage from "@/components/RotatingImage";
+import { toast } from "sonner";
 
 const SERVICE_ICONS = [Truck, Construction, Globe2, MapPinned, CalendarClock, Snowflake, Container];
 const FLEET_PHOTOS = [IMAGES.fleetFront, IMAGES.fleetSide, IMAGES.oversize, IMAGES.fleetPair, IMAGES.fleetWinter, IMAGES.fleetLowboy, IMAGES.fleetNight, IMAGES.fleetForest];
+const HOME_COPY_CLASS = "text-base leading-relaxed text-slate-100 sm:text-lg";
+
+const CustomerDiscountSection = () => {
+  const { d } = useLang();
+  const copy = d.home.customerDiscount;
+  const homeUrl = `https://${SITE.domain}/`;
+
+  const shareHome = async () => {
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      try {
+        await navigator.share({ url: homeUrl });
+        return;
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+    }
+    const ok = await copyText(homeUrl);
+    if (ok) toast.success(copy.copied);
+  };
+
+  return (
+    <section className="border-b border-slate-800 bg-[#0B132B]" data-testid="customer-discount-section">
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
+        <div className="max-w-3xl space-y-8">
+          <div>
+            <h2 className={`${HOME_COPY_CLASS} font-semibold`} data-testid="customer-discount-heading">
+              {copy.heading}
+            </h2>
+            <p className={`mt-3 ${HOME_COPY_CLASS}`} data-testid="customer-discount-text">
+              {copy.text}
+            </p>
+          </div>
+          <div>
+            <h2 className={`${HOME_COPY_CLASS} font-semibold`} data-testid="customer-discount-share-heading">
+              {copy.shareHeading}
+            </h2>
+            <p className={`mt-3 ${HOME_COPY_CLASS}`} data-testid="customer-discount-share-text">
+              {copy.shareText}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={shareHome}
+            data-testid="customer-discount-share-btn"
+            className={`inline-flex items-center gap-2 rounded-md border border-slate-600 px-4 py-2.5 ${HOME_COPY_CLASS} transition-colors hover:border-orange-500 hover:text-orange-400`}
+          >
+            <Share2 size={16} /> {copy.shareButton}
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+};
 
 const Hero = () => {
   const ref = useRef(null);
@@ -242,6 +297,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <CustomerDiscountSection />
 
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28" data-testid="why-choose-us">
         <div className="grid items-center gap-12 lg:grid-cols-2">
