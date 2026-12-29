@@ -99,8 +99,7 @@ html {
 
 body {
   margin: 0;
-  padding-bottom: 4.6rem;
-}
+  padding-bottom: 5.2rem;
   color: var(--ink);
   background:
     radial-gradient(900px 420px at 100% 0%, rgba(196, 146, 42, 0.12), transparent 55%),
@@ -260,16 +259,41 @@ a:hover {
 }
 
 .hero {
-  padding: 2rem 0 1.5rem;
+  padding: 1.6rem 0 1.2rem;
 }
 
 .hero-grid,
 .split,
-.quote-grid,
+.quote-grid {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+
 .contact-grid,
 .about-grid {
   display: grid;
   gap: 1.5rem;
+  align-items: start;
+}
+
+.hero-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-points li {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--forest-deep);
 }
 
 .eyebrow {
@@ -374,8 +398,14 @@ h3 {
 
 .photo-frame img {
   width: 100%;
-  aspect-ratio: 5 / 4;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
+  object-position: center 40%;
+}
+
+.photo-frame.hero-photo img {
+  aspect-ratio: 16 / 10;
+  object-position: center 55%;
 }
 
 .photo-frame.wide img {
@@ -436,6 +466,15 @@ h3 {
   object-fit: cover;
 }
 
+.haul-item.no-photo {
+  padding: 1.15rem 1.2rem;
+  grid-template-columns: 1fr;
+}
+
+.haul-item.no-photo .haul-copy {
+  padding: 0;
+}
+
 .haul-copy {
   padding: 0 1.15rem 1.2rem;
 }
@@ -485,19 +524,16 @@ h3 {
 .mail-list {
   list-style: none;
   padding: 0;
-  margin: 0.8rem 0 0;
-}
-
-.mail-list li + li {
-  margin-top: 0.7rem;
+  margin: 0.9rem 0 0;
+  display: grid;
+  gap: 0.85rem;
 }
 
 .mail-label {
   display: block;
-  font-size: 0.78rem;
+  margin-bottom: 0.15rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--ink-soft);
 }
 
@@ -508,6 +544,14 @@ h3 {
 .mail-list a {
   font-weight: 600;
   word-break: break-word;
+}
+
+.site-footer .mail-list {
+  margin-top: 1rem;
+}
+
+.site-footer .footer-grid > div:nth-child(2) ul {
+  margin-bottom: 0.2rem;
 }
 
 .page-hero {
@@ -578,7 +622,7 @@ textarea {
   margin-top: 2rem;
   background: var(--forest-deep);
   color: #e7efe8;
-  padding: 2.2rem 0 6.5rem;
+  padding: 2.2rem 0 6.8rem;
 }
 
 .site-footer a {
@@ -705,8 +749,18 @@ textarea {
     order: 2;
   }
 
-  .photo-frame img {
-    aspect-ratio: 4 / 5;
+  .haul-item.no-photo,
+  .haul-item.no-photo:nth-child(even) {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+
+  .photo-frame img,
+  .photo-frame.hero-photo img {
+    aspect-ratio: 4 / 3;
   }
 }
 
@@ -735,7 +789,8 @@ textarea {
   }
 
   .footer-grid {
-    grid-template-columns: 1.3fr 0.8fr 1.1fr;
+    grid-template-columns: 1.15fr 1.15fr 1fr;
+    gap: 2rem;
   }
 
   .haul-list {

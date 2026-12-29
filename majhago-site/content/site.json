@@ -46,37 +46,37 @@
   "seo": {
     "home": {
       "title": "MajhaGo — Freight quotes from Majha Wala Transportation Inc.",
-      "description": "Majha Wala Transportation Inc. hauls dry van, flatbed, oversize, reefer and container freight across Canada and the United States. Call, email or send a quote request.",
+      "description": "We haul dry van, flatbed, oversize, reefer and container freight across Canada and the United States. Call, email or ask us for a quote.",
       "path": "/"
     },
     "freight": {
       "title": "What we haul — dry van, flatbed, reefer and containers | MajhaGo",
-      "description": "Freight types handled by Majha Wala Transportation Inc.: dry van and general freight, flatbed and oversize, reefer loads, and chassis or container moves.",
+      "description": "We haul dry van and general freight, flatbed and oversize, reefer loads, and chassis or container moves for shippers in Canada and the USA.",
       "path": "/freight/"
     },
     "coverage": {
-      "title": "Where Majha Wala Transportation runs — Canada and the USA | MajhaGo",
-      "description": "Majha Wala Transportation Inc. is based in Edmonton, Alberta and moves freight coast to coast in Canada and throughout the United States, including cross-border loads.",
+      "title": "Where we run — Canada and the USA | MajhaGo",
+      "description": "We are based in Edmonton, Alberta and move freight coast to coast in Canada and throughout the United States, including cross-border loads.",
       "path": "/coverage/"
     },
     "about": {
       "title": "About Majha Wala Transportation Inc. | MajhaGo",
-      "description": "Majha Wala Transportation Inc. is a Canadian trucking company in Edmonton. USDOT 4163476, MC 1600290. Contact dispatch for freight.",
+      "description": "We are Majha Wala Transportation Inc., a Canadian trucking company in Edmonton. USDOT 4163476, MC 1600290. Contact our dispatch team for freight.",
       "path": "/about/"
     },
     "quote": {
       "title": "Request a freight quote | MajhaGo",
-      "description": "Send lane details to Majha Wala Transportation Inc. dispatch. The quote form opens your email app. Phone and email stay on the page if you prefer to call.",
+      "description": "Send us your lane details. The quote button opens an email to our dispatch team. Our phone numbers stay on the page if you prefer to call.",
       "path": "/quote/"
     },
     "contact": {
       "title": "Call or email dispatch | MajhaGo",
-      "description": "Reach Majha Wala Transportation Inc. at (269) 325-1241 or (647) 375-6899, or email info, dispatch, accounts or TJ. Edmonton office: Unit 401, 2624 Mill Woods Road East NW.",
+      "description": "Call us at (269) 325-1241 or (647) 375-6899, or email info, dispatch, accounts or TJ. Edmonton office: Unit 401, 2624 Mill Woods Road East NW.",
       "path": "/contact/"
     },
     "notFound": {
       "title": "Page not found | MajhaGo",
-      "description": "That page is not on MajhaGo. Return home or contact Majha Wala Transportation Inc. dispatch.",
+      "description": "That page is not on MajhaGo. Return home or contact our dispatch team.",
       "path": "/404.html"
     }
   },
@@ -87,116 +87,115 @@
     "callPrimary": "Call dispatch",
     "emailDispatch": "Email dispatch",
     "requestQuote": "Request a quote",
-    "mainSiteLabel": "Main company site",
-    "footerNote": "MajhaGo is a freight site for Majha Wala Transportation Inc. Careers and driver training live on the main company site.",
+    "mainSiteLabel": "mwtransport.ca",
+    "footerNote": "For careers and driver training, visit mwtransport.ca.",
     "home": {
       "eyebrow": "Majha Wala Transportation Inc. · Edmonton, Alberta",
       "headline": "Tell us the lane. We will tell you if we can haul it.",
-      "lede": "MajhaGo is the freight desk for Majha Wala Transportation Inc. Shippers and brokers can call, email, or send a quote request for dry van, flatbed, oversize, reefer and container work across Canada and the United States.",
+      "lede": "We move dry van, flatbed, oversize, reefer and container freight across Canada and the United States. Call us, email dispatch, or send a quote request.",
+      "points": ["Dry van", "Flatbed and oversize", "Reefer", "Containers", "Canada–USA"],
       "heroPhotoAlt": "White Volvo tractor with a dry van trailer parked among pine trees",
-      "heroPhotoCaption": "Company tractor and dry van, photographed with the fleet.",
-      "whyTitle": "Why contact this carrier",
+      "heroPhotoCaption": "Our tractor and dry van.",
+      "whyTitle": "Why shippers call us",
       "why": [
         {
-          "title": "A named Canadian company",
-          "text": "You are dealing with Majha Wala Transportation Inc., not a load board listing. The legal name, USDOT and MC numbers are on every page."
+          "title": "You reach the carrier",
+          "text": "We are Majha Wala Transportation Inc. Our legal name, USDOT 4163476 and MC 1600290 are on every page."
         },
         {
-          "title": "Direct dispatch contacts",
-          "text": "Two phone numbers and published email addresses for general enquiries, dispatch, accounts and TJ. Use whichever is easier. No account is required to ask about a load."
+          "title": "Dispatch is easy to reach",
+          "text": "Call either phone number, or write to general enquiries, dispatch, accounts or TJ. You do not need an account to ask about a load."
         },
         {
-          "title": "The freight types we haul",
-          "text": "Dry van and general freight, flatbed and oversize, reefer, and chassis or container moves — plus cross-border Canada–USA work."
+          "title": "Clear freight types",
+          "text": "We haul dry van and general freight, flatbed and oversize, reefer, and chassis or container moves, including Canada–USA loads."
         }
       ],
       "haulTitle": "What we haul",
-      "haulLede": "If your freight fits one of these, send the origin, destination and commodity. Dispatch will answer from there.",
-      "whereTitle": "Where the freight goes",
-      "whereLede": "The company is based in Edmonton and lists coast-to-coast Canada work plus freight throughout the United States, including loads that cross the border.",
+      "haulLede": "If your freight fits one of these, send us the origin, destination and commodity. Dispatch will answer from there.",
+      "whereTitle": "Where we run",
+      "whereLede": "We are based in Edmonton and haul coast to coast in Canada and throughout the United States, including loads that cross the border.",
       "ctaTitle": "Ready to talk about a load?",
       "ctaText": "Call either number, write dispatch, or open a quote email with the lane details filled in."
     },
     "freight": {
       "eyebrow": "Freight",
-      "headline": "The work this company takes on",
-      "lede": "Dry van, flatbed, oversize, reefer, chassis and container work, plus Canada–USA cross-border loads. If your freight fits, send the lane and dispatch will answer.",
+      "headline": "Freight we haul for shippers",
+      "lede": "We take dry van, flatbed, oversize, reefer, chassis and container work, plus Canada–USA cross-border loads. If your freight fits, send us the lane.",
       "items": [
         {
           "id": "dry-van",
           "title": "Dry van and general freight",
-          "text": "Enclosed van freight for palletized, boxed or floor-loaded goods. This is the core of the company’s listed work.",
+          "text": "We haul enclosed van freight for palletized, boxed or floor-loaded goods. This is the core of our work.",
           "photo": "/images/fleet-winter.jpg",
-          "alt": "Blue Volvo tractor pulling a white dry van trailer on a winter lot"
+          "alt": "Our blue Volvo tractor pulling a white dry van trailer on a winter lot"
         },
         {
           "id": "flatbed",
           "title": "Flatbed and oversize",
-          "text": "Open-deck freight, including oversize loads. Company photos show oversize banners and a lowboy with machinery.",
+          "text": "We haul open-deck freight, including oversize loads that need banners and a lowboy.",
           "photo": "/images/fleet-lowboy.jpg",
-          "alt": "Blue Volvo tractor with an oversize banner pulling a lowboy trailer"
+          "alt": "Our blue Volvo tractor with an oversize banner pulling a lowboy trailer"
         },
         {
           "id": "reefer",
           "title": "Reefer loads",
-          "text": "Refrigerated and temperature-sensitive freight, including food and perishable goods, is listed among the services.",
-          "photo": "/images/fleet-night.jpg",
-          "alt": "Blue Volvo tractor parked at night in falling snow"
+          "text": "We haul refrigerated and temperature-sensitive freight, including food and perishable goods."
         },
         {
           "id": "container",
           "title": "Chassis and container",
-          "text": "Chassis and container moves are listed, including port, rail and ramp work across the Canada–USA network.",
+          "text": "We handle chassis and container moves, including port, rail and ramp work across our Canada–USA network.",
           "photo": "/images/fleet-pair.jpg",
-          "alt": "Blue and black Volvo tractors from the company fleet parked side by side"
+          "alt": "Two of our Volvo tractors parked side by side"
         },
         {
           "id": "cross-border",
           "title": "Cross-border Canada–USA",
-          "text": "The company holds USDOT 4163476 and MC 1600290 and lists interstate and cross-border freight between Canada and the United States.",
+          "text": "We hold USDOT 4163476 and MC 1600290 and haul interstate and cross-border freight between Canada and the United States.",
           "photo": "/images/fleet-side.jpg",
-          "alt": "Side of a white Volvo tractor showing company name, USDOT and MC numbers"
+          "alt": "Side of our white Volvo tractor showing our name, USDOT and MC numbers"
         }
       ],
       "noteTitle": "What to include when you write",
-      "note": "Origin, destination, commodity, weight or dimensions if you have them, and the pickup window. Hazardous materials are not accepted.",
-      "photoOversizeAlt": "White Volvo tractor with a yellow OVERSIZE LOAD banner on the front bumper",
-      "photoOversizeCaption": "Oversize work is part of the listed freight mix."
+      "note": "Send the origin, destination, commodity, weight or dimensions if you have them, and the pickup window. We do not haul hazardous materials.",
+      "photoOversizeAlt": "Our white Volvo tractor with a yellow OVERSIZE LOAD banner on the front bumper",
+      "photoOversizeCaption": "We haul oversize freight as well as dry van."
     },
     "coverage": {
       "eyebrow": "Coverage",
-      "headline": "Edmonton base. Canada and United States freight.",
-      "lede": "Majha Wala Transportation Inc. operates from Edmonton, Alberta. The main company site describes coast-to-coast moves in Canada and freight throughout the United States.",
+      "headline": "From our Edmonton base across Canada and the USA",
+      "lede": "We operate from Edmonton, Alberta and move freight coast to coast in Canada and throughout the United States.",
       "canadaTitle": "Canada",
-      "canadaText": "Listed coverage runs coast to coast, from British Columbia through to Newfoundland and Labrador. Head office is in Edmonton.",
+      "canadaText": "We haul coast to coast, from British Columbia through to Newfoundland and Labrador. Our office is in Edmonton.",
       "usaTitle": "United States",
-      "usaText": "The company lists freight throughout the United States under USDOT 4163476 and MC 1600290.",
+      "usaText": "We haul freight throughout the United States under USDOT 4163476 and MC 1600290.",
       "borderTitle": "Cross-border",
-      "borderText": "Canada–USA loads are part of the listed work. Put both ends of the lane in your quote request so dispatch can answer on the actual move.",
+      "borderText": "We take Canada–USA loads. Put both ends of the lane in your quote request so dispatch can answer on the actual move.",
       "officeTitle": "Office",
       "officeText": "Mail and visits: Unit 401, 2624 Mill Woods Road East NW, Edmonton, AB T6L 5K7.",
       "askTitle": "Not sure the lane is a fit?",
-      "askText": "Send the cities anyway. A short call or email is faster than guessing from a map.",
-      "photoAlt": "White Volvo tractor facing the camera in a company yard",
-      "photoCaption": "Edmonton-based carrier, Canada and USA freight."
+      "askText": "Send us the cities anyway. A short call or email is faster than guessing from a map.",
+      "photoAlt": "Our white Volvo tractor facing the camera in the yard",
+      "photoCaption": "Based in Edmonton. Running Canada and USA freight."
     },
     "about": {
-      "eyebrow": "The company",
+      "eyebrow": "Who we are",
       "headline": "Majha Wala Transportation Inc.",
-      "lede": "MajhaGo is a short name for this freight site. The carrier is Majha Wala Transportation Inc., a Canadian trucking company with its office in Edmonton.",
+      "lede": "MajhaGo is the short name for this freight site. We are Majha Wala Transportation Inc., a Canadian trucking company with our office in Edmonton.",
       "body": [
-        "The company hauls dry van and general freight, flatbed and oversize loads, reefer freight, and chassis or container moves. It lists coast-to-coast work in Canada and freight in the United States, including cross-border shipments.",
-        "Operating numbers published for the carrier are USDOT 4163476 and MC 1600290. Dispatch can be reached at (269) 325-1241 or (647) 375-6899, or by the email addresses on the contact page.",
-        "Driver applications and the driver training portal are on the main company website, mwtransport.ca. This MajhaGo site is for freight customers who want a clear way to call, email or request a quote."
+        "We haul dry van and general freight, flatbed and oversize loads, reefer freight, and chassis or container moves. We run coast to coast in Canada and throughout the United States, including cross-border shipments.",
+        "Our operating numbers are USDOT 4163476 and MC 1600290. Reach dispatch at (269) 325-1241 or (647) 375-6899, or use the email addresses on the contact page.",
+        "Driver applications and the driver training portal are on mwtransport.ca. This site is for freight customers who want a clear way to call, email or request a quote."
       ],
       "factsTitle": "Company facts",
-      "photoAlt": "Two Volvo tractors from the Majha Wala fleet parked in a yard",
-      "photoCaption": "Equipment photographed with the company fleet."
+      "photoAlt": "Two of our Volvo tractors parked in a yard",
+      "photoCaption": "Our trucks, ready for the next load."
     },
     "quote": {
       "eyebrow": "Quote",
       "headline": "Send the lane. Keep our numbers in view.",
-      "lede": "This form does not submit to a server. It opens your email app with a message addressed to dispatch. If email is awkward on your device, call or write using the contacts on this page.",
+      "lede": "The button opens an email to dispatch. If you would rather call or write yourself, our phone numbers and email addresses stay on this page.",
       "formTitle": "Quote details",
       "name": "Your name",
       "company": "Company",
@@ -220,22 +219,22 @@
       "submit": "Open email to dispatch",
       "requiredHint": "Name, phone, email, origin and destination are required.",
       "afterTitle": "Your email app should open next",
-      "afterText": "If nothing opened, copy the details or write to dispatch yourself. The phone numbers and email address stay on this page either way.",
+      "afterText": "If nothing opened, copy the details or write to dispatch yourself. Our phone numbers and email addresses stay on this page either way.",
       "mailSubject": "Freight quote request — MajhaGo",
       "asideTitle": "Prefer to talk now?",
       "asideText": "Call or email dispatch directly. You do not need to use the form."
     },
     "contact": {
       "eyebrow": "Contact",
-      "headline": "Dispatch is a phone call or an email away.",
-      "lede": "Use either phone number or one of the email addresses below. The Edmonton office address is included if you need it for paperwork.",
+      "headline": "Call us or write to dispatch.",
+      "lede": "Use either phone number or one of the email addresses below. Our Edmonton office address is here if you need it for paperwork.",
       "phonesTitle": "Phone",
       "emailTitle": "Email",
       "officeTitle": "Office",
       "officeLink": "Open in Google Maps",
-      "hoursNote": "Leave a message with your name, company, and the lane if you reach voicemail.",
+      "hoursNote": "If you reach voicemail, leave your name, company, and the lane.",
       "quotePrompt": "Have origin and destination ready? The quote page can draft the email for you.",
-      "photoAlt": "Side view of a white Volvo tractor with company lettering and authority numbers"
+      "photoAlt": "Side view of our white Volvo tractor with our lettering and authority numbers"
     },
     "notFound": {
       "headline": "That page is not here.",

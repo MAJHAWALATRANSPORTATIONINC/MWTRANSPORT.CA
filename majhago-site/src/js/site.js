@@ -25,6 +25,9 @@
       });
       if (dispatch) form.setAttribute("data-dispatch-email", dispatch.local + "@" + domain);
     }
+    document.querySelectorAll("[data-site-domain]").forEach(function (el) {
+      el.textContent = domain;
+    });
   }
 
   applyMailboxDomain();
@@ -57,7 +60,6 @@
   var result = document.querySelector("[data-quote-result]");
   var summaryEl = document.querySelector("[data-quote-summary]");
   var mailtoEl = document.querySelector("[data-quote-mailto]");
-  var email = form.getAttribute("data-dispatch-email");
   var subjectBase = form.getAttribute("data-mail-subject") || "Freight quote request";
 
   var value = function (name) {
@@ -83,6 +85,7 @@
     ];
     var summary = lines.join("\n");
     var subject = subjectBase + " — " + value("origin") + " to " + value("destination");
+    var email = form.getAttribute("data-dispatch-email");
     var href =
       "mailto:" +
       email +

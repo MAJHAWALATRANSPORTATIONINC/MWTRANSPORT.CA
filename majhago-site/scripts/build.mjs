@@ -140,7 +140,7 @@ function layout({ pageId, seoKey, body, currentPath }) {
           <img src="/images/logo-trimmed.png" width="52" height="52" alt="">
           <div>
             <strong>${esc(c.legalName)}</strong>
-            <p>${esc(c.shortName)} · ${esc(c.primaryDomain)}</p>
+            <p>${esc(c.shortName)} · <span data-site-domain>${esc(c.primaryDomain)}</span></p>
           </div>
         </div>
         <p>${esc(copy.footerNote)}</p>
@@ -159,7 +159,7 @@ function layout({ pageId, seoKey, body, currentPath }) {
         <p><a href="${esc(c.mainSite)}">${esc(copy.mainSiteLabel)}</a> · <a href="${esc(c.mainSiteCareers)}">Careers</a> · <a href="${esc(c.mainSiteTraining)}">Driver training</a></p>
       </div>
     </div>
-    <div class="wrap legal-line">© ${year} ${esc(c.legalName)}. Also served on ${esc(c.aliasDomain)}.</div>
+    <div class="wrap legal-line">© ${year} ${esc(c.legalName)} · <span data-site-domain>${esc(c.primaryDomain)}</span></div>
   </footer>
   <div class="mobile-cta">
     <a href="${esc(c.phones[0].href)}">Call</a>
@@ -199,10 +199,13 @@ const pages = {
             <a class="btn btn-secondary" href="${esc(c.phones[0].href)}">${esc(c.phones[0].display)}</a>
             <a class="btn btn-ghost" href="mailto:${esc(dispatchEmail)}" data-mailbox="${esc(mailboxById.dispatch.local)}">${esc(copy.emailDispatch)}</a>
           </div>
+          <ul class="hero-points">
+            ${copy.home.points.map((point) => `<li>${esc(point)}</li>`).join("")}
+          </ul>
         </div>
-        <figure class="photo-frame">
-          <img src="/images/fleet-forest.jpg" width="900" height="1125" alt="${esc(copy.home.heroPhotoAlt)}">
-          <figcaption>${esc(copy.home.heroPhotoCaption)}</figcaption>
+        <figure class="photo-frame hero-photo">
+          <img src="/images/fleet-pair.jpg" width="1200" height="900" alt="${esc(copy.about.photoAlt)}">
+          <figcaption>${esc(copy.about.photoCaption)}</figcaption>
         </figure>
       </div>
     </section>
@@ -277,8 +280,8 @@ const pages = {
       <div class="wrap haul-list">
         ${copy.freight.items
           .map(
-            (item, i) => `<article class="haul-item" id="${esc(item.id)}">
-              <img src="${esc(item.photo)}" width="800" height="500" alt="${esc(item.alt)}">
+            (item, i) => `<article class="haul-item${item.photo ? "" : " no-photo"}" id="${esc(item.id)}">
+              ${item.photo ? `<img src="${esc(item.photo)}" width="800" height="500" alt="${esc(item.alt)}">` : ""}
               <div class="haul-copy">
                 <span class="index">0${i + 1}</span>
                 <h2>${esc(item.title)}</h2>
@@ -334,7 +337,7 @@ const pages = {
           </div>
         </div>
         <figure class="photo-frame">
-          <img src="/images/fleet-front.jpg" width="900" height="1125" alt="${esc(copy.coverage.photoAlt)}">
+          <img src="/images/fleet-front.jpg" width="1200" height="900" alt="${esc(copy.coverage.photoAlt)}">
           <figcaption>${esc(copy.coverage.photoCaption)}</figcaption>
         </figure>
       </div>
@@ -355,8 +358,8 @@ const pages = {
           </div>
         </div>
         <figure class="photo-frame">
-          <img src="/images/fleet-pair.jpg" width="900" height="1125" alt="${esc(copy.about.photoAlt)}">
-          <figcaption>${esc(copy.about.photoCaption)}</figcaption>
+          <img src="/images/fleet-forest.jpg" width="1200" height="900" alt="${esc(copy.home.heroPhotoAlt)}">
+          <figcaption>${esc(copy.home.heroPhotoCaption)}</figcaption>
         </figure>
       </div>
     </section>
@@ -452,7 +455,7 @@ const pages = {
           </article>
         </div>
         <figure class="photo-frame">
-          <img src="/images/fleet-side.jpg" width="900" height="1125" alt="${esc(copy.contact.photoAlt)}">
+          <img src="/images/fleet-side.jpg" width="1200" height="900" alt="${esc(copy.contact.photoAlt)}">
           <figcaption>USDOT ${esc(c.usdot)} · MC ${esc(c.mc)}</figcaption>
         </figure>
       </div>
