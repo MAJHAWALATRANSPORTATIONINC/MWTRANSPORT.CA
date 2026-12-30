@@ -1,5 +1,7 @@
 import axios from "axios";
 import { API, BACKEND_URL } from "@/data/site";
+import { askGuestIdentity } from "@/components/GuestSendHost";
+import { authHeaders, deviceId, getToken, readGuest } from "@/lib/driverAuth";
 
 const dataUrlToBlob = async (dataUrl) => {
   const res = await fetch(dataUrl);
@@ -25,12 +27,23 @@ export const submitDriverPacket = async ({ kind, subject, body, pdfBlob, filenam
   form.append("subject", subject);
   form.append("body", body);
   form.append("pdf", pdfBlob, filename);
+  const headers = { ...authHeaders() };
+  let guestSend = false;
+  if (!getToken()) {
+    let guest = readGuest();
+    if (!guest?.name || !guest?.unit) guest = await askGuestIdentity();
+    form.append("guest_name", guest.name);
+    form.append("unit", guest.unit);
+    form.append("device_id", guest.device_id || deviceId());
+    guestSend = true;
+  }
   for (const photo of photos) {
     const blob = photo.blob || (photo.dataUrl ? await dataUrlToBlob(photo.dataUrl) : null);
     if (blob) form.append("photos", blob, photo.name || "photo.jpg");
   }
   try {
-    const { data } = await axios.post(`${API}/driver/submit`, form, { timeout: 45000 });
+    const { data } = await axios.post(`${API}/driver/submit`, form, { timeout: 45000, headers });
+    if (guestSend) window.dispatchEvent(new Event("mw-guest-sent"));
     return data;
   } catch (error) {
     const status = error?.response?.status;

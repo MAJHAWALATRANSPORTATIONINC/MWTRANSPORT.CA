@@ -5,6 +5,7 @@ import { API } from "@/data/site";
 import { downloadPdf, submitDriverPacket } from "@/lib/driverSubmit";
 import { sharePdf } from "@/lib/driverShare";
 import { deleteHistory, listHistory, saveHistory } from "@/lib/driverStore";
+import { authHeaders, getToken } from "@/lib/driverAuth";
 
 const FILTERS = ["all", "envelope", "expense", "photos", "scan", "application"];
 
@@ -30,7 +31,31 @@ export default function DriverHistoryPage() {
   const [storage, setStorage] = useState("");
   const [busy, setBusy] = useState(false);
 
-  const refresh = async () => setRows(await listHistory());
+  const refresh = async () => {
+    const local = await listHistory();
+    if (!getToken()) {
+      setRows(local);
+      return;
+    }
+    try {
+      const { data } = await axios.get(`${API}/driver/history`, { headers: authHeaders(), timeout: 20000 });
+      const remote = (data.items || []).map((item) => ({
+        id: `server-${item.id}`,
+        serverId: item.id,
+        type: item.kind,
+        kind: item.kind,
+        subject: item.subject,
+        createdAt: item.created_at,
+        sentAt: item.created_at,
+        status: "sent",
+        summary: item.guest_name ? `Guest send claimed from ${item.guest_name}` : "",
+      }));
+      const localIds = new Set(local.map((row) => row.subject));
+      setRows([...local, ...remote.filter((row) => !localIds.has(row.subject))]);
+    } catch {
+      setRows(local);
+    }
+  };
 
   useEffect(() => {
     refresh();

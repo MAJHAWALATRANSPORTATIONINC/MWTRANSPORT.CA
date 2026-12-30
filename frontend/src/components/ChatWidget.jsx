@@ -70,7 +70,9 @@ export default function ChatWidget() {
       if (driverMode) {
         const strip = (value) => JSON.parse(JSON.stringify(value || {}, (key, item) => (key === "dataUrl" || key === "blob" || key === "pdfBlob" ? undefined : item)));
         const [envelope, expense, photos] = await Promise.all([loadDraft("envelope"), loadDraft("expense"), loadDraft("photos")]);
-        context = JSON.stringify({ envelope: strip(envelope), expense: strip(expense), photos: strip(photos) }).slice(0, 5500);
+        let conditions = null;
+        try { conditions = JSON.parse(localStorage.getItem("mw-last-conditions") || "null"); } catch { conditions = null; }
+        context = JSON.stringify({ envelope: strip(envelope), expense: strip(expense), photos: strip(photos), conditions }).slice(0, 5500);
       }
       const { data } = await axios.post(
         `${API}/chat`,

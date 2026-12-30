@@ -16,6 +16,9 @@ const TOOL_LINKS = [
   { to: "/driver/videos", key: "videos" },
   { to: "/driver/scan", key: "scan" },
   { to: "/driver/history", key: "history" },
+  { to: "/driver/trips", key: "trips" },
+  { to: "/driver/conditions", key: "conditions" },
+  { to: "/driver/account", key: "account" },
 ];
 
 export default function DriverApp() {

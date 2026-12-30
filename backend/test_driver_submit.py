@@ -62,6 +62,9 @@ def _post(client: TestClient, **extra: Any):
         "kind": "envelope",
         "subject": "Trip envelope - Unit 904 - Satnam - 2026-03-19-2026-03-20",
         "body": "Truck No.: 904\nDriver 1: Satnam",
+        "guest_name": "Satnam",
+        "unit": "904",
+        "device_id": "test-device",
     }
     data.update(extra.pop("data", {}))
     return client.post("/api/driver/submit", data=data, files=files, **extra)
@@ -129,7 +132,7 @@ def test_whatsapp_uses_media_url_and_mocked_twilio(client: TestClient, monkeypat
 def test_rejects_non_pdf_and_oversize(client: TestClient, smtp_server: FakeSMTPHandler) -> None:
     bad = client.post(
         "/api/driver/submit",
-        data={"kind": "envelope", "subject": "Trip", "body": "Body"},
+        data={"kind": "envelope", "subject": "Trip", "body": "Body", "guest_name": "Satnam", "unit": "904", "device_id": "test-device"},
         files=[("pdf", ("note.txt", b"hello", "text/plain"))],
     )
     assert bad.status_code == 422
@@ -137,7 +140,7 @@ def test_rejects_non_pdf_and_oversize(client: TestClient, smtp_server: FakeSMTPH
     huge = b"%PDF" + b"a" * (20 * 1024 * 1024)
     oversize = client.post(
         "/api/driver/submit",
-        data={"kind": "expense", "subject": "Expense", "body": "Body"},
+        data={"kind": "expense", "subject": "Expense", "body": "Body", "guest_name": "Satnam", "unit": "904", "device_id": "test-device"},
         files=[("pdf", ("big.pdf", huge, "application/pdf"))],
     )
     assert oversize.status_code == 413

@@ -32,6 +32,11 @@ import DriverExpenses from "@/pages/DriverExpenses";
 import DriverApp from "@/pages/DriverApp";
 import DriverScan from "@/pages/DriverScan";
 import DriverHistoryPage from "@/pages/DriverHistoryPage";
+import DriverAccount from "@/pages/DriverAccount";
+import DriverTrips from "@/pages/DriverTrips";
+import DriverConditions from "@/pages/DriverConditions";
+import Dispatch from "@/pages/Dispatch";
+import GuestSendHost from "@/components/GuestSendHost";
 import RoleApply from "@/pages/RoleApply";
 import Login from "@/pages/Login";
 import Admin from "@/pages/Admin";
@@ -86,6 +91,11 @@ const AppRoutes = () => {
       <Route path="/driver/expenses" element={<DriverExpenses />} />
       <Route path="/driver/scan" element={<DriverScan />} />
       <Route path="/driver/history" element={<DriverHistoryPage />} />
+      <Route path="/driver/account" element={<DriverAccount />} />
+      <Route path="/driver/trips" element={<DriverTrips />} />
+      <Route path="/driver/trips/:id" element={<DriverTrips />} />
+      <Route path="/driver/conditions" element={<DriverConditions />} />
+      <Route path="/dispatch" element={<Dispatch />} />
       <Route path="/driver-app" element={<DriverApp />} />
       <Route path="/careers/:role" element={<RoleApply />} />
       <Route path="/pay" element={<PayInvoice />} />
@@ -125,6 +135,7 @@ function App() {
             <ShipperReach compact />
             <DriverInstallPrompt />
             <DriverInstallHost />
+            <GuestSendHost />
             <main>
               <AppRoutes />
             </main>
