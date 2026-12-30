@@ -17,7 +17,7 @@ export default function PaymentStrip() {
             <Link
               to="/pay"
               data-testid="payment-strip-link"
-              className="font-condensed inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-orange-500 hover:text-orange-400"
+              className="font-condensed inline-flex min-h-11 items-center gap-2 text-sm font-bold uppercase tracking-wider text-orange-500 hover:text-orange-400"
             >
               {t.viewAll} <ArrowRight size={16} />
             </Link>

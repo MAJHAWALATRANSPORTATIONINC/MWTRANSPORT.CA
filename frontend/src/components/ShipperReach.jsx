@@ -45,13 +45,13 @@ export default function ShipperReach({ compact = false, directoryOnly = false })
             {DEPARTMENTS.map((dept) => (
               <div key={dept.id} className="rounded-lg border border-slate-800 bg-[#111827] p-3" data-testid={`dept-${dept.id}`}>
                 <p className="font-mono-accent text-[9px] uppercase tracking-[0.2em] text-slate-500">{t.departments[dept.key]}</p>
-                <a href={`mailto:${dept.email}`} className="mt-1 block break-words text-sm font-semibold text-white hover:text-orange-400">
+                <a href={`mailto:${dept.email}`} className="mt-1 flex min-h-11 items-center break-words text-sm font-semibold text-white hover:text-orange-400">
                   {dept.email}
                 </a>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   <a
                     href={`mailto:${dept.email}`}
-                    className="rounded border border-slate-700 px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-300 hover:border-orange-500 hover:text-orange-400"
+                    className="inline-flex min-h-11 items-center rounded border border-slate-700 px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-slate-300 hover:border-orange-500 hover:text-orange-400"
                     data-testid={`dept-email-${dept.id}`}
                   >
                     {t.email}

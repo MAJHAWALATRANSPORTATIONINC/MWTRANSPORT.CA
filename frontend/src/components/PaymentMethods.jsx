@@ -5,6 +5,20 @@ import { useLang } from "@/i18n";
 
 const ICONS = [Mail, Landmark, Building2, CreditCard, Banknote];
 
+const linkPaymentEmails = (text) => {
+  const parts = String(text || "").split(/(Acc@mwtransport\.ca|accounts@mwtransport\.ca)/gi);
+  return parts.map((part, index) => {
+    if (/^(Acc@mwtransport\.ca|accounts@mwtransport\.ca)$/i.test(part)) {
+      return (
+        <a key={`${part}-${index}`} href={`mailto:${part}`} className="inline-flex min-h-11 items-center font-semibold text-orange-400 hover:text-orange-300">
+          {part}
+        </a>
+      );
+    }
+    return <span key={`${part}-${index}`}>{part}</span>;
+  });
+};
+
 export default function PaymentMethods({ compact = false }) {
   const { d } = useLang();
   const t = d.payments;
@@ -24,10 +38,10 @@ export default function PaymentMethods({ compact = false }) {
                 <Icon size={20} />
               </span>
               <h3 className="font-condensed mt-4 text-xl font-extrabold uppercase text-white">{method.title}</h3>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-400">{method.text}</p>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-400">{linkPaymentEmails(method.text)}</p>
               {method.id === "etransfer" && (
                 <div className="mt-4 flex flex-wrap items-center gap-2">
-                  <a href={`mailto:${SITE.accountsEmail}`} className="text-sm font-semibold text-orange-400 hover:text-orange-300" data-testid="etransfer-email">
+                  <a href={`mailto:${SITE.accountsEmail}`} className="inline-flex min-h-11 items-center text-sm font-semibold text-orange-400 hover:text-orange-300" data-testid="etransfer-email">
                     {SITE.accountsEmail}
                   </a>
                   <CopyButton value={SITE.accountsEmail} label={t.copyEmail} copiedLabel={t.copied} testid="copy-etransfer-email" />
