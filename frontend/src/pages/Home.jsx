@@ -334,7 +334,7 @@ const Hero = () => {
           data-testid="hero-sound-btn"
           aria-label={muted ? copy.unmute : copy.mute}
           aria-pressed={!muted}
-          className="absolute bottom-4 right-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-[#0B132B]/75 text-white shadow-lg shadow-black/40 ring-1 ring-white/20 transition-colors hover:bg-[#0B132B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
+          className="absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-[#0B132B]/75 text-white shadow-lg shadow-black/40 ring-1 ring-white/20 transition-colors hover:bg-[#0B132B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
         >
           {muted ? <VolumeX size={18} /> : <Volume2 size={18} />}
         </button>
