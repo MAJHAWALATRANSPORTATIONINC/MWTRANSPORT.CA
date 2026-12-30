@@ -3,7 +3,7 @@
  * Cache-first only for hashed /static assets and icons.
  * Videos are never cached. Old caches are cleared on activate.
  */
-const CACHE_VERSION = "mw-drivers-v3";
+const CACHE_VERSION = "mw-drivers-v5";
 const PRECACHE = [
   "/",
   "/index.html",
@@ -15,6 +15,9 @@ const PRECACHE = [
   "/driver/expenses",
   "/driver/scan",
   "/driver/history",
+  "/driver/trips",
+  "/driver/account",
+  "/driver/conditions",
   "/driver-app",
   "/manifest.json",
   "/favicon.svg",
@@ -22,6 +25,8 @@ const PRECACHE = [
   "/icons/icon-192.png",
   "/icons/icon-512.png",
   "/icons/icon-maskable-512.png",
+  "/vendor/opencv.js",
+  "/vendor/jscanify.js",
 ];
 
 const isVideoRequest = (url, request) => {
@@ -120,7 +125,13 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  if (url.origin === self.location.origin && (isHashedStatic(url) || isIconAsset(url))) {
+  if (url.origin === self.location.origin && (isHashedStatic(url) || isIconAsset(url) || url.pathname.startsWith("/vendor/"))) {
     event.respondWith(cacheFirst(request));
   }
+});
+
+self.addEventListener("push", (event) => {
+  let payload = { title: "MW Drivers", body: "New trip update" };
+  try { payload = { ...payload, ...event.data.json() }; } catch { /* keep default */ }
+  event.waitUntil(self.registration.showNotification(payload.title, { body: payload.body }));
 });

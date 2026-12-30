@@ -2,11 +2,14 @@ import { jsPDF } from "jspdf";
 
 const letterJpeg = async (dataUrl) => dataUrl;
 
-export const scanFilename = (pages, tripNo, date) => {
+const token = (value, fallback) => String(value || "").replace(/[^\w-]+/g, "").slice(0, 28) || fallback;
+
+export const scanFilename = (pages, tripNo, date, fields = {}) => {
   const types = new Set(pages.map((page) => page.docType));
-  const prefix = types.size > 1 ? "POD-BOL" : types.has("bol") ? "BOL" : "POD";
-  const trip = String(tripNo || "trip").replace(/[^\w-]+/g, "") || "trip";
-  return `${prefix}_Trip${trip}_${date || "date"}.pdf`;
+  const prefix = fields.docType || (types.size > 1 ? "POD-BOL" : types.has("bol") ? "BOL" : "POD");
+  const bol = token(fields.bolNo || tripNo, "NA");
+  const po = token(Array.isArray(fields.poNumbers) ? fields.poNumbers[0] : fields.poNumbers, "NA");
+  return `${prefix}_${bol}_${po}_${date || "date"}.pdf`;
 };
 
 export const buildScanPdf = async ({ pages, meta }) => {

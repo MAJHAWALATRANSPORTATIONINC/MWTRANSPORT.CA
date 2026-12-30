@@ -284,3 +284,78 @@ export const rotateCanvas = (canvas, turns = 1) => {
 
 export const canvasToJpeg = (canvas, quality = 0.62) =>
   new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", quality));
+
+export const assessQuality = (canvas) => {
+  const ctx = canvas.getContext("2d");
+  const { width, height } = canvas;
+  const data = ctx.getImageData(0, 0, width, height).data;
+  let sum = 0;
+  let bright = 0;
+  let lapSum = 0;
+  let lapSq = 0;
+  let count = 0;
+  const grayAt = (x, y) => {
+    const i = (y * width + x) * 4;
+    return 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+  };
+  for (let y = 1; y < height - 1; y += 2) {
+    for (let x = 1; x < width - 1; x += 2) {
+      const gray = grayAt(x, y);
+      sum += gray;
+      if (gray > 245) bright += 1;
+      const lap = grayAt(x, y) * 4 - grayAt(x - 1, y) - grayAt(x + 1, y) - grayAt(x, y - 1) - grayAt(x, y + 1);
+      lapSum += lap;
+      lapSq += lap * lap;
+      count += 1;
+    }
+  }
+  const mean = sum / Math.max(1, count);
+  const variance = lapSq / Math.max(1, count) - (lapSum / Math.max(1, count)) ** 2;
+  const glare = bright / Math.max(1, count);
+  const reasons = [];
+  if (variance < 18) reasons.push("blur");
+  if (mean < 55) reasons.push("dark");
+  if (glare > 0.18) reasons.push("glare");
+  return { ok: reasons.length === 0, reasons, mean, variance, glare };
+};
+
+export const removeShadows = (canvas) => {
+  const ctx = canvas.getContext("2d");
+  const { width, height } = canvas;
+  const image = ctx.getImageData(0, 0, width, height);
+  const data = image.data;
+  const smallW = Math.max(8, Math.round(width / 16));
+  const smallH = Math.max(8, Math.round(height / 16));
+  const small = document.createElement("canvas");
+  small.width = smallW;
+  small.height = smallH;
+  small.getContext("2d").drawImage(canvas, 0, 0, smallW, smallH);
+  const bg = small.getContext("2d").getImageData(0, 0, smallW, smallH).data;
+  for (let y = 0; y < height; y += 1) {
+    const sy = Math.min(smallH - 1, Math.round((y / height) * (smallH - 1)));
+    for (let x = 0; x < width; x += 1) {
+      const sx = Math.min(smallW - 1, Math.round((x / width) * (smallW - 1)));
+      const bi = (sy * smallW + sx) * 4;
+      const i = (y * width + x) * 4;
+      for (let c = 0; c < 3; c += 1) {
+        const background = Math.max(32, bg[bi + c]);
+        data[i + c] = Math.max(0, Math.min(255, (data[i + c] / background) * 220));
+      }
+    }
+  }
+  ctx.putImageData(image, 0, 0);
+  return canvas;
+};
+
+export const uprightCanvas = (canvas) => (canvas.width > canvas.height * 1.08 ? rotateCanvas(canvas, 1) : canvas);
+
+export const detectCornersFromSource = async (source) => {
+  const image = source instanceof HTMLCanvasElement
+    ? await new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.src = source.toDataURL("image/jpeg", 0.7);
+      })
+    : source;
+  return detectCorners(image);
+};
