@@ -173,6 +173,15 @@ export const en = {
     storage: "Stored on this phone in the app database. Deleting an item removes its PDF and photos from this phone.",
     used: "Storage used",
   },
+  safetyVideos: {
+    section: "Safety videos",
+    source: "Source",
+    offline: "These videos need an internet connection.",
+    captions: {
+      "winter-following": "Winter: leave extra space - at least 1 second per 10 mph, and more on ice and blowing snow.",
+      "safety-first": "Safety first: a driver with 4 million safe miles on why following distance saves lives.",
+    },
+  },
   driverTools: {
     videosEyebrow: "Company videos",
     videosTitle: "Watch",

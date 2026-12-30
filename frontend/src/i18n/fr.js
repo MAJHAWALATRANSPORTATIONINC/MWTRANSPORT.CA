@@ -173,6 +173,15 @@ export const fr = {
     storage: "Conservé sur ce téléphone dans la base de l'appli. Supprimer un élément retire son PDF et ses photos.",
     used: "Espace utilisé",
   },
+  safetyVideos: {
+    section: "Vidéos de sécurité",
+    source: "Source",
+    offline: "Ces vidéos nécessitent une connexion Internet.",
+    captions: {
+      "winter-following": "Hiver : laissez plus d'espace — au moins 1 seconde par 10 mi/h, et davantage sur la glace et dans la poudrerie.",
+      "safety-first": "La sécurité d'abord : une chauffeuse avec 4 millions de milles sans accident explique pourquoi la distance de suivi sauve des vies.",
+    },
+  },
   driverTools: {
     videosEyebrow: "Vidéos de l'entreprise",
     videosTitle: "Regarder",
