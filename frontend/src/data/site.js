@@ -97,6 +97,7 @@ export const NAV_LINKS = [
   { to: "/services", key: "services" },
   { to: "/safety", key: "safety" },
   { to: "/training", key: "training" },
+  { to: "/driver-app", key: "driverApp" },
   { to: "/about", key: "about" },
   { to: "/careers", key: "careers" },
   { to: "/pay", key: "pay" },

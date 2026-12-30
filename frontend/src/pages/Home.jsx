@@ -386,6 +386,19 @@ export default function Home() {
 
       <TerminalCards />
 
+      <section className="border-b border-slate-800 bg-[#0B132B]" data-testid="driver-app-home-cta">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <p className="font-condensed text-2xl font-extrabold uppercase tracking-wide text-white">{d.driverAppPage.homeCta}</p>
+          <Link
+            to="/driver-app"
+            data-testid="home-driver-app-link"
+            className="font-condensed inline-flex min-h-12 items-center justify-center rounded-md bg-orange-600 px-6 py-3 text-sm font-bold uppercase tracking-wider text-white"
+          >
+            {d.nav.driverApp}
+          </Link>
+        </div>
+      </section>
+
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28" data-testid="dual-paths">
         <SectionHeading eyebrow={d.home.dual.eyebrow} title={d.home.dual.title} description={d.home.dual.description} />
         <div className="mt-14 grid gap-6 lg:grid-cols-2">

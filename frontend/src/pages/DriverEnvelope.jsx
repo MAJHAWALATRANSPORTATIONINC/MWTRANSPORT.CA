@@ -196,7 +196,7 @@ export default function DriverEnvelope() {
           </div>
         </div>
 
-        <div className="mt-4 grid grid-cols-4 border border-black text-center text-[10px] font-bold sm:text-xs">
+        <div className="mt-4 grid grid-cols-2 border border-black text-center text-[10px] font-bold sm:grid-cols-4 sm:text-xs">
           <div className="border-r border-black px-1 py-2">{ENVELOPE_PAPER.terminalsLabel}</div>
           {TERMINAL_IDS.map((id, i) => (
             <button
