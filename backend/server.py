@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import logging
 import os
 import secrets
@@ -12,10 +13,11 @@ from email.message import EmailMessage
 from threading import Lock
 from typing import Any
 
+import base64
 import httpx
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import Response
+from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, Field, field_validator
 
 logger = logging.getLogger("mwtransport.chat")
@@ -69,6 +71,8 @@ DEFAULT_ORIGINS = [
     "https://mwtransport.ca",
     "https://www.mwtransport.ca",
     "https://mwtransport-ca.onrender.com",
+    "https://majhawalatransport.com",
+    "https://www.majhawalatransport.com",
     "http://localhost:3000",
     "http://127.0.0.1:4173",
     "http://localhost:4173",
@@ -77,8 +81,8 @@ MAX_HISTORY_MESSAGES = 20
 MAX_SESSIONS = 500
 RATE_LIMIT = 20
 RATE_WINDOW_SECONDS = 60
-UPSTREAM_TIMEOUT_SECONDS = 30.0
-MAX_TOKENS = 600
+UPSTREAM_TIMEOUT_SECONDS = 45.0
+MAX_TOKENS = 2048
 UNAVAILABLE = "Assistant unavailable right now"
 DEFAULT_GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai"
 DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
@@ -93,7 +97,9 @@ _state_lock = Lock()
 
 DRIVER_RATE_LIMIT = 8
 DRIVER_RATE_WINDOW_SECONDS = 600
-DRIVER_MAX_BYTES = 15 * 1024 * 1024
+DRIVER_MAX_BYTES = 20 * 1024 * 1024
+MAILER_TIMEOUT_SECONDS = 45.0
+MAILER_MAX_PAYLOAD_BYTES = 20 * 1024 * 1024
 DRIVER_MEDIA_TTL_SECONDS = 7 * 24 * 60 * 60
 ALLOWED_PDF = {"application/pdf"}
 ALLOWED_PHOTO = {"image/jpeg", "image/png", "image/webp", "image/jpg"}
@@ -116,7 +122,8 @@ CAREER_CONTENT_TYPES = {
 }
 
 DRIVER_CHAT_SYSTEM = """You are helping an MW Transport driver inside the MW Drivers phone app.
-Guide the driver step by step through the trip envelope, expenses and photos.
+Guide the driver step by step through the trip envelope, expenses, photos, and POD or BOL scanning.
+For scanning, tell the driver to use good light, put the page on a flat surface, keep all 4 corners visible, and make sure the signature and date are visible on a POD.
 Explain each field in plain language.
 Before they send, check what they have entered and point out missing items such as a missing odometer, seal number, terminal tick, or receipt photo.
 Do not invent pay rates, company policies or legal advice. For those topics, tell the driver to contact dispatch.
@@ -235,7 +242,9 @@ async def complete_chat(messages: list[dict[str, str]]) -> str:
 
     try:
         data: dict[str, Any] = response.json()
-        reply = data["choices"][0]["message"]["content"]
+        choice = data["choices"][0]
+        reply = choice["message"]["content"]
+        finish_reason = choice.get("finish_reason")
     except (ValueError, KeyError, IndexError, TypeError):
         logger.error("Gemini returned an unexpected response shape")
         raise HTTPException(status_code=502, detail=UNAVAILABLE) from None
@@ -244,7 +253,18 @@ async def complete_chat(messages: list[dict[str, str]]) -> str:
         logger.error("Gemini returned an empty reply")
         raise HTTPException(status_code=502, detail=UNAVAILABLE)
 
-    return reply.strip()
+    reply = reply.strip()
+    if finish_reason == "length":
+        continuation = [*messages, {"role": "assistant", "content": reply}, {"role": "user", "content": "Continue the previous answer from exactly where it stopped. Do not repeat it."}]
+        try:
+            async with httpx.AsyncClient(timeout=UPSTREAM_TIMEOUT_SECONDS) as client:
+                more = await client.post(url, headers=headers, json={**payload, "messages": continuation})
+            extra = more.json()["choices"][0]["message"]["content"]
+            if isinstance(extra, str) and extra.strip():
+                reply = f"{reply} {extra.strip()}".strip()
+        except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError):
+            logger.exception("Gemini continuation failed")
+    return reply
 
 
 class ChatRequest(BaseModel):
@@ -275,6 +295,40 @@ app.add_middleware(
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
 )
+
+
+def _cors_headers(request: Request) -> dict[str, str]:
+    origin = request.headers.get("origin", "")
+    if origin and origin in _allowed_origins():
+        return {
+            "Access-Control-Allow-Origin": origin,
+            "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+            "Access-Control-Allow-Headers": "*",
+            "Vary": "Origin",
+        }
+    return {}
+
+
+@app.middleware("http")
+async def cors_on_every_response(request: Request, call_next):
+    try:
+        response = await call_next(request)
+    except Exception:
+        logger.exception("Unhandled API error")
+        response = JSONResponse({"detail": "Internal server error"}, status_code=500)
+    for key, value in _cors_headers(request).items():
+        response.headers[key] = value
+    return response
+
+
+@app.exception_handler(HTTPException)
+async def http_exception_with_cors(request: Request, exc: HTTPException) -> JSONResponse:
+    return JSONResponse({"detail": exc.detail}, status_code=exc.status_code, headers=_cors_headers(request))
+
+
+@app.post("/api/visit")
+async def visit(request: Request) -> dict[str, bool]:
+    return {"ok": True}
 
 
 @app.get("/healthz")
@@ -335,6 +389,52 @@ def _public_base(request: Request) -> str:
 
 def _smtp_ready() -> bool:
     return bool(os.environ.get("SMTP_USER", "").strip() and os.environ.get("SMTP_PASS", "").strip())
+
+
+def _mailer_ready() -> bool:
+    return bool(os.environ.get("MAILER_URL", "").strip() and os.environ.get("MAILER_TOKEN", "").strip())
+
+
+def _email_ready() -> bool:
+    return _mailer_ready() or _smtp_ready()
+
+
+def _send_via_mailer(
+    subject: str,
+    body: str,
+    attachments: list[tuple[str, str, bytes]],
+    reply_to: str | None = None,
+) -> None:
+    mail_to = os.environ.get("MAIL_TO", "dispatch@mwtransport.ca").strip() or "dispatch@mwtransport.ca"
+    payload = {
+        "token": os.environ.get("MAILER_TOKEN", "").strip(),
+        "to": mail_to,
+        "subject": subject,
+        "body": body,
+        "fromName": "MW Transport",
+        "attachments": [
+            {
+                "filename": name,
+                "mimeType": content_type or "application/octet-stream",
+                "data": base64.b64encode(data).decode("ascii"),
+            }
+            for name, content_type, data in attachments
+        ],
+    }
+    if reply_to:
+        payload["replyTo"] = reply_to
+    encoded = len(json.dumps(payload).encode("utf-8"))
+    if encoded > MAILER_MAX_PAYLOAD_BYTES:
+        raise RuntimeError("Mail payload is larger than 20 MB")
+    with httpx.Client(timeout=MAILER_TIMEOUT_SECONDS, follow_redirects=True) as client:
+        response = client.post(os.environ.get("MAILER_URL", "").strip(), json=payload)
+    try:
+        result = response.json()
+    except ValueError as exc:
+        raise RuntimeError("Mailer returned a non-JSON response") from exc
+    if response.status_code >= 400 or not isinstance(result, dict) or result.get("ok") is not True:
+        error = result.get("error") if isinstance(result, dict) else "mailer failed"
+        raise RuntimeError(str(error or "mailer failed"))
 
 
 def _send_driver_email(subject: str, body: str, pdf_name: str, pdf_bytes: bytes, photos: list[tuple[str, str, bytes]]) -> None:
@@ -418,7 +518,7 @@ async def driver_submit(
         raise HTTPException(status_code=429, detail="Too many requests")
 
     kind_clean = kind.strip().lower()
-    if kind_clean not in {"envelope", "expense", "photos"}:
+    if kind_clean not in {"envelope", "expense", "photos", "pod", "bol"}:
         raise HTTPException(status_code=422, detail="Invalid submission type")
     subject_clean = subject.strip()[:200]
     body_clean = body.strip()[:4000]
@@ -440,18 +540,25 @@ async def driver_submit(
         total += len(data)
         photo_parts.append((photo.filename or "photo.jpg", content_type, data))
     if total > DRIVER_MAX_BYTES:
-        raise HTTPException(status_code=413, detail="Submission is larger than 15 MB")
+        raise HTTPException(status_code=413, detail="Submission is larger than 20 MB")
 
     email_ok = False
     whatsapp_ok = False
-    if _smtp_ready():
+    if _mailer_ready():
+        try:
+            attachments = [(pdf.filename or "driver.pdf", "application/pdf", pdf_bytes), *photo_parts]
+            _send_via_mailer(subject_clean, body_clean, attachments)
+            email_ok = True
+        except Exception:
+            logger.exception("Driver email send failed")
+    elif _smtp_ready():
         try:
             _send_driver_email(subject_clean, body_clean, pdf.filename or "driver.pdf", pdf_bytes, photo_parts)
             email_ok = True
         except Exception:
             logger.exception("Driver email send failed")
     else:
-        logger.warning("Driver email skipped: SMTP_USER or SMTP_PASS is not configured")
+        logger.warning("Driver email skipped: mailer and SMTP are not configured")
 
     token = secrets.token_urlsafe(24)
     with _state_lock:
@@ -473,7 +580,7 @@ async def driver_submit(
         logger.warning("Driver WhatsApp skipped: Twilio WhatsApp settings are not configured")
 
     if not email_ok and not whatsapp_ok:
-        if not _smtp_ready() and not _twilio_ready():
+        if not _email_ready() and not _twilio_ready():
             raise HTTPException(status_code=503, detail="Dispatch delivery is not configured")
         raise HTTPException(status_code=502, detail="Could not send to dispatch")
 
@@ -634,12 +741,15 @@ async def careers_submit(payload: CareerApplication, request: Request) -> dict[s
     body = "\n".join(lines)
     subject = f"Job application - {role} - {payload.name} - {ref}"
 
-    if not _smtp_ready():
-        logger.warning("Career application email skipped: SMTP_USER or SMTP_PASS is not configured")
+    if not _email_ready():
+        logger.warning("Career application email skipped: mailer and SMTP are not configured")
         raise HTTPException(status_code=503, detail="Application delivery is not configured")
 
     try:
-        _send_email_with_attachments(subject, body, attachments)
+        if _mailer_ready():
+            _send_via_mailer(subject, body, attachments, reply_to=payload.email)
+        else:
+            _send_email_with_attachments(subject, body, attachments)
     except Exception:
         logger.exception("Career application email send failed")
         raise HTTPException(status_code=502, detail="Could not send application") from None

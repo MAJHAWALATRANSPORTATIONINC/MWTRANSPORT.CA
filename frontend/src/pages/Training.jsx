@@ -100,12 +100,13 @@ function FlowSteps({ ui, active }) {
 const statusLabel = (ui, status, score) => {
   if (status === "passed") return `${ui.stepper.passed} ${score}/${QUESTIONS_PER_CHAPTER}`;
   if (status === "needsReview") return ui.stepper.needsReview;
+  if (status === "inProgress") return ui.stepper.inProgress;
   return ui.stepper.notStarted;
 };
 
 const statusClass = (status) => {
   if (status === "passed") return "bg-emerald-950/50 text-emerald-300";
-  if (status === "needsReview") return "bg-orange-950/40 text-orange-300";
+  if (status === "needsReview" || status === "inProgress") return "bg-orange-950/40 text-orange-300";
   return "bg-slate-800 text-slate-300";
 };
 
@@ -776,6 +777,8 @@ export default function Training() {
           ["/driver/envelope", d.driverAppPage.tools.envelope],
           ["/driver/expenses", d.driverAppPage.tools.expenses],
           ["/driver/photos", d.driverAppPage.tools.photos],
+          ["/driver/scan", d.driverAppPage.tools.scan],
+          ["/driver/history", d.driverAppPage.tools.history],
           ["/driver/videos", d.driverAppPage.tools.videos],
           ["/careers/driver", d.driverAppPage.tools.apply],
         ].map(([to, label]) => (

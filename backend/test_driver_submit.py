@@ -68,7 +68,7 @@ def _post(client: TestClient, **extra: Any):
 
 
 def test_missing_delivery_config_returns_503(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
-    for name in ("SMTP_USER", "SMTP_PASS", "TWILIO_ACCOUNT_SID", "TWILIO_AUTH_TOKEN", "TWILIO_WHATSAPP_FROM", "OWNER_WHATSAPP_TO"):
+    for name in ("SMTP_USER", "SMTP_PASS", "MAILER_URL", "MAILER_TOKEN", "TWILIO_ACCOUNT_SID", "TWILIO_AUTH_TOKEN", "TWILIO_WHATSAPP_FROM", "OWNER_WHATSAPP_TO"):
         monkeypatch.delenv(name, raising=False)
     response = _post(client)
     assert response.status_code == 503
@@ -134,7 +134,7 @@ def test_rejects_non_pdf_and_oversize(client: TestClient, smtp_server: FakeSMTPH
     )
     assert bad.status_code == 422
 
-    huge = b"%PDF" + b"a" * (15 * 1024 * 1024)
+    huge = b"%PDF" + b"a" * (20 * 1024 * 1024)
     oversize = client.post(
         "/api/driver/submit",
         data={"kind": "expense", "subject": "Expense", "body": "Body"},
@@ -149,6 +149,68 @@ def test_driver_submit_rate_limit(client: TestClient, smtp_server: FakeSMTPHandl
         assert _post(client, headers=headers).status_code == 200
     blocked = _post(client, headers=headers)
     assert blocked.status_code == 429
+
+
+def test_mailer_is_used_when_configured(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("MAILER_URL", "https://mailer.example/exec")
+    monkeypatch.setenv("MAILER_TOKEN", "mailer-secret-token")
+    monkeypatch.delenv("SMTP_USER", raising=False)
+    monkeypatch.delenv("SMTP_PASS", raising=False)
+    for name in ("TWILIO_ACCOUNT_SID", "TWILIO_AUTH_TOKEN", "TWILIO_WHATSAPP_FROM", "OWNER_WHATSAPP_TO"):
+        monkeypatch.delenv(name, raising=False)
+    captured: dict[str, Any] = {}
+
+    class DummyResponse:
+        status_code = 200
+
+        def json(self) -> dict[str, Any]:
+            return {"ok": True}
+
+    class DummyClient:
+        def __init__(self, timeout: float | None = None, follow_redirects: bool = False) -> None:
+            captured["timeout"] = timeout
+            captured["follow_redirects"] = follow_redirects
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args: object) -> None:
+            return None
+
+        def post(self, url: str, json: dict[str, Any] | None = None):
+            captured["url"] = url
+            captured["json"] = json or {}
+            return DummyResponse()
+
+    monkeypatch.setattr(server.httpx, "Client", DummyClient)
+    response = _post(client, headers={"Origin": "https://mwtransport.ca"})
+    assert response.status_code == 200
+    assert response.json()["email"] is True
+    assert response.headers.get("access-control-allow-origin") == "https://mwtransport.ca"
+    assert captured["url"] == "https://mailer.example/exec"
+    assert captured["follow_redirects"] is True
+    assert captured["timeout"] == 45.0
+    assert captured["json"]["to"] == "dispatch@mwtransport.ca"
+    assert captured["json"]["token"] == "mailer-secret-token"
+    assert captured["json"]["attachments"][0]["filename"] == "trip.pdf"
+    assert "mailer-secret-token" not in response.text
+
+
+def test_driver_submit_error_includes_cors(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    for name in ("SMTP_USER", "SMTP_PASS", "MAILER_URL", "MAILER_TOKEN", "TWILIO_ACCOUNT_SID", "TWILIO_AUTH_TOKEN", "TWILIO_WHATSAPP_FROM", "OWNER_WHATSAPP_TO"):
+        monkeypatch.delenv(name, raising=False)
+    response = _post(client, headers={"Origin": "https://mwtransport.ca"})
+    assert response.status_code == 503
+    assert response.headers.get("access-control-allow-origin") == "https://mwtransport.ca"
+
+
+def test_pod_scan_kind_is_accepted(client: TestClient, smtp_server: FakeSMTPHandler, monkeypatch: pytest.MonkeyPatch) -> None:
+    for name in ("TWILIO_ACCOUNT_SID", "TWILIO_AUTH_TOKEN", "TWILIO_WHATSAPP_FROM", "OWNER_WHATSAPP_TO", "MAILER_URL", "MAILER_TOKEN"):
+        monkeypatch.delenv(name, raising=False)
+    response = _post(client, data={"kind": "pod", "subject": "POD - Trip 123 - Truck 904 - 2026-12-30", "body": "TEST - ignore"})
+    assert response.status_code == 200
+    assert response.json()["ok"] is True
+    assert "POD - Trip 123" in smtp_server.messages[0].decode("utf-8", errors="replace")
 
 
 def test_driver_chat_prompt_includes_guardrails(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -173,5 +235,6 @@ def test_driver_chat_prompt_includes_guardrails(client: TestClient, monkeypatch:
     assert response.status_code == 200
     system = captured["system"]
     assert "missing odometer" in system
+    assert "all 4 corners visible" in system
     assert "contact dispatch" in system
     assert "Do not invent pay rates" in system
