@@ -17,6 +17,9 @@
 .driver-shell-light main .text-slate-300 {
   color: #0f172a;
 }
+.driver-shell-light [data-testid="driver-app-tabs"] {
+  background: #0b132b !important;
+}
 
 .mw-dark-tiles .leaflet-tile-pane {
     filter: invert(92%) hue-rotate(180deg) brightness(0.9) contrast(0.85) saturate(0.35);
