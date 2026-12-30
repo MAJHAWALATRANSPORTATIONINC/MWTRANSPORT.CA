@@ -163,6 +163,8 @@ video[data-testid$="-player"] {
     [data-testid="chat-open-btn"],
     [data-testid="chat-panel"],
     [data-testid="mobile-cta-bar"],
+    [data-testid="driver-app-tabs"],
+    [data-testid="driver-install-prompt"],
     [data-testid="shipper-reach"] {
         display: none !important;
     }

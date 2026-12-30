@@ -54,6 +54,8 @@ export default function ApplicationForm({ role }) {
   const [files, setFiles] = useState({});
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
+  const [agreed, setAgreed] = useState(false);
+  const [agreementError, setAgreementError] = useState(false);
 
   const questions = role === "driver" ? p.driverQuestions : p.roleQuestions[role];
   const setA = (id, v) => setAnswers((a) => ({ ...a, [id]: v }));
@@ -66,6 +68,11 @@ export default function ApplicationForm({ role }) {
 
   const submit = async (e) => {
     e.preventDefault();
+    if (!agreed) {
+      setAgreementError(true);
+      return;
+    }
+    setAgreementError(false);
     setLoading(true);
     try {
       const isDriver = role === "driver";
@@ -85,6 +92,8 @@ export default function ApplicationForm({ role }) {
         quiz_score: isDriver ? quizScore : null,
         quiz_total: isDriver ? p.quiz.questions.length : null,
         files: Object.fromEntries(Object.entries(files).map(([k, v]) => [k, v.file_id])),
+        agreement: true,
+        agreement_at: new Date().toISOString(),
       };
       const { data } = await axios.post(`${API}/careers`, payload);
       setResult({ ref: data.id, score: isDriver ? quizScore : null, total: p.quiz.questions.length });
@@ -214,6 +223,47 @@ export default function ApplicationForm({ role }) {
             ))}
           </div>
         </>
+      )}
+
+      <label className="mt-8 flex items-start gap-3 text-sm leading-relaxed text-slate-300" data-testid="apply-agreement">
+        <input
+          type="checkbox"
+          checked={agreed}
+          onChange={(e) => {
+            setAgreed(e.target.checked);
+            if (e.target.checked) setAgreementError(false);
+          }}
+          data-testid="apply-agreement-checkbox"
+          className="mt-1 h-4 w-4 shrink-0 accent-orange-600"
+        />
+        <span>
+          {p.agreementBefore}
+          <a
+            href="/terms"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="apply-agreement-terms-link"
+            className="font-semibold text-orange-400 underline underline-offset-2 hover:text-orange-300"
+          >
+            {p.agreementTerms}
+          </a>
+          {p.agreementMiddle}
+          <a
+            href="/privacy"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="apply-agreement-privacy-link"
+            className="font-semibold text-orange-400 underline underline-offset-2 hover:text-orange-300"
+          >
+            {p.agreementPrivacy}
+          </a>
+          {p.agreementAfter}
+        </span>
+      </label>
+      {agreementError && (
+        <p className="mt-2 text-sm text-orange-400" data-testid="apply-agreement-error" role="alert">
+          {p.agreementError}
+        </p>
       )}
 
       <button
