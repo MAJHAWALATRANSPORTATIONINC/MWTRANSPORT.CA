@@ -97,7 +97,8 @@ export const overallScore = (progress) => {
 export const chapterStatus = (progress, number) => {
   const rec = chapterRecord(progress, number);
   if (rec?.passed) return "passed";
-  if (rec?.attempts?.length || progress.started?.[number]) return "needsReview";
+  if (rec?.attempts?.length) return "needsReview";
+  if (progress.started?.[number]) return "inProgress";
   return "notStarted";
 };
 

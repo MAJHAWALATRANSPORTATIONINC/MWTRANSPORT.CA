@@ -30,7 +30,7 @@ export const submitDriverPacket = async ({ kind, subject, body, pdfBlob, filenam
     if (blob) form.append("photos", blob, photo.name || "photo.jpg");
   }
   try {
-    const { data } = await axios.post(`${API}/driver/submit`, form, { timeout: 30000 });
+    const { data } = await axios.post(`${API}/driver/submit`, form, { timeout: 45000 });
     return data;
   } catch (error) {
     const status = error?.response?.status;

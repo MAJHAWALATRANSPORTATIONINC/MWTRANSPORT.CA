@@ -4,6 +4,8 @@ import { CheckCircle2, Loader2, Upload, FileText, X } from "lucide-react";
 import { toast } from "sonner";
 import { Field } from "@/components/FormField";
 import { API } from "@/data/site";
+import { compressImageFile } from "@/lib/driverMedia";
+import { newId, saveHistory } from "@/lib/driverStore";
 import { useLang } from "@/i18n";
 
 function FileField({ label, kind, value, onDone, onClear, testid }) {
@@ -11,10 +13,11 @@ function FileField({ label, kind, value, onDone, onClear, testid }) {
   const [progress, setProgress] = useState(null);
 
   const pick = async (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+    const picked = e.target.files?.[0];
+    if (!picked) return;
     setProgress(0);
     try {
+      const file = await compressImageFile(picked);
       const fd = new FormData();
       fd.append("file", file);
       const { data } = await axios.post(`${API}/careers/upload`, fd, {
@@ -95,8 +98,47 @@ export default function ApplicationForm({ role }) {
         agreement: true,
         agreement_at: new Date().toISOString(),
       };
-      const { data } = await axios.post(`${API}/careers`, payload);
-      setResult({ ref: data.id, score: isDriver ? quizScore : null, total: p.quiz.questions.length });
+      const historyId = newId();
+      const summary = `${role} application\n${basic.name}\n${basic.phone}\n${basic.email}`;
+      await saveHistory({
+        id: historyId,
+        type: "application",
+        subject: `Application - ${role} - ${basic.name}`,
+        status: "saved",
+        createdAt: new Date().toISOString(),
+        payload,
+        summary,
+        searchText: `${basic.name} ${role}`,
+      });
+      try {
+        const { data } = await axios.post(`${API}/careers`, payload, { timeout: 45000 });
+        await saveHistory({
+          id: historyId,
+          type: "application",
+          subject: `Application - ${role} - ${basic.name}`,
+          status: "sent",
+          sentAt: new Date().toISOString(),
+          createdAt: new Date().toISOString(),
+          payload,
+          summary: `${summary}\nRef: ${data.id}`,
+          sendResult: data,
+          searchText: `${basic.name} ${role} ${data.id}`,
+        });
+        setResult({ ref: data.id, score: isDriver ? quizScore : null, total: p.quiz.questions.length });
+      } catch (error) {
+        await saveHistory({
+          id: historyId,
+          type: "application",
+          subject: `Application - ${role} - ${basic.name}`,
+          status: "failed",
+          createdAt: new Date().toISOString(),
+          payload,
+          summary,
+          sendResult: { ok: false, error: error?.message || "send-failed" },
+          searchText: `${basic.name} ${role}`,
+        });
+        throw error;
+      }
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch {
       toast.error(p.error);

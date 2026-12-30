@@ -1,9 +1,10 @@
-import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X, Phone } from "lucide-react";
 import { SITE, NAV_LINKS } from "@/data/site";
 import { useLang, LangToggle } from "@/i18n";
+import { isAppInstalled, requestDriverInstall } from "@/lib/installFlow";
 
 const Logo = () => (
   <Link to="/" className="flex items-center gap-3" data-testid="header-logo">
@@ -23,7 +24,27 @@ const Logo = () => (
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [installed, setInstalled] = useState(isAppInstalled);
   const { d } = useLang();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const sync = () => setInstalled(isAppInstalled());
+    window.addEventListener("mw-installchange", sync);
+    window.addEventListener("appinstalled", sync);
+    return () => {
+      window.removeEventListener("mw-installchange", sync);
+      window.removeEventListener("appinstalled", sync);
+    };
+  }, []);
+
+  const driverLabel = installed ? d.driverAppPage.openApp : d.nav.driverApp;
+  const onDriverApp = (event) => {
+    event.preventDefault();
+    setOpen(false);
+    if (installed) navigate("/training");
+    else requestDriverInstall();
+  };
 
   return (
     <header className="sticky top-0 z-50" data-testid="site-header">
@@ -45,6 +66,17 @@ export default function Header() {
           <Logo />
           <nav className="hidden min-w-0 flex-1 items-center justify-end gap-2 xl:flex 2xl:gap-4" data-testid="desktop-nav">
             {NAV_LINKS.map((l) => (
+              l.key === "driverApp" ? (
+                <button
+                  key={l.to}
+                  type="button"
+                  onClick={onDriverApp}
+                  data-testid="nav-driverApp"
+                  className="font-condensed whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-300 transition-colors hover:text-white 2xl:text-sm 2xl:tracking-[0.12em]"
+                >
+                  {driverLabel}
+                </button>
+              ) : (
               <NavLink
                 key={l.to}
                 to={l.to}
@@ -57,6 +89,7 @@ export default function Header() {
               >
                 {d.nav[l.key]}
               </NavLink>
+              )
             ))}
           </nav>
           <div className="hidden shrink-0 items-center gap-2 xl:flex">
@@ -118,6 +151,16 @@ export default function Header() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.06 * i }}
                 >
+                  {l.key === "driverApp" ? (
+                    <button
+                      type="button"
+                      onClick={onDriverApp}
+                      data-testid="mobile-nav-driverApp"
+                      className="font-condensed block min-h-12 w-full border-b border-slate-800/70 py-4 text-left text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl"
+                    >
+                      {driverLabel}
+                    </button>
+                  ) : (
                   <NavLink
                     to={l.to}
                     onClick={() => setOpen(false)}
@@ -130,6 +173,7 @@ export default function Header() {
                   >
                     {d.nav[l.key]}
                   </NavLink>
+                  )}
                 </motion.div>
               ))}
               <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="mt-8">
