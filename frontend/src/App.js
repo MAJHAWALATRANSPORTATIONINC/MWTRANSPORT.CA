@@ -33,10 +33,11 @@ import PaymentResult from "@/pages/PaymentResult";
 import AuthCallback from "@/components/AuthCallback";
 
 const ScrollToTop = () => {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
+    if (hash) return;
     window.scrollTo(0, 0);
-  }, [pathname]);
+  }, [pathname, hash]);
   return null;
 };
 

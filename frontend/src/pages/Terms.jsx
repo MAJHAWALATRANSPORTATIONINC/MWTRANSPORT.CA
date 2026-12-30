@@ -28,11 +28,15 @@ export default function Terms() {
     const id = decodeURIComponent(hash.replace("#", ""));
     const scrollToHash = () => {
       const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ block: "start" });
+      if (!el) return;
+      const header = document.querySelector('[data-testid="site-header"]');
+      const offset = (header?.getBoundingClientRect().height || 120) + 20;
+      const top = el.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo(0, Math.max(0, top));
     };
     scrollToHash();
-    const timer = window.setTimeout(scrollToHash, 80);
-    return () => window.clearTimeout(timer);
+    const timers = [80, 250, 600, 1100].map((ms) => window.setTimeout(scrollToHash, ms));
+    return () => timers.forEach((timer) => window.clearTimeout(timer));
   }, [hash, p.sections.length]);
 
   return (
@@ -61,21 +65,35 @@ export default function Terms() {
             </a>
           ))}
         </nav>
-        {p.sections.map((s, i) => (
-          <Reveal key={s.title} className="border-b border-slate-800/70 py-10">
-            <h2 id={s.id || `term-${i + 1}`} className="font-condensed flex scroll-mt-32 items-baseline gap-4 text-2xl font-extrabold uppercase tracking-wide text-white sm:text-3xl">
-              <span className="font-mono-accent text-sm text-orange-600">{String(i + 1).padStart(2, "0")}</span> {s.title}
-            </h2>
-            <Blocks blocks={s.blocks} />
-            {i === p.sections.length - 1 && (
-              <p className="mt-4 text-xs text-slate-500">
-                <Link to="/privacy" className="text-orange-400 hover:underline" data-testid="terms-privacy-link">
-                  {p.privacyLink}
-                </Link>
-              </p>
-            )}
-          </Reveal>
-        ))}
+        {p.sections.map((s, i) => {
+          const section = (
+            <>
+              <h2 id={s.id || `term-${i + 1}`} className="font-condensed flex scroll-mt-40 items-baseline gap-4 text-2xl font-extrabold uppercase tracking-wide text-white sm:text-3xl">
+                <span className="font-mono-accent text-sm text-orange-600">{String(i + 1).padStart(2, "0")}</span> {s.title}
+              </h2>
+              <Blocks blocks={s.blocks} />
+              {i === p.sections.length - 1 && (
+                <p className="mt-4 text-xs text-slate-500">
+                  <Link to="/privacy" className="text-orange-400 hover:underline" data-testid="terms-privacy-link">
+                    {p.privacyLink}
+                  </Link>
+                </p>
+              )}
+            </>
+          );
+          if (s.id === "promotion-terms") {
+            return (
+              <section key={s.title} className="border-b border-slate-800/70 py-10" data-testid="promotion-terms-section">
+                {section}
+              </section>
+            );
+          }
+          return (
+            <Reveal key={s.title} className="border-b border-slate-800/70 py-10">
+              {section}
+            </Reveal>
+          );
+        })}
       </div>
     </div>
   );
