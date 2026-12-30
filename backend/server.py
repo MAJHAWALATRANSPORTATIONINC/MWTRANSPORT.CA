@@ -506,6 +506,22 @@ def driver_media(token: str) -> Response:
     )
 
 
+@app.post("/api/driver/scan-extract")
+async def driver_scan_extract(request: Request, file: UploadFile = File(...)) -> dict[str, Any]:
+    ip = _client_ip(request)
+    if not _allow_driver_submit(ip):
+        raise HTTPException(status_code=429, detail="Too many requests")
+    data = await file.read()
+    mime = (file.content_type or "image/jpeg").lower()
+    if mime not in {"image/jpeg", "image/jpg", "image/png", "image/webp"} or not data:
+        raise HTTPException(status_code=422, detail="A page image is required")
+    if len(data) > 8 * 1024 * 1024:
+        raise HTTPException(status_code=413, detail="Page image is larger than 8 MB")
+    from scan_extract import extract_scan
+
+    return await extract_scan(data, "image/jpeg" if mime == "image/jpg" else mime)
+
+
 @app.post("/api/driver/submit")
 async def driver_submit(
     request: Request,

@@ -2,7 +2,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import DriverHistory from "@/components/DriverHistory";
 import DriverSendBar from "@/components/DriverSendBar";
 import { useLang } from "@/i18n";
-import { canvasToJpeg, detectCorners, enhanceScan, flattenPage, rotateCanvas } from "@/lib/scanEngine";
+import axios from "axios";
+import { API, BACKEND_URL } from "@/data/site";
+import { authHeaders, getToken } from "@/lib/driverAuth";
+import { assessQuality, canvasToJpeg, detectCorners, detectCornersFromSource, enhanceScan, flattenPage, loadScanner, removeShadows, rotateCanvas, uprightCanvas } from "@/lib/scanEngine";
 import { buildScanPdf, scanFilename } from "@/lib/scanPdf";
 import { sharePdf } from "@/lib/driverShare";
 import { downloadPdf, submitDriverPacket } from "@/lib/driverSubmit";
@@ -25,6 +28,18 @@ const emptyDraft = () => {
     driverName: profile.fullName || "",
     mode: "bw",
     pages: [],
+    sealNo: "",
+    shipper: "",
+    consignee: "",
+    pickupDate: "",
+    deliveryDate: "",
+    pieces: "",
+    weight: "",
+    signature: "",
+    osd: "",
+    poNumbers: "",
+    confirmed: false,
+    lowConfidence: [],
   };
 };
 
@@ -45,6 +60,14 @@ export default function DriverScan() {
   const cameraRef = useRef(null);
   const galleryRef = useRef(null);
   const imageRef = useRef(null);
+  const videoRef = useRef(null);
+  const overlayRef = useRef(null);
+  const streamRef = useRef(null);
+  const steadyRef = useRef({ corners: null, since: 0 });
+  const [cameraOn, setCameraOn] = useState(false);
+  const [quality, setQuality] = useState(null);
+  const [pendingPage, setPendingPage] = useState(null);
+  const [tripMatch, setTripMatch] = useState(null);
 
   useEffect(() => {
     loadDraft("scan").then((saved) => {
@@ -56,6 +79,31 @@ export default function DriverScan() {
   useEffect(() => {
     saveDraft("scan", draft);
   }, [draft]);
+
+  useEffect(() => {
+    if (draft.pages.length === 1 && !draft.bolNo && !draft.poNumbers) readDocument();
+    // Read once when the first page is added.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [draft.pages.length]);
+
+  useEffect(() => {
+    const retry = async () => {
+      if (!navigator.onLine) return;
+      const rows = await listHistory();
+      const failed = rows.find((row) => row.type === "scan" && row.status === "failed" && row.pdfBlob);
+      if (!failed) return;
+      try {
+        await submitDriverPacket({ kind: failed.kind || "bol", subject: failed.subject, body: failed.body || failed.subject, pdfBlob: failed.pdfBlob, filename: failed.filename || "scan.pdf" });
+        await saveHistory({ ...failed, status: "sent", sentAt: new Date().toISOString() });
+        setHistory(await listHistory());
+      } catch {
+        /* keep the queued scan for the next retry */
+      }
+    };
+    window.addEventListener("online", retry);
+    retry();
+    return () => window.removeEventListener("online", retry);
+  }, []);
 
   const update = (patch) => setDraft((prev) => ({ ...prev, ...patch }));
 
@@ -69,22 +117,177 @@ export default function DriverScan() {
     image.src = url;
   };
 
-  const confirmCrop = async () => {
+  const addCleanPage = async (clean) => {
+    let qualityLevel = 0.62;
+    let blob = await canvasToJpeg(clean, qualityLevel);
+    while (blob && blob.size > 2 * 1024 * 1024 && qualityLevel > 0.38) {
+      qualityLevel -= 0.08;
+      blob = await canvasToJpeg(clean, qualityLevel);
+    }
+    const dataUrl = clean.toDataURL("image/jpeg", qualityLevel);
+    update({
+      pages: [
+        ...draft.pages,
+        { id: newId(), docType: draft.docType, dataUrl, blob, name: `page-${draft.pages.length + 1}.jpg` },
+      ],
+      confirmed: false,
+    });
+    setPendingPage(null);
+    setQuality(null);
+    if (editing?.url) URL.revokeObjectURL(editing.url);
+    setEditing(null);
+  };
+
+  const confirmCrop = async (force = false) => {
     if (!editing) return;
     setBusy(true);
     try {
-      const flat = await flattenPage(editing.image, editing.corners);
-      const clean = enhanceScan(flat, draft.mode);
-      const blob = await canvasToJpeg(clean);
-      const dataUrl = clean.toDataURL("image/jpeg", 0.62);
-      update({
-        pages: [
-          ...draft.pages,
-          { id: newId(), docType: draft.docType, dataUrl, blob, name: `page-${draft.pages.length + 1}.jpg` },
-        ],
-      });
+      const flat = uprightCanvas(await flattenPage(editing.image, editing.corners));
+      const clean = enhanceScan(removeShadows(flat), draft.mode);
+      const check = assessQuality(clean);
+      if (!check.ok && !force) {
+        setQuality(check);
+        setPendingPage(clean);
+        return;
+      }
+      await addCleanPage(clean);
       URL.revokeObjectURL(editing.url);
       setEditing(null);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const stopCamera = () => {
+    streamRef.current?.getTracks().forEach((track) => track.stop());
+    streamRef.current = null;
+    setCameraOn(false);
+  };
+
+  const startCamera = async () => {
+    setError("");
+    try {
+      loadScanner().catch(() => {});
+      const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false });
+      streamRef.current = stream;
+      setCameraOn(true);
+      window.setTimeout(() => {
+        if (videoRef.current) {
+          videoRef.current.srcObject = stream;
+          videoRef.current.play().catch(() => {});
+        }
+      }, 50);
+    } catch {
+      cameraRef.current?.click();
+    }
+  };
+
+  const captureFrame = async () => {
+    const video = videoRef.current;
+    if (!video || !video.videoWidth) return;
+    const canvas = document.createElement("canvas");
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    canvas.getContext("2d").drawImage(video, 0, 0);
+    const blob = await canvasToJpeg(canvas, 0.86);
+    stopCamera();
+    openEditor(blob);
+  };
+
+  useEffect(() => () => stopCamera(), []);
+
+  useEffect(() => {
+    if (!cameraOn) return undefined;
+    let stopped = false;
+    const tick = async () => {
+      const video = videoRef.current;
+      const overlay = overlayRef.current;
+      if (stopped || !video || !overlay || !video.videoWidth) return;
+      const canvas = document.createElement("canvas");
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      canvas.getContext("2d").drawImage(video, 0, 0);
+      try {
+        const corners = await detectCornersFromSource(canvas);
+        const ctx = overlay.getContext("2d");
+        overlay.width = canvas.width;
+        overlay.height = canvas.height;
+        ctx.clearRect(0, 0, overlay.width, overlay.height);
+        ctx.strokeStyle = "#f97316";
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(corners.topLeftCorner.x, corners.topLeftCorner.y);
+        ctx.lineTo(corners.topRightCorner.x, corners.topRightCorner.y);
+        ctx.lineTo(corners.bottomRightCorner.x, corners.bottomRightCorner.y);
+        ctx.lineTo(corners.bottomLeftCorner.x, corners.bottomLeftCorner.y);
+        ctx.closePath();
+        ctx.stroke();
+        const margin = Math.min(canvas.width, canvas.height) * 0.03;
+        const inside = Object.values(corners).every((point) => point.x > margin && point.y > margin && point.x < canvas.width - margin && point.y < canvas.height - margin);
+        const previous = steadyRef.current.corners;
+        const moved = !previous || ["topLeftCorner", "topRightCorner", "bottomRightCorner", "bottomLeftCorner"].some((key) => Math.hypot(previous[key].x - corners[key].x, previous[key].y - corners[key].y) > 18);
+        if (!inside || moved) steadyRef.current = { corners, since: Date.now() };
+        else if (Date.now() - steadyRef.current.since > 1200) {
+          steadyRef.current = { corners: null, since: 0 };
+          captureFrame();
+          return;
+        } else steadyRef.current.corners = corners;
+      } catch {
+        /* keep the live preview even if detection misses a frame */
+      }
+      if (!stopped) window.setTimeout(tick, 280);
+    };
+    tick();
+    return () => {
+      stopped = true;
+    };
+    // The live detector restarts only when the camera opens or closes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cameraOn]);
+
+  const readDocument = async () => {
+    const page = draft.pages[0];
+    if (!page || !BACKEND_URL) {
+      setMessage(copy.aiFallback);
+      return;
+    }
+    setBusy(true);
+    try {
+      const form = new FormData();
+      form.append("file", page.blob, page.name || "page.jpg");
+      const { data } = await axios.post(`${API}/driver/scan-extract`, form, { timeout: 50000 });
+      const fields = data.fields || {};
+      update({
+        docType: fields.doc_type === "POD" ? "pod" : fields.doc_type === "BOL" ? "bol" : draft.docType,
+        bolNo: fields.bol_number || draft.bolNo,
+        poNumbers: (fields.po_numbers || []).join(", "),
+        loadNo: (fields.po_numbers || [])[0] || draft.loadNo,
+        sealNo: fields.seal_number || "",
+        shipper: fields.shipper || "",
+        consignee: fields.consignee || "",
+        pickupDate: fields.pickup_date || "",
+        deliveryDate: fields.delivery_date || "",
+        pieces: fields.pieces || "",
+        weight: fields.weight || "",
+        signature: fields.signature_or_stamp || "",
+        osd: fields.osd_notes || "",
+        shipperCity: draft.shipperCity,
+        consigneeCity: draft.consigneeCity,
+        lowConfidence: data.low_confidence || [],
+        confirmed: false,
+      });
+      if (getToken()) {
+        const trips = await axios.get(`${API}/driver/trips`, { headers: authHeaders(), timeout: 20000 });
+        const needle = [fields.bol_number, ...(fields.po_numbers || [])].filter(Boolean).map((value) => String(value).toLowerCase());
+        const match = (trips.data.trips || []).find((trip) => {
+          const hay = JSON.stringify(trip.load || {}).toLowerCase();
+          return needle.some((value) => hay.includes(value));
+        });
+        setTripMatch(match || null);
+      }
+      if (data.note) setMessage(data.note);
+    } catch {
+      setMessage(copy.aiFallback);
     } finally {
       setBusy(false);
     }
@@ -112,7 +315,7 @@ export default function DriverScan() {
 
   const makePdf = async () => {
     const blob = await buildScanPdf({ pages: draft.pages, meta: draft });
-    const nextName = scanFilename(draft.pages, draft.tripNo, draft.date);
+    const nextName = scanFilename(draft.pages, draft.tripNo, draft.date, { docType: draft.docType === "bol" ? "BOL" : "POD", bolNo: draft.bolNo, poNumbers: draft.poNumbers || draft.loadNo });
     const typeLabel = kinds.size > 1 ? "POD/BOL" : kinds.has("bol") ? "BOL" : "POD";
     const nextSubject = `${typeLabel} - Trip ${draft.tripNo || "—"} - Truck ${draft.truckNo || "—"} - ${draft.date}`;
     setPdfBlob(blob);
@@ -146,6 +349,10 @@ export default function DriverScan() {
       setError(copy.needPage);
       return;
     }
+    if (!draft.confirmed) {
+      setError(copy.confirmFields);
+      return;
+    }
     setBusy(true);
     setError("");
     setMessage("");
@@ -158,10 +365,17 @@ export default function DriverScan() {
       setHistory(await listHistory());
       const body = [
         nextSubject,
-        `Load/PO: ${draft.loadNo || ""}`,
+        `Load/PO: ${draft.poNumbers || draft.loadNo || ""}`,
         `BOL: ${draft.bolNo || ""}`,
-        `Shipper city: ${draft.shipperCity || ""}`,
-        `Consignee city: ${draft.consigneeCity || ""}`,
+        `Seal: ${draft.sealNo || ""}`,
+        `Shipper: ${draft.shipper || draft.shipperCity || ""}`,
+        `Consignee: ${draft.consignee || draft.consigneeCity || ""}`,
+        `Pickup: ${draft.pickupDate || ""}`,
+        `Delivery: ${draft.deliveryDate || ""}`,
+        `Pieces: ${draft.pieces || ""}`,
+        `Weight: ${draft.weight || ""}`,
+        `Signature/stamp: ${draft.signature || ""}`,
+        `OS&D: ${draft.osd || ""}`,
         `Driver: ${draft.driverName || ""}`,
         `Pages: ${draft.pages.map((page, i) => `${i + 1}:${page.docType.toUpperCase()}`).join(", ")}`,
       ].join("\n");
@@ -174,7 +388,7 @@ export default function DriverScan() {
         filename: nextName,
         photos: draft.pages.map((page) => ({ blob: page.blob, name: page.name, dataUrl: page.dataUrl })),
       });
-      await saveHistory({ id: historyId, type: "scan", subject: nextSubject, status: "sent", sentAt: new Date().toISOString(), filename: nextName, pdfBlob: blob, kind, body, photos: draft.pages, sendResult, searchText: `${draft.tripNo} ${draft.loadNo} ${draft.truckNo}` });
+      await saveHistory({ id: historyId, type: "scan", subject: nextSubject, status: "sent", sentAt: new Date().toISOString(), filename: nextName, pdfBlob: blob, kind, body, summary: body, photos: draft.pages, sendResult, searchText: `${draft.tripNo} ${draft.loadNo} ${draft.bolNo} ${draft.poNumbers} ${draft.truckNo}` });
       await clearDraft("scan");
       setDraft(emptyDraft());
       setHistory(await listHistory());
@@ -249,11 +463,30 @@ export default function DriverScan() {
       </div>
 
       <div className="mt-4 grid gap-2 sm:grid-cols-2">
-        <button type="button" onClick={() => cameraRef.current?.click()} data-testid="scan-camera" className="font-condensed min-h-12 rounded-md bg-orange-600 text-sm font-bold uppercase text-white">{copy.scanPage}</button>
+        <button type="button" onClick={startCamera} data-testid="scan-camera" className="font-condensed min-h-12 rounded-md bg-orange-600 text-sm font-bold uppercase text-white">{copy.startCamera}</button>
         <button type="button" onClick={() => galleryRef.current?.click()} data-testid="scan-gallery" className="font-condensed min-h-12 rounded-md border border-slate-600 text-sm font-bold uppercase text-white">{copy.gallery}</button>
         <input ref={cameraRef} type="file" accept="image/*" capture="environment" className="hidden" data-testid="scan-camera-input" onChange={(event) => event.target.files?.[0] && openEditor(event.target.files[0])} />
         <input ref={galleryRef} type="file" accept="image/*" className="hidden" data-testid="scan-gallery-input" onChange={(event) => event.target.files?.[0] && openEditor(event.target.files[0])} />
       </div>
+
+      {cameraOn ? (
+        <div className="relative mt-4 overflow-hidden rounded-lg border border-slate-700 bg-black" data-testid="scan-viewfinder">
+          <video ref={videoRef} playsInline muted className="w-full" />
+          <canvas ref={overlayRef} className="pointer-events-none absolute inset-0 h-full w-full" />
+          <p className="px-3 py-2 text-xs text-slate-200">{copy.autoCapture}</p>
+          <button type="button" onClick={captureFrame} data-testid="scan-shutter" className="font-condensed m-3 min-h-12 w-[calc(100%-1.5rem)] rounded-md bg-orange-600 text-sm font-bold uppercase text-white">{copy.shutter}</button>
+        </div>
+      ) : null}
+
+      {quality && pendingPage ? (
+        <div className="mt-4 rounded-md border border-orange-700 bg-orange-950/40 p-3" data-testid="scan-quality">
+          <p className="text-sm text-orange-100">{quality.reasons.includes("blur") ? copy.qualityBlur : quality.reasons.includes("dark") ? copy.qualityDark : copy.qualityGlare}</p>
+          <div className="mt-3 flex gap-2">
+            <button type="button" className="min-h-11 flex-1 rounded-md bg-orange-600 text-sm font-bold uppercase text-white" onClick={() => { setQuality(null); setPendingPage(null); setEditing(null); }}>{copy.retake}</button>
+            <button type="button" className="min-h-11 flex-1 rounded-md border border-slate-600 text-sm" onClick={() => addCleanPage(pendingPage)}>{copy.useAnyway}</button>
+          </div>
+        </div>
+      ) : null}
 
       {editing ? (
         <div className="mt-4 rounded-lg border border-slate-700 bg-[#0E1730] p-3" data-testid="scan-crop">
@@ -313,6 +546,49 @@ export default function DriverScan() {
           </li>
         ))}
       </ul>
+
+      {draft.pages.length ? (
+        <div className="mt-5 space-y-3 rounded-lg border border-slate-800 bg-[#111827] p-4" data-testid="scan-fields">
+          <button type="button" onClick={readDocument} disabled={busy} data-testid="scan-read" className="font-condensed min-h-11 w-full rounded-md border border-orange-700 text-sm font-bold uppercase text-orange-400">{copy.readDoc}</button>
+          {[
+            ["bolNo", copy.bolNo, "bol_number"],
+            ["poNumbers", copy.poNumbers, "po_numbers"],
+            ["sealNo", copy.sealNo, "seal_number"],
+            ["shipper", copy.shipper, "shipper"],
+            ["consignee", copy.consignee, "consignee"],
+            ["pickupDate", copy.pickupDate, "pickup_date"],
+            ["deliveryDate", copy.deliveryDate, "delivery_date"],
+            ["pieces", copy.pieces, "pieces"],
+            ["weight", copy.weight, "weight"],
+            ["signature", copy.signature, "signature_or_stamp"],
+            ["osd", copy.osd, "osd_notes"],
+          ].map(([key, label, confidenceKey]) => (
+            <label key={key} className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+              {label}{(draft.lowConfidence || []).includes(confidenceKey) ? <span className="ml-2 text-orange-300">{copy.lowConfidence}</span> : null}
+              <input value={draft[key] || ""} onChange={(event) => update({ [key]: event.target.value, confirmed: false })} data-testid={`scan-${key}`} className="mw-input mt-1 w-full" />
+            </label>
+          ))}
+          <label className="flex items-center gap-2 text-sm text-slate-200">
+            <input type="checkbox" checked={!!draft.confirmed} onChange={(event) => update({ confirmed: event.target.checked })} data-testid="scan-confirm-fields" />
+            {copy.confirmFields}
+          </label>
+          {tripMatch ? (
+            <button
+              type="button"
+              data-testid="scan-attach-trip"
+              className="min-h-11 w-full rounded-md border border-orange-700 text-sm text-orange-300"
+              onClick={async () => {
+                const stops = tripMatch.load?.stops || [];
+                const deliveryIndex = Math.max(0, stops.findIndex((stop) => stop.type === "delivery"));
+                await axios.post(`${API}/driver/trips/${tripMatch.id}/status`, { stop_index: deliveryIndex < 0 ? 0 : deliveryIndex, status: "pod_received" }, { headers: authHeaders(), timeout: 20000 });
+                setMessage(copy.podReceived);
+              }}
+            >
+              {copy.attachTrip}: {tripMatch.load?.load_no || tripMatch.id}
+            </button>
+          ) : null}
+        </div>
+      ) : null}
 
       <DriverSendBar
         labels={copy}

@@ -209,6 +209,7 @@ export default function Dispatch() {
           {submissions.map((item) => (
             <li key={item.id} className="rounded-md border border-slate-800 bg-[#111827] p-3 text-sm text-slate-300" data-testid={`dispatch-submission-${item.id}`}>
               {item.kind} · {item.subject} · {item.guest_name || "account"} · {item.unit || ""}
+              {item.body ? <pre className="mt-2 whitespace-pre-wrap text-xs text-slate-400">{item.body}</pre> : null}
               <div className="mt-2 flex flex-wrap gap-2">
                 <button
                   type="button"
