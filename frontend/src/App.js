@@ -32,6 +32,11 @@ import DriverExpenses from "@/pages/DriverExpenses";
 import DriverApp from "@/pages/DriverApp";
 import DriverScan from "@/pages/DriverScan";
 import DriverHistoryPage from "@/pages/DriverHistoryPage";
+import DriverAccount from "@/pages/DriverAccount";
+import DriverTrips from "@/pages/DriverTrips";
+import DriverConditions from "@/pages/DriverConditions";
+import Dispatch from "@/pages/Dispatch";
+import GuestSendHost from "@/components/GuestSendHost";
 import RoleApply from "@/pages/RoleApply";
 import Login from "@/pages/Login";
 import Admin from "@/pages/Admin";
@@ -41,7 +46,10 @@ import AuthCallback from "@/components/AuthCallback";
 import DriverInstallPrompt from "@/components/DriverInstallPrompt";
 import DriverInstallHost from "@/components/DriverInstallHost";
 import DriverAppTabs from "@/components/DriverAppTabs";
-import { isStandaloneDisplay } from "@/lib/pwa";
+import DriverAppHeader from "@/components/DriverAppHeader";
+import DriverOfflineBanner from "@/components/DriverOfflineBanner";
+import DriverHome from "@/pages/DriverHome";
+import { isDriverShellPath, isStandaloneDisplay } from "@/lib/pwa";
 
 const ScrollToTop = () => {
   const { pathname, hash } = useLocation();
@@ -86,6 +94,12 @@ const AppRoutes = () => {
       <Route path="/driver/expenses" element={<DriverExpenses />} />
       <Route path="/driver/scan" element={<DriverScan />} />
       <Route path="/driver/history" element={<DriverHistoryPage />} />
+      <Route path="/driver/account" element={<DriverAccount />} />
+      <Route path="/driver/trips" element={<DriverTrips />} />
+      <Route path="/driver/trips/:id" element={<DriverTrips />} />
+      <Route path="/driver/conditions" element={<DriverConditions />} />
+      <Route path="/dispatch" element={<Dispatch />} />
+      <Route path="/driver" element={<DriverHome />} />
       <Route path="/driver-app" element={<DriverApp />} />
       <Route path="/careers/:role" element={<RoleApply />} />
       <Route path="/pay" element={<PayInvoice />} />
@@ -97,9 +111,31 @@ const AppRoutes = () => {
   );
 };
 
-function App() {
+function AppChrome() {
+  const location = useLocation();
+  const driverShell = isDriverShellPath(location.pathname);
   const [standalone] = useState(isStandaloneDisplay);
+  const light = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
 
+  return (
+          <div className={`App mw-grain min-h-screen text-slate-200 ${driverShell ? `driver-shell pb-28 ${light ? "driver-shell-light" : ""}` : `pb-36 md:pb-8 ${standalone ? "pb-40" : ""}`}`} data-testid="app-shell">
+            {driverShell ? <DriverAppHeader /> : <Header />}
+            {driverShell ? <DriverOfflineBanner /> : <ShipperReach compact />}
+            <DriverInstallPrompt />
+            <DriverInstallHost />
+            <GuestSendHost />
+            <main>
+              <AppRoutes />
+            </main>
+            {driverShell ? null : <Footer />}
+            <ChatWidget />
+            {driverShell ? <DriverAppTabs /> : standalone ? <DriverAppTabs /> : <MobileCTA />}
+            <Toaster theme="dark" position="top-center" richColors />
+          </div>
+  );
+}
+
+function App() {
   useEffect(() => {
     const lenis = new Lenis({ duration: 1.1, smoothWheel: true });
     let frame;
@@ -120,19 +156,7 @@ function App() {
         <BrowserRouter>
           <ScrollToTop />
           <RouteSeo />
-          <div className={`App mw-grain min-h-screen pb-36 text-slate-200 md:pb-8 ${standalone ? "pb-40" : ""}`} data-testid="app-shell">
-            <Header />
-            <ShipperReach compact />
-            <DriverInstallPrompt />
-            <DriverInstallHost />
-            <main>
-              <AppRoutes />
-            </main>
-            <Footer />
-            <ChatWidget />
-            {standalone ? <DriverAppTabs /> : <MobileCTA />}
-            <Toaster theme="dark" position="top-center" richColors />
-          </div>
+          <AppChrome />
         </BrowserRouter>
       </LanguageProvider>
     </HelmetProvider>

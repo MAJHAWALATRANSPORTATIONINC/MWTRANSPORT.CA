@@ -4,6 +4,20 @@
 @tailwind components;
 @tailwind utilities;
 
+.driver-shell-light {
+  background: #f8fafc;
+  color: #0f172a;
+}
+.driver-shell-light .bg-\[\#111827\],
+.driver-shell-light .bg-\[\#0B132B\] {
+  background: #ffffff;
+}
+.driver-shell-light main .text-white,
+.driver-shell-light main .text-slate-200,
+.driver-shell-light main .text-slate-300 {
+  color: #0f172a;
+}
+
 .mw-dark-tiles .leaflet-tile-pane {
     filter: invert(92%) hue-rotate(180deg) brightness(0.9) contrast(0.85) saturate(0.35);
 }

@@ -5,8 +5,9 @@ import { API } from "@/data/site";
 import { downloadPdf, submitDriverPacket } from "@/lib/driverSubmit";
 import { sharePdf } from "@/lib/driverShare";
 import { deleteHistory, listHistory, saveHistory } from "@/lib/driverStore";
+import { authHeaders, getToken } from "@/lib/driverAuth";
 
-const FILTERS = ["all", "envelope", "expense", "photos", "scan", "application"];
+const FILTERS = ["all", "sent", "failed", "saved", "envelope", "expense", "photos", "scan", "application"];
 
 const dayKey = (value) => {
   const date = new Date(value || Date.now());
@@ -30,7 +31,31 @@ export default function DriverHistoryPage() {
   const [storage, setStorage] = useState("");
   const [busy, setBusy] = useState(false);
 
-  const refresh = async () => setRows(await listHistory());
+  const refresh = async () => {
+    const local = await listHistory();
+    if (!getToken()) {
+      setRows(local);
+      return;
+    }
+    try {
+      const { data } = await axios.get(`${API}/driver/history`, { headers: authHeaders(), timeout: 20000 });
+      const remote = (data.items || []).map((item) => ({
+        id: `server-${item.id}`,
+        serverId: item.id,
+        type: item.kind,
+        kind: item.kind,
+        subject: item.subject,
+        createdAt: item.created_at,
+        sentAt: item.created_at,
+        status: "sent",
+        summary: item.guest_name ? `Guest send claimed from ${item.guest_name}` : "",
+      }));
+      const localIds = new Set(local.map((row) => row.subject));
+      setRows([...local, ...remote.filter((row) => !localIds.has(row.subject))]);
+    } catch {
+      setRows(local);
+    }
+  };
 
   useEffect(() => {
     refresh();
@@ -43,7 +68,10 @@ export default function DriverHistoryPage() {
   const visible = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return rows.filter((row) => {
-      if (filter !== "all" && row.type !== filter) return false;
+      if (filter === "sent" && row.status !== "sent") return false;
+      if (filter === "failed" && row.status !== "failed") return false;
+      if (filter === "saved" && row.status === "sent") return false;
+      if (!["all", "sent", "failed", "saved"].includes(filter) && row.type !== filter) return false;
       if (!needle) return true;
       return `${row.subject || ""} ${row.searchText || ""} ${row.filename || ""}`.toLowerCase().includes(needle);
     });
@@ -96,20 +124,16 @@ export default function DriverHistoryPage() {
   };
 
   return (
-    <div className="mx-auto max-w-3xl overflow-x-hidden px-4 py-8 sm:px-6" data-testid="driver-history-page">
-      <p className="font-mono-accent text-[10px] uppercase tracking-[0.25em] text-orange-500">{copy.eyebrow}</p>
-      <h1 className="font-condensed mt-2 text-3xl font-extrabold uppercase tracking-wide text-white">{copy.title}</h1>
-      <p className="mt-2 text-sm text-slate-400">{copy.lead}</p>
-      <p className="mt-2 text-xs text-slate-500" data-testid="history-storage-note">{copy.storage}{storage ? ` ${copy.used}: ${storage}.` : ""}</p>
-
+    <div className="overflow-x-hidden px-3 py-3" data-testid="driver-history-page">
+      <div className="sticky top-[calc(3.25rem+env(safe-area-inset-top))] z-30 bg-[#0B132B] pb-2">
       <input
         value={query}
         onChange={(event) => setQuery(event.target.value)}
         placeholder={copy.search}
         data-testid="history-search"
-        className="mw-input mt-4 w-full"
+        className="mw-input w-full"
       />
-      <div className="mt-3 flex flex-wrap gap-2" data-testid="history-filters">
+      <div className="mt-2 flex gap-2 overflow-x-auto pb-1" data-testid="history-filters">
         {FILTERS.map((key) => (
           <button
             key={key}
@@ -117,9 +141,10 @@ export default function DriverHistoryPage() {
             onClick={() => setFilter(key)}
             className={`rounded-full px-3 py-1.5 text-xs font-bold uppercase ${filter === key ? "bg-orange-600 text-white" : "border border-slate-700 text-slate-300"}`}
           >
-            {copy[key]}
+            {{ all: "All", sent: "Sent", failed: "Not sent", saved: "Saved" }[key] || copy[key] || key}
           </button>
         ))}
+      </div>
       </div>
 
       {groups.length === 0 ? <p className="mt-6 text-sm text-slate-400">{copy.empty}</p> : null}
