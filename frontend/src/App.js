@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import "@/App.css";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import axios from "axios";
@@ -31,6 +31,9 @@ import Admin from "@/pages/Admin";
 import PayInvoice from "@/pages/PayInvoice";
 import PaymentResult from "@/pages/PaymentResult";
 import AuthCallback from "@/components/AuthCallback";
+import DriverInstallPrompt from "@/components/DriverInstallPrompt";
+import DriverAppTabs from "@/components/DriverAppTabs";
+import { isStandaloneDisplay } from "@/lib/pwa";
 
 const ScrollToTop = () => {
   const { pathname, hash } = useLocation();
@@ -80,6 +83,8 @@ const AppRoutes = () => {
 };
 
 function App() {
+  const [standalone] = useState(isStandaloneDisplay);
+
   useEffect(() => {
     const lenis = new Lenis({ duration: 1.1, smoothWheel: true });
     let frame;
@@ -100,15 +105,16 @@ function App() {
         <BrowserRouter>
           <ScrollToTop />
           <RouteSeo />
-          <div className="App mw-grain min-h-screen text-slate-200" data-testid="app-shell">
+          <div className={`App mw-grain min-h-screen text-slate-200 ${standalone ? "pb-20" : ""}`} data-testid="app-shell">
             <Header />
             <ShipperReach compact />
+            <DriverInstallPrompt />
             <main>
               <AppRoutes />
             </main>
             <Footer />
             <ChatWidget />
-            <MobileCTA />
+            {standalone ? <DriverAppTabs /> : <MobileCTA />}
             <Toaster theme="dark" position="top-center" richColors />
           </div>
         </BrowserRouter>
