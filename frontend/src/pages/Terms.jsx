@@ -1,4 +1,5 @@
-import { Link } from "react-router-dom";
+import { useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { Reveal } from "@/components/Reveal";
 import { SITE } from "@/data/site";
 import { useLang } from "@/i18n";
@@ -20,6 +21,23 @@ const Blocks = ({ blocks }) => (
 export default function Terms() {
   const { d } = useLang();
   const p = d.termsPage;
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (!hash) return undefined;
+    const id = decodeURIComponent(hash.replace("#", ""));
+    const scrollToHash = () => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const header = document.querySelector('[data-testid="site-header"]');
+      const offset = (header?.getBoundingClientRect().height || 120) + 20;
+      const top = el.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo(0, Math.max(0, top));
+    };
+    scrollToHash();
+    const timers = [80, 250, 600, 1100].map((ms) => window.setTimeout(scrollToHash, ms));
+    return () => timers.forEach((timer) => window.clearTimeout(timer));
+  }, [hash, p.sections.length]);
 
   return (
     <div data-testid="terms-page">
@@ -38,7 +56,7 @@ export default function Terms() {
           {p.sections.map((s, i) => (
             <a
               key={s.title}
-              href={`#term-${i + 1}`}
+              href={`#${s.id || `term-${i + 1}`}`}
               data-testid={`terms-toc-link-${i + 1}`}
               className="group flex items-baseline gap-3 rounded-md px-3 py-2 text-sm text-slate-400 transition-colors hover:bg-[#111827] hover:text-white"
             >
@@ -47,21 +65,35 @@ export default function Terms() {
             </a>
           ))}
         </nav>
-        {p.sections.map((s, i) => (
-          <Reveal key={s.title} className="border-b border-slate-800/70 py-10">
-            <h2 id={`term-${i + 1}`} className="font-condensed flex scroll-mt-32 items-baseline gap-4 text-2xl font-extrabold uppercase tracking-wide text-white sm:text-3xl">
-              <span className="font-mono-accent text-sm text-orange-600">{String(i + 1).padStart(2, "0")}</span> {s.title}
-            </h2>
-            <Blocks blocks={s.blocks} />
-            {i === p.sections.length - 1 && (
-              <p className="mt-4 text-xs text-slate-500">
-                <Link to="/privacy" className="text-orange-400 hover:underline" data-testid="terms-privacy-link">
-                  {p.privacyLink}
-                </Link>
-              </p>
-            )}
-          </Reveal>
-        ))}
+        {p.sections.map((s, i) => {
+          const section = (
+            <>
+              <h2 id={s.id || `term-${i + 1}`} className="font-condensed flex scroll-mt-40 items-baseline gap-4 text-2xl font-extrabold uppercase tracking-wide text-white sm:text-3xl">
+                <span className="font-mono-accent text-sm text-orange-600">{String(i + 1).padStart(2, "0")}</span> {s.title}
+              </h2>
+              <Blocks blocks={s.blocks} />
+              {i === p.sections.length - 1 && (
+                <p className="mt-4 text-xs text-slate-500">
+                  <Link to="/privacy" className="text-orange-400 hover:underline" data-testid="terms-privacy-link">
+                    {p.privacyLink}
+                  </Link>
+                </p>
+              )}
+            </>
+          );
+          if (s.id === "promotion-terms") {
+            return (
+              <section key={s.title} className="border-b border-slate-800/70 py-10" data-testid="promotion-terms-section">
+                {section}
+              </section>
+            );
+          }
+          return (
+            <Reveal key={s.title} className="border-b border-slate-800/70 py-10">
+              {section}
+            </Reveal>
+          );
+        })}
       </div>
     </div>
   );

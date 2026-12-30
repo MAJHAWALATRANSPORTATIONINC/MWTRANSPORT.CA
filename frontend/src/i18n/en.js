@@ -150,6 +150,7 @@ export const en = {
       shareText: "Share our website with someone who needs freight moved. We appreciate it, but sharing doesn't earn or guarantee a discount.",
       shareButton: "Share this website",
       copied: "Website link copied",
+      termsLink: "Promotion terms",
     },
     why: {
       eyebrow: "Why Majha Wala",
