@@ -4,14 +4,18 @@ from __future__ import annotations
 
 import logging
 import os
+import secrets
+import smtplib
 import time
 from collections import OrderedDict, defaultdict, deque
+from email.message import EmailMessage
 from threading import Lock
 from typing import Any
 
 import httpx
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import Response
 from pydantic import BaseModel, Field, field_validator
 
 logger = logging.getLogger("mwtransport.chat")
@@ -66,6 +70,8 @@ DEFAULT_ORIGINS = [
     "https://www.mwtransport.ca",
     "https://mwtransport-ca.onrender.com",
     "http://localhost:3000",
+    "http://127.0.0.1:4173",
+    "http://localhost:4173",
 ]
 MAX_HISTORY_MESSAGES = 20
 MAX_SESSIONS = 500
@@ -79,7 +85,24 @@ DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
 
 _sessions: OrderedDict[str, list[dict[str, str]]] = OrderedDict()
 _rate_buckets: dict[str, deque[float]] = defaultdict(deque)
+_driver_rate_buckets: dict[str, deque[float]] = defaultdict(deque)
+_driver_media: dict[str, dict[str, Any]] = {}
 _state_lock = Lock()
+
+DRIVER_RATE_LIMIT = 8
+DRIVER_RATE_WINDOW_SECONDS = 600
+DRIVER_MAX_BYTES = 15 * 1024 * 1024
+DRIVER_MEDIA_TTL_SECONDS = 7 * 24 * 60 * 60
+ALLOWED_PDF = {"application/pdf"}
+ALLOWED_PHOTO = {"image/jpeg", "image/png", "image/webp", "image/jpg"}
+
+DRIVER_CHAT_SYSTEM = """You are helping an MW Transport driver inside the MW Drivers phone app.
+Guide the driver step by step through the trip envelope, expenses and photos.
+Explain each field in plain language.
+Before they send, check what they have entered and point out missing items such as a missing odometer, seal number, terminal tick, or receipt photo.
+Do not invent pay rates, company policies or legal advice. For those topics, tell the driver to contact dispatch.
+Answer in the same language the driver uses, English or French.
+The paper trip envelope fields are: terminal (Edmonton, Windsor or Vaughan), Driver 1, Driver 2, Truck No., Start Date, End Date, Start Odometer, End Odometer, Load Details (Date, Trip No., From City/State, To City/State, Trailer No., Security Seal No., optional reference/BOL), Fueling Details (Date, Vendor, Qty, Amount, City, State/Prov.), Comments, and Advance / E.F.S Check No. with CAN and US amounts."""
 
 
 def reset_runtime_state() -> None:
@@ -87,6 +110,8 @@ def reset_runtime_state() -> None:
     with _state_lock:
         _sessions.clear()
         _rate_buckets.clear()
+        _driver_rate_buckets.clear()
+        _driver_media.clear()
 
 
 def _allowed_origins() -> list[str]:
@@ -204,6 +229,9 @@ async def complete_chat(messages: list[dict[str, str]]) -> str:
 class ChatRequest(BaseModel):
     session_id: str = Field(..., min_length=1, max_length=100)
     message: str = Field(..., min_length=1, max_length=4000)
+    mode: str | None = Field(default=None, max_length=20)
+    lang: str | None = Field(default=None, max_length=8)
+    context: str | None = Field(default=None, max_length=6000)
 
     @field_validator("session_id", "message")
     @classmethod
@@ -241,10 +269,191 @@ async def chat(payload: ChatRequest, request: Request) -> ChatResponse:
         raise HTTPException(status_code=429, detail="Too many requests")
 
     history = _session_history(payload.session_id)
-    messages = [{"role": "system", "content": CHAT_SYSTEM}, *history, {"role": "user", "content": payload.message}]
+    system = CHAT_SYSTEM
+    if (payload.mode or "").strip().lower() == "driver":
+        system = f"{CHAT_SYSTEM}\n\n{DRIVER_CHAT_SYSTEM}"
+        if payload.context:
+            system = f"{system}\n\nCurrent driver form data (photos omitted):\n{payload.context}"
+        if payload.lang:
+            system = f"{system}\nDriver language preference: {payload.lang}."
+    messages = [{"role": "system", "content": system}, *history, {"role": "user", "content": payload.message}]
     reply = await complete_chat(messages)
     _store_turn(payload.session_id, payload.message, reply)
     return ChatResponse(reply=reply)
+
+
+def _allow_driver_submit(ip: str) -> bool:
+    now = time.monotonic()
+    with _state_lock:
+        bucket = _driver_rate_buckets[ip]
+        cutoff = now - DRIVER_RATE_WINDOW_SECONDS
+        while bucket and bucket[0] <= cutoff:
+            bucket.popleft()
+        if len(bucket) >= DRIVER_RATE_LIMIT:
+            return False
+        bucket.append(now)
+        return True
+
+
+def _purge_expired_media() -> None:
+    now = time.time()
+    expired = [token for token, item in _driver_media.items() if item["expires_at"] <= now]
+    for token in expired:
+        _driver_media.pop(token, None)
+
+
+def _public_base(request: Request) -> str:
+    configured = os.environ.get("PUBLIC_BASE_URL", "").strip().rstrip("/")
+    if configured:
+        return configured
+    render_url = os.environ.get("RENDER_EXTERNAL_URL", "").strip().rstrip("/")
+    if render_url:
+        return render_url
+    return str(request.base_url).rstrip("/")
+
+
+def _smtp_ready() -> bool:
+    return bool(os.environ.get("SMTP_USER", "").strip() and os.environ.get("SMTP_PASS", "").strip())
+
+
+def _send_driver_email(subject: str, body: str, pdf_name: str, pdf_bytes: bytes, photos: list[tuple[str, str, bytes]]) -> None:
+    host = os.environ.get("SMTP_HOST", "smtp.gmail.com").strip() or "smtp.gmail.com"
+    port = int(os.environ.get("SMTP_PORT", "587") or "587")
+    user = os.environ.get("SMTP_USER", "").strip()
+    password = os.environ.get("SMTP_PASS", "").strip()
+    mail_to = os.environ.get("MAIL_TO", "dispatch@mwtransport.ca").strip() or "dispatch@mwtransport.ca"
+    message = EmailMessage()
+    message["Subject"] = subject
+    message["From"] = user
+    message["To"] = mail_to
+    message.set_content(body)
+    message.add_attachment(pdf_bytes, maintype="application", subtype="pdf", filename=pdf_name)
+    for name, content_type, data in photos:
+        maintype, _, subtype = (content_type or "image/jpeg").partition("/")
+        message.add_attachment(data, maintype=maintype or "image", subtype=subtype or "jpeg", filename=name)
+    with smtplib.SMTP(host, port, timeout=30) as smtp:
+        if os.environ.get("SMTP_STARTTLS", "1").strip() != "0":
+            smtp.starttls()
+        try:
+            smtp.login(user, password)
+        except smtplib.SMTPNotSupportedError:
+            # Local fake SMTP servers used in tests may not advertise AUTH.
+            if os.environ.get("SMTP_STARTTLS", "1").strip() != "0":
+                raise
+        smtp.send_message(message)
+
+
+def _twilio_ready() -> bool:
+    return all(
+        os.environ.get(name, "").strip()
+        for name in ("TWILIO_ACCOUNT_SID", "TWILIO_AUTH_TOKEN", "TWILIO_WHATSAPP_FROM", "OWNER_WHATSAPP_TO")
+    )
+
+
+def _send_owner_whatsapp(subject: str, body: str, media_url: str) -> None:
+    sid = os.environ.get("TWILIO_ACCOUNT_SID", "").strip()
+    token = os.environ.get("TWILIO_AUTH_TOKEN", "").strip()
+    from_number = os.environ.get("TWILIO_WHATSAPP_FROM", "").strip()
+    to_number = os.environ.get("OWNER_WHATSAPP_TO", "").strip()
+    text = f"{subject}\n\n{body}"
+    response = httpx.post(
+        f"https://api.twilio.com/2010-04-01/Accounts/{sid}/Messages.json",
+        data={"From": from_number, "To": to_number, "Body": text, "MediaUrl": media_url},
+        auth=(sid, token),
+        timeout=30.0,
+    )
+    if response.status_code >= 400:
+        raise RuntimeError(f"Twilio HTTP {response.status_code}")
+
+
+@app.get("/api/driver/media/{token}")
+def driver_media(token: str) -> Response:
+    with _state_lock:
+        _purge_expired_media()
+        item = _driver_media.get(token)
+    if not item:
+        raise HTTPException(status_code=404, detail="Not found")
+    return Response(
+        content=item["bytes"],
+        media_type="application/pdf",
+        headers={"Content-Disposition": f'inline; filename="{item["filename"]}"', "Cache-Control": "private, max-age=300"},
+    )
+
+
+@app.post("/api/driver/submit")
+async def driver_submit(
+    request: Request,
+    kind: str = Form(...),
+    subject: str = Form(...),
+    body: str = Form(...),
+    pdf: UploadFile = File(...),
+    photos: list[UploadFile] | None = File(default=None),
+) -> dict[str, Any]:
+    ip = _client_ip(request)
+    if not _allow_driver_submit(ip):
+        raise HTTPException(status_code=429, detail="Too many requests")
+
+    kind_clean = kind.strip().lower()
+    if kind_clean not in {"envelope", "expense", "photos"}:
+        raise HTTPException(status_code=422, detail="Invalid submission type")
+    subject_clean = subject.strip()[:200]
+    body_clean = body.strip()[:4000]
+    if not subject_clean or not body_clean:
+        raise HTTPException(status_code=422, detail="Subject and body are required")
+
+    pdf_bytes = await pdf.read()
+    pdf_type = (pdf.content_type or "").lower()
+    if pdf_type not in ALLOWED_PDF or not pdf_bytes.startswith(b"%PDF"):
+        raise HTTPException(status_code=422, detail="PDF file is required")
+
+    photo_parts: list[tuple[str, str, bytes]] = []
+    total = len(pdf_bytes)
+    for photo in photos or []:
+        data = await photo.read()
+        content_type = (photo.content_type or "").lower()
+        if content_type not in ALLOWED_PHOTO:
+            raise HTTPException(status_code=422, detail="Photo type is not allowed")
+        total += len(data)
+        photo_parts.append((photo.filename or "photo.jpg", content_type, data))
+    if total > DRIVER_MAX_BYTES:
+        raise HTTPException(status_code=413, detail="Submission is larger than 15 MB")
+
+    email_ok = False
+    whatsapp_ok = False
+    if _smtp_ready():
+        try:
+            _send_driver_email(subject_clean, body_clean, pdf.filename or "driver.pdf", pdf_bytes, photo_parts)
+            email_ok = True
+        except Exception:
+            logger.exception("Driver email send failed")
+    else:
+        logger.warning("Driver email skipped: SMTP_USER or SMTP_PASS is not configured")
+
+    token = secrets.token_urlsafe(24)
+    with _state_lock:
+        _purge_expired_media()
+        _driver_media[token] = {
+            "bytes": pdf_bytes,
+            "filename": pdf.filename or "driver.pdf",
+            "expires_at": time.time() + DRIVER_MEDIA_TTL_SECONDS,
+        }
+    media_url = f"{_public_base(request)}/api/driver/media/{token}"
+
+    if _twilio_ready():
+        try:
+            _send_owner_whatsapp(subject_clean, body_clean, media_url)
+            whatsapp_ok = True
+        except Exception:
+            logger.exception("Driver WhatsApp send failed")
+    else:
+        logger.warning("Driver WhatsApp skipped: Twilio WhatsApp settings are not configured")
+
+    if not email_ok and not whatsapp_ok:
+        if not _smtp_ready() and not _twilio_ready():
+            raise HTTPException(status_code=503, detail="Dispatch delivery is not configured")
+        raise HTTPException(status_code=502, detail="Could not send to dispatch")
+
+    return {"ok": True, "delivered": True, "email": email_ok, "whatsapp": whatsapp_ok}
 
 
 if __name__ == "__main__":
