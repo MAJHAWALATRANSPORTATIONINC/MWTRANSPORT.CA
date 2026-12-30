@@ -26,7 +26,7 @@ function mailLink(id) {
 function phoneLinks() {
   return c.phones
     .map((p) => `<a href="${esc(p.href)}">${esc(p.display)}</a>`)
-    .join("");
+    .join(" · ");
 }
 
 function mailList() {
