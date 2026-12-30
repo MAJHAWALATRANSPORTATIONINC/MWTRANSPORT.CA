@@ -53,6 +53,8 @@
 
     html {
         scroll-behavior: auto;
+        overflow-x: clip;
+        max-width: 100%;
     }
 
     video[data-testid="home-hero-video"]::-webkit-media-controls,
@@ -75,6 +77,18 @@
         font-family: 'Inter', system-ui, sans-serif;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
+        overflow-x: clip;
+        max-width: 100%;
+    }
+
+    img,
+    canvas {
+        max-width: 100%;
+        height: auto;
+    }
+
+    video {
+        max-width: 100%;
     }
 
     ::selection {

@@ -13,6 +13,7 @@ const PRECACHE = [
   "/driver/photos",
   "/driver/envelope",
   "/driver/expenses",
+  "/driver-app",
   "/manifest.json",
   "/favicon.svg",
   "/apple-touch-icon.png",
