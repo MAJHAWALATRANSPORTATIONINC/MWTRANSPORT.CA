@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
+import axios from "axios";
 import { Link } from "react-router-dom";
+import { API } from "@/data/site";
+import { authHeaders, getToken } from "@/lib/driverAuth";
 import QRCode from "qrcode";
 import { Download, Share } from "lucide-react";
 import { SITE } from "@/data/site";
@@ -27,6 +30,7 @@ export default function DriverApp() {
   const installUrl = `https://${SITE.domain}/training`;
   const [qr, setQr] = useState("");
   const [installed, setInstalled] = useState(isAppInstalled);
+  const [fuelPlan, setFuelPlan] = useState(null);
   const ios = isIosDevice();
 
   useEffect(() => {
@@ -34,6 +38,17 @@ export default function DriverApp() {
       .then(setQr)
       .catch(() => setQr(""));
   }, [installUrl]);
+
+  useEffect(() => {
+    if (!getToken()) return;
+    const today = new Date().toISOString().slice(0, 10);
+    axios.get(`${API}/driver/fuel-plans`, { headers: authHeaders(), timeout: 15000 })
+      .then((response) => {
+        const plan = (response.data.plans || []).find((item) => item.valid_date === today || !item.stale);
+        setFuelPlan(plan || null);
+      })
+      .catch(() => setFuelPlan(null));
+  }, []);
 
   useEffect(() => {
     const sync = () => setInstalled(isAppInstalled());
@@ -98,6 +113,12 @@ export default function DriverApp() {
           ))}
         </ul>
       </section>
+
+      {fuelPlan ? (
+        <Link to={fuelPlan.trip_id ? `/driver/trips/${fuelPlan.trip_id}` : "/driver/trips"} data-testid="driver-app-fuel" className="mt-6 block rounded-md border border-orange-700 bg-[#111827] px-4 py-3 text-sm text-orange-300">
+          Fuel · {fuelPlan.title} · {fuelPlan.valid_date}{fuelPlan.stale ? " · stale" : ""}
+        </Link>
+      ) : null}
 
       <section className="mt-8">
         <h2 className="font-condensed text-2xl font-bold uppercase text-white">{copy.toolsTitle}</h2>

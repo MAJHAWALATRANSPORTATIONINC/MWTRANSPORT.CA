@@ -22,6 +22,7 @@ export default function DriverTrips() {
   const [trips, setTrips] = useState([]);
   const [error, setError] = useState("");
   const [conditions, setConditions] = useState(null);
+  const [fuelPlans, setFuelPlans] = useState([]);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -32,6 +33,9 @@ export default function DriverTrips() {
     axios.get(`${API}/driver/trips`, { headers: authHeaders(), timeout: 20000 })
       .then((response) => setTrips(response.data.trips || []))
       .catch((err) => setError(err?.response?.data?.detail || copy.failed));
+    axios.get(`${API}/driver/fuel-plans`, { headers: authHeaders(), timeout: 20000 })
+      .then((response) => setFuelPlans(response.data.plans || []))
+      .catch(() => setFuelPlans([]));
   }, [copy.failed, copy.signIn]);
 
   const trip = trips.find((item) => item.id === id) || (!id ? null : trips[0]);
@@ -113,6 +117,28 @@ export default function DriverTrips() {
           </li>
         ))}
       </ol>
+      {fuelPlans.filter((plan) => !plan.trip_id || plan.trip_id === trip.id || plan.unit === trip.truck).slice(0, 1).map((plan) => (
+        <section key={plan.id} className="mt-6 rounded-md border border-slate-800 bg-[#111827] p-4" data-testid="trip-fuel-plan">
+          <p className="font-condensed text-xl font-bold uppercase text-white">{plan.title || copy.fuelPlan}</p>
+          <p className="mt-1 text-xs text-slate-400">{copy.priceDate}: {plan.valid_date}{plan.stale ? ` · ${copy.stale}` : ""}</p>
+          {plan.advice ? <p className="mt-2 text-sm text-slate-200">{plan.advice}</p> : null}
+          {plan.route_summary ? <p className="mt-1 text-sm text-slate-400">{plan.route_summary}</p> : null}
+          <ol className="mt-3 space-y-3">
+            {(plan.stops || []).map((stop) => (
+              <li key={`${plan.id}-${stop.order}`} className="rounded border border-slate-800 p-3 text-sm text-slate-200">
+                <p className="font-semibold text-white">{stop.order}. {stop.name}</p>
+                <p>{stop.city} {stop.state_prov} · {stop.highway_exit}</p>
+                <p>{stop.price} {stop.currency}/{stop.unit} · {stop.card}</p>
+                {stop.note ? <p className="text-slate-400">{stop.note}</p> : null}
+                <div className="mt-2 flex gap-2">
+                  <a className="text-orange-400" target="_blank" rel="noreferrer" href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(stop.lat && stop.lon ? `${stop.lat},${stop.lon}` : `${stop.name} ${stop.city}`)}`}>{copy.google}</a>
+                  <a className="text-orange-400" target="_blank" rel="noreferrer" href={`https://maps.apple.com/?daddr=${encodeURIComponent(stop.lat && stop.lon ? `${stop.lat},${stop.lon}` : `${stop.name} ${stop.city}`)}`}>{copy.apple}</a>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
       <TripMap points={conditions?.points || []} segments={conditions?.segments || []} />
       <p className="mt-2 text-xs text-slate-500">{copy.routeNote}</p>
       <div className="mt-4 flex flex-wrap gap-2">

@@ -24,6 +24,7 @@ export default function Dispatch() {
   const [loads, setLoads] = useState([]);
   const [events, setEvents] = useState([]);
   const [submissions, setSubmissions] = useState([]);
+  const [fuelPlans, setFuelPlans] = useState([]);
   const [nameFilter, setNameFilter] = useState("");
   const [unitFilter, setUnitFilter] = useState("");
   const [review, setReview] = useState(blank);
@@ -38,15 +39,17 @@ export default function Dispatch() {
 
   const loadAll = async (nextPin = pin) => {
     const auth = { "X-Dispatch-Pin": nextPin };
-    const [driverRes, loadRes, submissionRes] = await Promise.all([
+    const [driverRes, loadRes, submissionRes, fuelRes] = await Promise.all([
       axios.get(`${API}/dispatch/drivers`, { headers: auth, timeout: 20000 }),
       axios.get(`${API}/dispatch/loads`, { headers: auth, timeout: 20000 }),
       axios.get(`${API}/dispatch/submissions`, { headers: auth, params: { name: nameFilter, unit: unitFilter }, timeout: 20000 }),
+      axios.get(`${API}/dispatch/fuel-plans`, { headers: auth, timeout: 20000 }),
     ]);
     setDrivers(driverRes.data.drivers || []);
     setLoads(loadRes.data.loads || []);
     setEvents(loadRes.data.events || []);
     setSubmissions(submissionRes.data.submissions || []);
+    setFuelPlans(fuelRes.data.plans || []);
   };
 
   const unlock = async (event) => {
@@ -193,6 +196,11 @@ export default function Dispatch() {
               <span className="mt-1 block text-xs text-slate-500">
                 {events.filter((event) => event.load_id === load.id).map((event) => `${event.status} @ ${event.at}`).join(" · ")}
               </span>
+              {fuelPlans.filter((plan) => plan.trip_id === load.id).slice(0, 1).map((plan) => (
+                <span key={plan.id} className="mt-1 block text-xs text-orange-300" data-testid={`dispatch-fuel-${load.id}`}>
+                  Fuel: {plan.title} · {plan.valid_date}{plan.stale ? " · stale" : ""} · {(plan.stops || []).length} stops
+                </span>
+              ))}
             </li>
           ))}
         </ul>

@@ -73,4 +73,45 @@ If `id` matches an existing load, the payload and driver assignment are updated.
 
 `driver_email` is optional. When it is present, it must belong to an approved driver account. The driver app shows the load without the `rate` field.
 
+## Fuel plans
+
+`POST /api/dispatch/fuel-plans` stores a fuel plan from the Fuel Guide assistant. Use the same `X-API-Key` header as load ingest.
+
+The plan is matched to a trip by `trip_id`, then `load_ref`, then the active trip for `unit`. If nothing matches, it is stored for that unit or driver.
+
+```bash
+curl -sS -X POST "$API_BASE/api/dispatch/fuel-plans" \
+  -H "Content-Type: application/json" \
+  -H "X-API-Key: $DISPATCH_API_KEY" \
+  -d '{
+    "load_ref": "TEST-100",
+    "unit": "902",
+    "driver_email": "driver@example.com",
+    "title": "TEST fuel plan",
+    "valid_date": "2026-12-30",
+    "route_summary": "Edmonton to Toronto",
+    "advice": "Fill in Canada before the border.",
+    "stops": [
+      {
+        "order": 1,
+        "name": "TEST Fuel Stop",
+        "city": "Swift Current",
+        "state_prov": "SK",
+        "highway_exit": "Hwy 1",
+        "lat": 50.288,
+        "lon": -107.794,
+        "price": 1.42,
+        "currency": "CAD",
+        "unit": "L",
+        "card": "BVD",
+        "miles_from_start": 380,
+        "note": "TEST stop"
+      }
+    ],
+    "message_text": "TEST fuel plan for unit 902"
+  }'
+```
+
+`GET /api/dispatch/fuel-plans?unit=902&load_ref=TEST-100` lists plans. `DELETE /api/dispatch/fuel-plans/{id}` removes one. Both need the API key.
+
 The owner dispatch page is `/dispatch`. It accepts `DISPATCH_ADMIN_PIN_SHA256` with `DISPATCH_ADMIN_PIN_SALT`, and falls back to `DISPATCH_ADMIN_PIN` when the hash is not set. The PIN is not this API key.

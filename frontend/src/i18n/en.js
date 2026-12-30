@@ -1243,5 +1243,8 @@ export const en = {
     scan: "Scan POD / BOL",
     envelope: "Trip envelope",
     photos: "Photos",
+    fuelPlan: "Fuel plan",
+    priceDate: "Price date",
+    stale: "Stale",
   },
 };
