@@ -683,7 +683,7 @@ function CompletionRecord({ ui, lang, progress, chapters, onChange }) {
 }
 
 export default function Training() {
-  const { lang } = useLang();
+  const { lang, d } = useLang();
   const ui = lang === "fr" ? uiFr : uiEn;
   const curriculum = lang === "fr" ? curriculumFr : curriculumEn;
   const chapters = curriculum.chapters;
@@ -769,6 +769,21 @@ export default function Training() {
           description={ui.hero.description}
         />
       </div>
+
+      <section className="no-print mx-auto flex max-w-7xl flex-wrap gap-2 px-4 pt-6 sm:px-6" data-testid="training-tool-links">
+        {[
+          ["/driver-app", d.nav.driverApp],
+          ["/driver/envelope", d.driverAppPage.tools.envelope],
+          ["/driver/expenses", d.driverAppPage.tools.expenses],
+          ["/driver/photos", d.driverAppPage.tools.photos],
+          ["/driver/videos", d.driverAppPage.tools.videos],
+          ["/careers/driver", d.driverAppPage.tools.apply],
+        ].map(([to, label]) => (
+          <a key={to} href={to} className="rounded-md border border-slate-700 px-3 py-2 text-xs font-semibold uppercase tracking-wider text-slate-200">
+            {label}
+          </a>
+        ))}
+      </section>
 
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:py-14">
         <div className="no-print rounded-lg border border-slate-800 bg-[#111827] p-5 sm:p-7" data-testid="training-dashboard">

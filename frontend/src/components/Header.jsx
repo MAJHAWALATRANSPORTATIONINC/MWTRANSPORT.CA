@@ -41,16 +41,16 @@ export default function Header() {
       </div>
 
       <div className="border-b border-slate-800/80 bg-[#0B132B] backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:gap-3 sm:px-6">
           <Logo />
-          <nav className="hidden items-center gap-3 xl:gap-5 lg:flex" data-testid="desktop-nav">
+          <nav className="hidden min-w-0 flex-1 items-center justify-end gap-2 xl:flex 2xl:gap-4" data-testid="desktop-nav">
             {NAV_LINKS.map((l) => (
               <NavLink
                 key={l.to}
                 to={l.to}
                 data-testid={`nav-${l.key}`}
                 className={({ isActive }) =>
-                  `font-condensed whitespace-nowrap text-xs font-semibold uppercase tracking-[0.1em] xl:text-sm xl:tracking-[0.12em] transition-colors ${
+                  `font-condensed whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.08em] 2xl:text-sm 2xl:tracking-[0.12em] transition-colors ${
                     isActive ? "text-orange-500" : "text-slate-300 hover:text-white"
                   }`
                 }
@@ -59,27 +59,27 @@ export default function Header() {
               </NavLink>
             ))}
           </nav>
-          <div className="hidden items-center gap-2 lg:flex">
+          <div className="hidden shrink-0 items-center gap-2 xl:flex">
             <LangToggle />
             <a
               href={SITE.phoneHref}
               data-testid="header-call-dispatch-btn"
-              className="font-condensed flex items-center gap-2 whitespace-nowrap rounded-md border border-slate-600 px-3 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:border-orange-500 hover:text-orange-400 xl:px-4 xl:text-sm"
+              className="font-condensed flex items-center gap-2 whitespace-nowrap rounded-md border border-slate-600 px-2.5 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:border-orange-500 hover:text-orange-400 2xl:px-4 2xl:text-sm"
             >
-              <Phone size={15} /> {d.header.call}
+              <Phone size={15} /> <span className="hidden 2xl:inline">{d.header.call}</span>
             </a>
             <Link
               to="/quote"
               data-testid="header-request-quote-btn"
-              className="font-condensed whitespace-nowrap rounded-md bg-orange-600 px-3 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-lg shadow-orange-900/40 transition-all hover:-translate-y-0.5 hover:bg-orange-500 xl:px-5 xl:text-sm"
+              className="font-condensed whitespace-nowrap rounded-md bg-orange-600 px-3 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-lg shadow-orange-900/40 transition-all hover:bg-orange-500 2xl:px-5 2xl:text-sm"
             >
               {d.header.quote}
             </Link>
           </div>
-          <div className="flex items-center gap-2 lg:hidden">
+          <div className="flex items-center gap-2 xl:hidden">
             <LangToggle />
             <button
-              className="rounded-md border border-slate-700 p-2 text-white"
+              className="flex h-11 w-11 items-center justify-center rounded-md border border-slate-700 text-white"
               onClick={() => setOpen(true)}
               aria-label={d.header.openMenu}
               data-testid="mobile-menu-open-btn"
@@ -96,13 +96,13 @@ export default function Header() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[70] flex flex-col bg-[#0B132B]/98 backdrop-blur-xl lg:hidden"
+            className="fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-[#0B132B]/98 backdrop-blur-xl xl:hidden"
             data-testid="mobile-menu"
           >
             <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3">
               <Logo />
               <button
-                className="rounded-md border border-slate-700 p-2 text-white"
+                className="flex h-11 w-11 items-center justify-center rounded-md border border-slate-700 text-white"
                 onClick={() => setOpen(false)}
                 aria-label={d.header.closeMenu}
                 data-testid="mobile-menu-close-btn"
@@ -123,7 +123,7 @@ export default function Header() {
                     onClick={() => setOpen(false)}
                     data-testid={`mobile-nav-${l.key}`}
                     className={({ isActive }) =>
-                      `font-condensed block border-b border-slate-800/70 py-4 text-3xl font-bold uppercase tracking-wide ${
+                      `font-condensed block min-h-12 border-b border-slate-800/70 py-4 text-2xl font-bold uppercase tracking-wide sm:text-3xl ${
                         isActive ? "text-orange-500" : "text-white"
                       }`
                     }

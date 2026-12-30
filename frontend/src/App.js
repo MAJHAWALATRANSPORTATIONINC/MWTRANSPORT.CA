@@ -29,6 +29,7 @@ import DriverVideos from "@/pages/DriverVideos";
 import DriverPhotos from "@/pages/DriverPhotos";
 import DriverEnvelope from "@/pages/DriverEnvelope";
 import DriverExpenses from "@/pages/DriverExpenses";
+import DriverApp from "@/pages/DriverApp";
 import RoleApply from "@/pages/RoleApply";
 import Login from "@/pages/Login";
 import Admin from "@/pages/Admin";
@@ -80,6 +81,7 @@ const AppRoutes = () => {
       <Route path="/driver/photos" element={<DriverPhotos />} />
       <Route path="/driver/envelope" element={<DriverEnvelope />} />
       <Route path="/driver/expenses" element={<DriverExpenses />} />
+      <Route path="/driver-app" element={<DriverApp />} />
       <Route path="/careers/:role" element={<RoleApply />} />
       <Route path="/pay" element={<PayInvoice />} />
       <Route path="/payment/success" element={<PaymentResult />} />

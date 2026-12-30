@@ -124,7 +124,7 @@ export default function ApplicationForm({ role }) {
   }
 
   return (
-    <form onSubmit={submit} className="rounded-lg border border-slate-800 bg-[#111827] p-6 sm:p-8" data-testid="apply-form">
+    <form onSubmit={submit} className="overflow-x-hidden rounded-lg border border-slate-800 bg-[#111827] p-4 sm:p-8" data-testid="apply-form">
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label={p.common.name} required>
           <input required className="mw-input" data-testid="apply-name-input" value={basic.name} onChange={(e) => setBasic({ ...basic, name: e.target.value })} />

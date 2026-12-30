@@ -49,6 +49,11 @@ export const SEO = {
     description: "How Majha Wala Transportation Inc. collects, uses and protects personal information on majhawalatransport.com, in line with Canadian privacy law.",
     path: "/privacy",
   },
+  "driver-app": {
+    title: "MW Drivers App | Training and Driver Tools — MajhaWalaTransport.com",
+    description: "Install the MW Drivers app for training, trip envelopes, expenses, photos, videos, and the driver application.",
+    path: "/driver-app",
+  },
   training: {
     title: "Driver Training Portal | 8 Compliance Chapters — MajhaWalaTransport.com",
     description: "Chapter-by-chapter commercial driver training for Majha Wala Transportation: inspections, HOS/ELD, cargo, customs, defensive driving, winter, emergencies and fatigue, with quizzes and a printable completion record.",
