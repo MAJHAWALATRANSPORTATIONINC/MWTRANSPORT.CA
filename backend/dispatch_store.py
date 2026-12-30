@@ -147,6 +147,21 @@ def init_store() -> None:
             driver_id TEXT PRIMARY KEY,
             subscription TEXT NOT NULL
         )""",
+        """CREATE TABLE IF NOT EXISTS fuel_plans (
+            id TEXT PRIMARY KEY,
+            trip_id TEXT,
+            load_ref TEXT,
+            unit TEXT,
+            driver_id TEXT,
+            driver_email TEXT,
+            title TEXT NOT NULL,
+            valid_date TEXT NOT NULL,
+            route_summary TEXT,
+            advice TEXT,
+            stops TEXT NOT NULL,
+            message_text TEXT,
+            created_at TEXT NOT NULL
+        )""",
     ]
     if not using_postgres():
         if _database_url():

@@ -461,6 +461,158 @@ def assign_load(payload: AssignBody, request: Request) -> dict[str, Any]:
     return {"id": load_id}
 
 
+def _clip(value: Any, limit: int) -> str:
+    return str(value or "").strip()[:limit]
+
+
+def _fuel_plan_row(row: dict[str, Any]) -> dict[str, Any]:
+    today = datetime.now(timezone.utc).date().isoformat()
+    return {
+        "id": row["id"],
+        "trip_id": row.get("trip_id") or "",
+        "load_ref": row.get("load_ref") or "",
+        "unit": row.get("unit") or "",
+        "driver_email": row.get("driver_email") or "",
+        "title": row.get("title") or "",
+        "valid_date": row.get("valid_date") or "",
+        "route_summary": row.get("route_summary") or "",
+        "advice": row.get("advice") or "",
+        "stops": json.loads(row.get("stops") or "[]"),
+        "message_text": row.get("message_text") or "",
+        "created_at": row.get("created_at") or "",
+        "stale": bool(row.get("valid_date") and row["valid_date"] < today),
+    }
+
+
+def _match_fuel_trip(trip_id: str, load_ref: str, unit: str) -> dict[str, Any] | None:
+    if trip_id:
+        row = store.fetchone("SELECT * FROM loads WHERE id = ?", (trip_id,))
+        if row:
+            return row
+    if load_ref:
+        rows = store.fetchall("SELECT * FROM loads ORDER BY created_at DESC")
+        needle = load_ref.lower()
+        for row in rows:
+            payload = json.loads(row["payload"] or "{}")
+            hay = " ".join(
+                [
+                    str(payload.get("load_no") or ""),
+                    str(payload.get("bol") or ""),
+                    json.dumps(payload.get("po_numbers") or ""),
+                ]
+            ).lower()
+            if needle and needle in hay:
+                return row
+    if unit:
+        rows = store.fetchall("SELECT * FROM loads WHERE truck = ? ORDER BY created_at DESC", (unit,))
+        for status in ("current", "upcoming"):
+            for row in rows:
+                if row.get("status") == status:
+                    return row
+    return None
+
+
+@router.post("/api/dispatch/fuel-plans")
+async def create_fuel_plan(request: Request) -> dict[str, Any]:
+    require_api_key(request)
+    payload = await request.json()
+    unit = _clip(payload.get("unit"), 40)
+    title = _clip(payload.get("title"), 160)
+    valid_date = _clip(payload.get("valid_date"), 10)
+    if not unit or not title or not valid_date:
+        raise HTTPException(status_code=422, detail="unit, title, and valid_date are required")
+    try:
+        datetime.strptime(valid_date, "%Y-%m-%d")
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail="valid_date must be YYYY-MM-DD") from exc
+    stops_in = payload.get("stops") or []
+    if not isinstance(stops_in, list) or len(stops_in) > 20:
+        raise HTTPException(status_code=422, detail="stops must be a list of at most 20")
+    stops = []
+    for index, stop in enumerate(stops_in):
+        if not isinstance(stop, dict):
+            raise HTTPException(status_code=422, detail="Each stop must be an object")
+        stops.append({
+            "order": int(stop.get("order") or index + 1),
+            "name": _clip(stop.get("name"), 120),
+            "city": _clip(stop.get("city"), 80),
+            "state_prov": _clip(stop.get("state_prov"), 40),
+            "highway_exit": _clip(stop.get("highway_exit"), 80),
+            "lat": stop.get("lat"),
+            "lon": stop.get("lon"),
+            "price": stop.get("price"),
+            "currency": _clip(stop.get("currency"), 8) or "CAD",
+            "unit": _clip(stop.get("unit"), 8) or "L",
+            "card": _clip(stop.get("card"), 40),
+            "miles_from_start": stop.get("miles_from_start"),
+            "note": _clip(stop.get("note"), 240),
+        })
+    trip = _match_fuel_trip(_clip(payload.get("trip_id"), 80), _clip(payload.get("load_ref"), 80), unit)
+    driver_email = _clip(payload.get("driver_email"), 200).lower()
+    driver_id = trip.get("driver_id") if trip else None
+    if driver_email:
+        driver = store.fetchone("SELECT * FROM drivers WHERE email = ?", (driver_email,))
+        if driver:
+            driver_id = driver["id"]
+    plan_id = secrets.token_urlsafe(10)
+    store.execute(
+        """INSERT INTO fuel_plans (id, trip_id, load_ref, unit, driver_id, driver_email, title, valid_date, route_summary, advice, stops, message_text, created_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+        (
+            plan_id,
+            trip["id"] if trip else "",
+            _clip(payload.get("load_ref"), 80),
+            unit,
+            driver_id or "",
+            driver_email,
+            title,
+            valid_date,
+            _clip(payload.get("route_summary"), 400),
+            _clip(payload.get("advice"), 400),
+            json.dumps(stops),
+            _clip(payload.get("message_text"), 4000),
+            _now(),
+        ),
+    )
+    if driver_id:
+        _notify_driver(driver_id, "New fuel plan for your trip", title)
+    return {"id": plan_id, "trip_id": trip["id"] if trip else ""}
+
+
+@router.get("/api/dispatch/fuel-plans")
+def list_fuel_plans(request: Request, unit: str = "", load_ref: str = "") -> dict[str, Any]:
+    if request.headers.get("x-api-key"):
+        require_api_key(request)
+    else:
+        require_admin(request)
+    rows = store.fetchall("SELECT * FROM fuel_plans ORDER BY created_at DESC")
+    if unit:
+        rows = [row for row in rows if str(row.get("unit") or "") == unit]
+    if load_ref:
+        rows = [row for row in rows if load_ref.lower() in str(row.get("load_ref") or "").lower()]
+    return {"plans": [_fuel_plan_row(row) for row in rows[:100]]}
+
+
+@router.delete("/api/dispatch/fuel-plans/{plan_id}")
+def delete_fuel_plan(plan_id: str, request: Request) -> dict[str, Any]:
+    require_api_key(request)
+    store.execute("DELETE FROM fuel_plans WHERE id = ?", (plan_id,))
+    return {"ok": True}
+
+
+@router.get("/api/driver/fuel-plans")
+def driver_fuel_plans(authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    driver = current_driver(authorization)
+    rows = store.fetchall("SELECT * FROM fuel_plans ORDER BY created_at DESC")
+    mine = [
+        row for row in rows
+        if str(row.get("driver_id") or "") == driver["id"]
+        or str(row.get("unit") or "") == str(driver.get("truck") or "")
+        or str(row.get("driver_email") or "") == str(driver.get("email") or "")
+    ]
+    return {"plans": [_fuel_plan_row(row) for row in mine[:20]]}
+
+
 @router.post("/api/dispatch/loads")
 async def ingest_load(request: Request) -> dict[str, Any]:
     require_api_key(request)

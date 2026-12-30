@@ -1242,5 +1242,8 @@ export const fr = {
     scan: "Scanner POD / BOL",
     envelope: "Enveloppe de voyage",
     photos: "Photos",
+    fuelPlan: "Plan de carburant",
+    priceDate: "Date des prix",
+    stale: "Périmé",
   },
 };

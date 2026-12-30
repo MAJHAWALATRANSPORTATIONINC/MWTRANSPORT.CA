@@ -21,6 +21,7 @@ def setup_function() -> None:
     store.init_store()
     import dispatch_routes
     dispatch_routes._pin_failures.clear()
+    dispatch_routes._login_hits.clear()
 
 
 def test_register_approve_login_and_guest_claim() -> None:
@@ -82,6 +83,48 @@ def test_ingest_requires_api_key_and_hides_rate_from_driver() -> None:
         json={"stop_index": 0, "status": "arrived"},
     )
     assert status.status_code == 200
+
+
+def test_fuel_plan_matches_trip_and_rejects_missing_key() -> None:
+    denied = client.post("/api/dispatch/fuel-plans", json={"unit": "902", "title": "TEST", "valid_date": "2026-12-30"})
+    assert denied.status_code == 401
+    client.post(
+        "/api/driver/register",
+        json={"name": "TEST Fuel", "email": "fuel@example.com", "phone": "2695550100", "truck": "902", "password": "password1"},
+    )
+    driver_id = client.get("/api/dispatch/drivers", headers={"X-Dispatch-Pin": "246810"}).json()["drivers"][0]["id"]
+    client.post(f"/api/dispatch/drivers/{driver_id}/approve", headers={"X-Dispatch-Pin": "246810"})
+    token = client.post("/api/driver/login", json={"email": "fuel@example.com", "password": "password1"}).json()["token"]
+    trip = client.post(
+        "/api/dispatch/loads",
+        headers={"X-API-Key": "test-api-key"},
+        json={"load_no": "TEST-FUEL", "driver_email": "fuel@example.com", "truck": "902", "stops": []},
+    ).json()
+    created = client.post(
+        "/api/dispatch/fuel-plans",
+        headers={"X-API-Key": "test-api-key"},
+        json={
+            "load_ref": "TEST-FUEL",
+            "unit": "902",
+            "driver_email": "fuel@example.com",
+            "title": "TEST fuel plan",
+            "valid_date": "2026-12-30",
+            "advice": "Fill in Canada",
+            "stops": [{"order": 1, "name": "TEST Stop", "city": "Swift Current", "price": 1.42, "card": "BVD", "unit": "L"}],
+            "message_text": "TEST plan",
+        },
+    )
+    assert created.status_code == 200
+    assert created.json()["trip_id"] == trip["id"]
+    plans = client.get("/api/driver/fuel-plans", headers={"Authorization": f"Bearer {token}"})
+    assert plans.status_code == 200
+    assert plans.json()["plans"][0]["title"] == "TEST fuel plan"
+    listed = client.get("/api/dispatch/fuel-plans?unit=902", headers={"X-API-Key": "test-api-key"})
+    assert listed.json()["plans"][0]["load_ref"] == "TEST-FUEL"
+    deleted = client.delete(f"/api/dispatch/fuel-plans/{created.json()['id']}", headers={"X-API-Key": "test-api-key"})
+    assert deleted.status_code == 200
+    gone = client.get("/api/dispatch/fuel-plans?unit=902", headers={"X-API-Key": "test-api-key"})
+    assert gone.json()["plans"] == []
 
 
 def test_hashed_pin_and_pin_rate_limit(monkeypatch) -> None:
