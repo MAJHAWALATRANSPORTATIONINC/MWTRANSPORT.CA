@@ -18,6 +18,7 @@ import { SITE, IMAGES } from "@/data/site";
 import { copyText } from "@/lib/copy";
 import { useLang } from "@/i18n";
 import RotatingImage from "@/components/RotatingImage";
+import LogoFilm from "@/components/LogoFilm";
 import { toast } from "sonner";
 
 const SERVICE_ICONS = [Truck, Construction, Globe2, MapPinned, CalendarClock, Snowflake, Container];
@@ -205,6 +206,7 @@ export default function Home() {
   return (
     <div data-testid="home-page">
       <Hero />
+      <LogoFilm />
       <Marquee />
       <TrustCredentials />
       <ShipperReach directoryOnly />
