@@ -151,18 +151,10 @@ export const fr = {
       copied: "Lien du site copié",
       termsLink: "Conditions de la promotion",
     },
-    logoFilm: {
-      title: "Film du logo Majha Wala",
-      playWithMusic: "Lire avec la musique",
-      play: "Lire",
-      pause: "Pause",
+    featuredFilm: {
+      title: "Vidéo vedette du camion",
       mute: "Couper le son",
       unmute: "Activer le son",
-      replay: "Rejouer",
-      statusIdle: "Film du logo prêt",
-      statusMuted: "Lecture en sourdine",
-      statusMusic: "Lecture avec la musique",
-      statusEnded: "Film du logo terminé",
     },
     why: {
       eyebrow: "Pourquoi Majha Wala",
