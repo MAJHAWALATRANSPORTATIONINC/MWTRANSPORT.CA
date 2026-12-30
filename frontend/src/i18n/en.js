@@ -867,7 +867,7 @@ export const en = {
     },
     submit: "Submit Application",
     submitting: "Submitting…",
-    error: "Something went wrong. Please try again or email careers@mwtransport.ca.",
+    error: "Couldn't send. Please email dispatch@mwtransport.ca or call (269) 325-1241.",
     agreementBefore: "I have read and agree to the ",
     agreementTerms: "Terms and Conditions",
     agreementMiddle: " and the ",
