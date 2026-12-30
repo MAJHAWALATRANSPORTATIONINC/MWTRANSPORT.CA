@@ -66,7 +66,7 @@ export default function Footer() {
             <li>
               <a
                 href={`mailto:${SITE.email}?subject=${encodeURIComponent(d.packet.mailSubject)}`}
-                className="flex items-center gap-2 transition-colors hover:text-orange-400"
+                className="flex min-h-11 items-center gap-2 transition-colors hover:text-orange-400"
                 data-testid="footer-carrier-packet-link"
               >
                 <FileDown size={14} className="text-orange-500" /> {d.packet.footerLink}
@@ -89,17 +89,17 @@ export default function Footer() {
             <li className="flex gap-3">
               <Phone size={16} className="mt-0.5 shrink-0 text-orange-500" />
               <span>
-                <a href={SITE.phoneHref} className="block transition-colors hover:text-white" data-testid="footer-phone">{SITE.phone}</a>
-                <a href={SITE.phone2Href} className="mt-1 block transition-colors hover:text-white" data-testid="footer-phone2">{SITE.phone2}</a>
+                <a href={SITE.phoneHref} className="flex min-h-11 items-center transition-colors hover:text-white" data-testid="footer-phone">{SITE.phone}</a>
+                <a href={SITE.phone2Href} className="flex min-h-11 items-center transition-colors hover:text-white" data-testid="footer-phone2">{SITE.phone2}</a>
               </span>
             </li>
             <li className="flex gap-3">
               <Mail size={16} className="mt-0.5 shrink-0 text-orange-500" />
               <span className="space-y-1">
-                <a href={`mailto:${SITE.email}`} className="block transition-colors hover:text-white" data-testid="footer-email-dispatch">{d.footer.dispatch} — {SITE.email}</a>
-                <a href={`mailto:${SITE.remittanceEmail}`} className="block transition-colors hover:text-white" data-testid="footer-email-accounts">{d.footer.accounts} — {SITE.remittanceEmail}</a>
-                <a href={`mailto:${SITE.accountsEmail}`} className="block transition-colors hover:text-white" data-testid="footer-email-etransfer">{d.footer.etransfer} — {SITE.accountsEmail}</a>
-                <a href={`mailto:${SITE.executiveEmail}`} className="block transition-colors hover:text-white" data-testid="footer-email-executive">{d.footer.executive} — {SITE.executiveEmail}</a>
+                <a href={`mailto:${SITE.email}`} className="flex min-h-11 items-center transition-colors hover:text-white" data-testid="footer-email-dispatch">{d.footer.dispatch} — {SITE.email}</a>
+                <a href={`mailto:${SITE.remittanceEmail}`} className="flex min-h-11 items-center transition-colors hover:text-white" data-testid="footer-email-accounts">{d.footer.accounts} — {SITE.remittanceEmail}</a>
+                <a href={`mailto:${SITE.accountsEmail}`} className="flex min-h-11 items-center transition-colors hover:text-white" data-testid="footer-email-etransfer">{d.footer.etransfer} — {SITE.accountsEmail}</a>
+                <a href={`mailto:${SITE.executiveEmail}`} className="flex min-h-11 items-center transition-colors hover:text-white" data-testid="footer-email-executive">{d.footer.executive} — {SITE.executiveEmail}</a>
               </span>
             </li>
           </ul>
