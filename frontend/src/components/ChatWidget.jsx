@@ -4,6 +4,8 @@ import { MessageCircle, X, Send, Loader2 } from "lucide-react";
 import { API, BACKEND_URL, SITE } from "@/data/site";
 import { getFaqReply } from "@/data/faqAssistant";
 import { useLang } from "@/i18n";
+import { isStandaloneDisplay } from "@/lib/pwa";
+import { loadDraft } from "@/lib/driverStore";
 
 const BACKEND_TIMEOUT_MS = 12000;
 
@@ -17,6 +19,7 @@ const cleanReply = (reply) =>
 export default function ChatWidget() {
   const { d, lang } = useLang();
   const t = d.chat;
+  const standaloneTabs = isStandaloneDisplay();
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState([]);
   const [text, setText] = useState("");
@@ -53,9 +56,16 @@ export default function ChatWidget() {
         return;
       }
 
+      const driverMode = isStandaloneDisplay();
+      let context = "";
+      if (driverMode) {
+        const strip = (value) => JSON.parse(JSON.stringify(value || {}, (key, item) => (key === "dataUrl" || key === "blob" || key === "pdfBlob" ? undefined : item)));
+        const [envelope, expense, photos] = await Promise.all([loadDraft("envelope"), loadDraft("expense"), loadDraft("photos")]);
+        context = JSON.stringify({ envelope: strip(envelope), expense: strip(expense), photos: strip(photos) }).slice(0, 5500);
+      }
       const { data } = await axios.post(
         `${API}/chat`,
-        { session_id: sessionRef.current, message: msg },
+        { session_id: sessionRef.current, message: msg, mode: driverMode ? "driver" : "site", lang, context },
         { timeout: BACKEND_TIMEOUT_MS },
       );
       const reply = cleanReply(data?.reply);
@@ -74,14 +84,14 @@ export default function ChatWidget() {
         onClick={() => setOpen((o) => !o)}
         data-testid="chat-open-btn"
         aria-label={t.open}
-        className="fixed bottom-20 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-orange-600 text-white shadow-[0_8px_30px_rgba(249,115,22,0.45)] transition-all hover:scale-105 hover:bg-orange-500 md:bottom-5"
+        className={`fixed right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-orange-600 text-white shadow-[0_8px_30px_rgba(249,115,22,0.45)] transition-all hover:scale-105 hover:bg-orange-500 md:bottom-5 ${standaloneTabs ? "bottom-24" : "bottom-20"}`}
       >
         {open ? <X size={22} /> : <MessageCircle size={22} />}
       </button>
 
       {open && (
         <div
-          className="fixed bottom-[148px] right-5 z-50 flex h-[min(540px,calc(100vh-180px))] w-[calc(100vw-40px)] max-w-sm flex-col overflow-hidden rounded-xl border border-slate-700 bg-[#0B132B] shadow-2xl md:bottom-[84px] md:h-[540px]"
+          className={`fixed right-5 z-50 flex h-[min(540px,calc(100vh-180px))] w-[calc(100vw-40px)] max-w-sm flex-col overflow-hidden rounded-xl border border-slate-700 bg-[#0B132B] shadow-2xl md:bottom-[84px] md:h-[540px] ${standaloneTabs ? "bottom-[168px]" : "bottom-[148px]"}`}
           data-testid="chat-panel"
         >
           <div className="flex items-center gap-3 border-b border-slate-800 bg-[#111827] px-4 py-3">

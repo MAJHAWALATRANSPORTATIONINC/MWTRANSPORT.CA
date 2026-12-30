@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import "@/App.css";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import axios from "axios";
@@ -25,12 +25,20 @@ import Terms from "@/pages/Terms";
 import Privacy from "@/pages/Privacy";
 import SafetyRules from "@/pages/SafetyRules";
 import Training from "@/pages/Training";
+import DriverVideos from "@/pages/DriverVideos";
+import DriverPhotos from "@/pages/DriverPhotos";
+import DriverEnvelope from "@/pages/DriverEnvelope";
+import DriverExpenses from "@/pages/DriverExpenses";
+import DriverApp from "@/pages/DriverApp";
 import RoleApply from "@/pages/RoleApply";
 import Login from "@/pages/Login";
 import Admin from "@/pages/Admin";
 import PayInvoice from "@/pages/PayInvoice";
 import PaymentResult from "@/pages/PaymentResult";
 import AuthCallback from "@/components/AuthCallback";
+import DriverInstallPrompt from "@/components/DriverInstallPrompt";
+import DriverAppTabs from "@/components/DriverAppTabs";
+import { isStandaloneDisplay } from "@/lib/pwa";
 
 const ScrollToTop = () => {
   const { pathname, hash } = useLocation();
@@ -69,6 +77,11 @@ const AppRoutes = () => {
       <Route path="/privacy" element={<Privacy />} />
       <Route path="/safety-rules" element={<SafetyRules />} />
       <Route path="/training" element={<Training />} />
+      <Route path="/driver/videos" element={<DriverVideos />} />
+      <Route path="/driver/photos" element={<DriverPhotos />} />
+      <Route path="/driver/envelope" element={<DriverEnvelope />} />
+      <Route path="/driver/expenses" element={<DriverExpenses />} />
+      <Route path="/driver-app" element={<DriverApp />} />
       <Route path="/careers/:role" element={<RoleApply />} />
       <Route path="/pay" element={<PayInvoice />} />
       <Route path="/payment/success" element={<PaymentResult />} />
@@ -80,6 +93,8 @@ const AppRoutes = () => {
 };
 
 function App() {
+  const [standalone] = useState(isStandaloneDisplay);
+
   useEffect(() => {
     const lenis = new Lenis({ duration: 1.1, smoothWheel: true });
     let frame;
@@ -100,15 +115,16 @@ function App() {
         <BrowserRouter>
           <ScrollToTop />
           <RouteSeo />
-          <div className="App mw-grain min-h-screen text-slate-200" data-testid="app-shell">
+          <div className={`App mw-grain min-h-screen text-slate-200 ${standalone ? "pb-28" : ""}`} data-testid="app-shell">
             <Header />
             <ShipperReach compact />
+            <DriverInstallPrompt />
             <main>
               <AppRoutes />
             </main>
             <Footer />
             <ChatWidget />
-            <MobileCTA />
+            {standalone ? <DriverAppTabs /> : <MobileCTA />}
             <Toaster theme="dark" position="top-center" richColors />
           </div>
         </BrowserRouter>
