@@ -33,6 +33,13 @@ export const isIosSafari = () => {
 export const isDriverAppPath = (pathname) =>
   pathname === DRIVER_TRAINING_PATH || pathname === DRIVER_APPLY_PATH;
 
+export const isDriverShellPath = (pathname) =>
+  pathname === "/driver" ||
+  pathname.startsWith("/driver/") ||
+  pathname === "/driver-app" ||
+  pathname === DRIVER_TRAINING_PATH ||
+  pathname === DRIVER_APPLY_PATH;
+
 export const registerServiceWorker = () => {
   if (typeof window === "undefined" || !("serviceWorker" in navigator)) return;
   const register = () => {
