@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Truck, Globe2, MapPinned, CalendarClock, Construction, Snowflake, Container, ShieldCheck, ArrowRight, CheckCircle2, Phone, Quote as QuoteIcon, Share2, Volume2, VolumeX } from "lucide-react";
 import Marquee from "@/components/Marquee";
+import { requestDriverInstall } from "@/lib/installFlow";
 import LogoWatermark from "@/components/LogoWatermark";
 import CoverageSection from "@/components/CoverageSection";
 import DualVideoShowcase from "@/components/DualVideoShowcase";
@@ -389,13 +390,14 @@ export default function Home() {
       <section className="border-b border-slate-800 bg-[#0B132B]" data-testid="driver-app-home-cta">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p className="font-condensed text-2xl font-extrabold uppercase tracking-wide text-white">{d.driverAppPage.homeCta}</p>
-          <Link
-            to="/driver-app"
+          <button
+            type="button"
+            onClick={() => requestDriverInstall()}
             data-testid="home-driver-app-link"
             className="font-condensed inline-flex min-h-12 items-center justify-center rounded-md bg-orange-600 px-6 py-3 text-sm font-bold uppercase tracking-wider text-white"
           >
             {d.nav.driverApp}
-          </Link>
+          </button>
         </div>
       </section>
 

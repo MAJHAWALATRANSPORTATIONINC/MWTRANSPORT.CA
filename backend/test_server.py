@@ -96,8 +96,8 @@ def test_chat_returns_reply(client: TestClient, mock_gemini: type[DummyAsyncClie
     assert call["url"] == "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
     assert call["headers"]["Authorization"] == "Bearer test-key-not-a-secret"
     assert call["json"]["model"] == "gemini-3.5-flash-lite"
-    assert call["json"]["max_tokens"] == 600
-    assert call["timeout"] == 30.0
+    assert call["json"]["max_tokens"] == 2048
+    assert call["timeout"] == 45.0
     messages = call["json"]["messages"]
     assert messages[0]["role"] == "system"
     assert "MW Assistant" in messages[0]["content"]
@@ -211,6 +211,22 @@ def test_system_prompt_keeps_bank_numbers_private() -> None:
     assert "transit number:" not in prompt
     assert "account number:" not in prompt
     assert "routing number:" not in prompt
+
+
+def test_visit_endpoint_and_cors_on_error(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    visit = client.post("/api/visit", json={"path": "/", "lang": "en"}, headers={"Origin": "https://mwtransport.ca"})
+    assert visit.status_code == 200
+    assert visit.json() == {"ok": True}
+    assert visit.headers.get("access-control-allow-origin") == "https://mwtransport.ca"
+
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    failed = client.post(
+        "/api/chat",
+        json={"session_id": "cors-1", "message": "Hello"},
+        headers={"Origin": "https://mwtransport.ca"},
+    )
+    assert failed.status_code == 502
+    assert failed.headers.get("access-control-allow-origin") == "https://mwtransport.ca"
 
 
 def test_chat_validation(client: TestClient) -> None:

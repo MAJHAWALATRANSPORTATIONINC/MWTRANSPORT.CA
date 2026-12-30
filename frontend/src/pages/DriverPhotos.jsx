@@ -92,16 +92,24 @@ export default function DriverPhotos() {
     setBusy(true);
     setError("");
     setMessage("");
+    let historyId = null;
     try {
       const { blob, nextSubject, nextName } = await makePdf();
+      historyId = newId();
+      await saveHistory({ id: historyId, type: "photos", subject: nextSubject, status: "saved", createdAt: new Date().toISOString(), filename: nextName, pdfBlob: blob, kind: "photos", searchText: `${draft.unit || ""} ${draft.trailer || ""}` });
+      setHistory(await listHistory());
       const body = [nextSubject, `Unit: ${draft.unit || ""}`, `Trailer: ${draft.trailer || ""}`, `Seal: ${draft.seal || ""}`, `When: ${takenAtLabel}`].join("\n");
-      await submitDriverPacket({ kind: "photos", subject: nextSubject, body, pdfBlob: blob, filename: nextName, photos: draft.photos });
-      await saveHistory({ id: newId(), type: "photos", subject: nextSubject, status: "sent", sentAt: new Date().toISOString(), filename: nextName, pdfBlob: blob });
+      const sendResult = await submitDriverPacket({ kind: "photos", subject: nextSubject, body, pdfBlob: blob, filename: nextName, photos: draft.photos });
+      await saveHistory({ id: historyId, type: "photos", subject: nextSubject, status: "sent", sentAt: new Date().toISOString(), filename: nextName, pdfBlob: blob, kind: "photos", body, photos: draft.photos, sendResult, searchText: `${draft.unit || ""} ${draft.trailer || ""}` });
       await clearDraft("photos");
       setDraft(emptyDraft());
       setHistory(await listHistory());
       setMessage(copy.sentDispatch);
-    } catch {
+    } catch (error) {
+      if (historyId) {
+        await saveHistory({ id: historyId, type: "photos", subject: subject || "Photos", status: "failed", createdAt: new Date().toISOString(), filename, pdfBlob, kind: "photos", sendResult: { ok: false, error: error?.message || "send-failed" } });
+        setHistory(await listHistory());
+      }
       setError(copy.sendFailedShare);
     } finally {
       setBusy(false);

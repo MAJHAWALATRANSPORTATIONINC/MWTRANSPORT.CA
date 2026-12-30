@@ -30,6 +30,8 @@ import DriverPhotos from "@/pages/DriverPhotos";
 import DriverEnvelope from "@/pages/DriverEnvelope";
 import DriverExpenses from "@/pages/DriverExpenses";
 import DriverApp from "@/pages/DriverApp";
+import DriverScan from "@/pages/DriverScan";
+import DriverHistoryPage from "@/pages/DriverHistoryPage";
 import RoleApply from "@/pages/RoleApply";
 import Login from "@/pages/Login";
 import Admin from "@/pages/Admin";
@@ -37,6 +39,7 @@ import PayInvoice from "@/pages/PayInvoice";
 import PaymentResult from "@/pages/PaymentResult";
 import AuthCallback from "@/components/AuthCallback";
 import DriverInstallPrompt from "@/components/DriverInstallPrompt";
+import DriverInstallHost from "@/components/DriverInstallHost";
 import DriverAppTabs from "@/components/DriverAppTabs";
 import { isStandaloneDisplay } from "@/lib/pwa";
 
@@ -81,6 +84,8 @@ const AppRoutes = () => {
       <Route path="/driver/photos" element={<DriverPhotos />} />
       <Route path="/driver/envelope" element={<DriverEnvelope />} />
       <Route path="/driver/expenses" element={<DriverExpenses />} />
+      <Route path="/driver/scan" element={<DriverScan />} />
+      <Route path="/driver/history" element={<DriverHistoryPage />} />
       <Route path="/driver-app" element={<DriverApp />} />
       <Route path="/careers/:role" element={<RoleApply />} />
       <Route path="/pay" element={<PayInvoice />} />
@@ -115,10 +120,11 @@ function App() {
         <BrowserRouter>
           <ScrollToTop />
           <RouteSeo />
-          <div className={`App mw-grain min-h-screen text-slate-200 ${standalone ? "pb-28" : ""}`} data-testid="app-shell">
+          <div className={`App mw-grain min-h-screen pb-36 text-slate-200 md:pb-8 ${standalone ? "pb-40" : ""}`} data-testid="app-shell">
             <Header />
             <ShipperReach compact />
             <DriverInstallPrompt />
+            <DriverInstallHost />
             <main>
               <AppRoutes />
             </main>

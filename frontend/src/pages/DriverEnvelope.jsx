@@ -132,8 +132,22 @@ export default function DriverEnvelope() {
     setBusy(true);
     setError("");
     setMessage("");
+    let historyId = null;
     try {
       const { blob, nextSubject, nextName } = await makePdf();
+      historyId = newId();
+      await saveHistory({
+        id: historyId,
+        type: "envelope",
+        subject: nextSubject,
+        status: "saved",
+        createdAt: new Date().toISOString(),
+        filename: nextName,
+        pdfBlob: blob,
+        kind: "envelope",
+        searchText: `${draft.truckNo || ""} ${(draft.loads || []).map((load) => `${load.tripNo || ""} ${load.bol || ""}`).join(" ")}`,
+      });
+      setHistory(await listHistory());
       const body = [
         nextSubject,
         `Terminal: ${draft.terminal || ""}`,
@@ -147,7 +161,7 @@ export default function DriverEnvelope() {
         `Loads: ${(draft.loads || []).length}`,
         `Fuel stops: ${(draft.fuels || []).length}`,
       ].join("\n");
-      await submitDriverPacket({
+      const sendResult = await submitDriverPacket({
         kind: "envelope",
         subject: nextSubject,
         body,
@@ -156,19 +170,38 @@ export default function DriverEnvelope() {
         photos: collectPhotos(draft),
       });
       await saveHistory({
-        id: newId(),
+        id: historyId,
         type: "envelope",
         subject: nextSubject,
         status: "sent",
         sentAt: new Date().toISOString(),
         filename: nextName,
         pdfBlob: blob,
+        kind: "envelope",
+        body,
+        photos: collectPhotos(draft),
+        sendResult,
+        searchText: `${draft.truckNo || ""} ${(draft.loads || []).map((load) => `${load.tripNo || ""} ${load.bol || ""}`).join(" ")}`,
       });
       await clearDraft("envelope");
       setDraft(emptyDraft());
       setHistory(await listHistory());
       setMessage(copy.sentDispatch);
-    } catch {
+    } catch (error) {
+      if (historyId) {
+        await saveHistory({
+          id: historyId,
+          type: "envelope",
+          subject: subject || "Trip envelope",
+          status: "failed",
+          createdAt: new Date().toISOString(),
+          filename: filename || "trip-envelope.pdf",
+          pdfBlob,
+          kind: "envelope",
+          sendResult: { ok: false, error: error?.message || "send-failed" },
+        });
+        setHistory(await listHistory());
+      }
       setError(copy.sendFailedShare);
     } finally {
       setBusy(false);

@@ -65,6 +65,22 @@ export const compressAndStamp = async (file, stampLines = []) => {
   };
 };
 
+export const compressImageFile = async (file) => {
+  if (!file || !String(file.type || "").startsWith("image/")) return file;
+  const img = await loadImage(file);
+  const scale = Math.min(1, MAX_EDGE / Math.max(img.width, img.height));
+  const width = Math.max(1, Math.round(img.width * scale));
+  const height = Math.max(1, Math.round(img.height * scale));
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+  const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", JPEG_QUALITY));
+  if (!blob) return file;
+  const name = (file.name || "photo").replace(/\.[^.]+$/, "") + ".jpg";
+  return new File([blob], name, { type: "image/jpeg" });
+};
+
 export const readLocation = () =>
   new Promise((resolve) => {
     if (!navigator.geolocation) {
