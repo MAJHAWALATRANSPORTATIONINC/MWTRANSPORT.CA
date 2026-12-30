@@ -50,6 +50,16 @@ export default function DriverConditions() {
           <p className="font-condensed text-xl font-bold uppercase text-white">{result.banner}</p>
           <p className="text-xs text-slate-500">{copy.updated} {result.updated}</p>
           <ul className="mt-2 list-disc pl-5 text-sm text-slate-300">{(result.reasons || []).map((reason) => <li key={reason}>{reason}</li>)}</ul>
+          {(result.road_events || []).length ? (
+            <ul className="mt-3 space-y-2" data-testid="conditions-road-events">
+              {result.road_events.map((event, index) => (
+                <li key={`${event.source}-${index}`} className="text-sm text-slate-200">
+                  <span className="font-semibold text-orange-300">{event.source}</span>
+                  {event.closure ? " · closure" : ""} · {event.description}
+                </li>
+              ))}
+            </ul>
+          ) : null}
           <p className="mt-2 text-xs text-slate-400">
             {(result.sources || []).map((source) => (
               <a key={source.name} href={source.url} className="mr-2 text-orange-400" target="_blank" rel="noreferrer">{source.name}</a>

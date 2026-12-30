@@ -73,4 +73,4 @@ If `id` matches an existing load, the payload and driver assignment are updated.
 
 `driver_email` is optional. When it is present, it must belong to an approved driver account. The driver app shows the load without the `rate` field.
 
-The owner dispatch page is `/dispatch` and uses `DISPATCH_ADMIN_PIN`, not this API key.
+The owner dispatch page is `/dispatch`. It accepts `DISPATCH_ADMIN_PIN_SHA256` with `DISPATCH_ADMIN_PIN_SALT`, and falls back to `DISPATCH_ADMIN_PIN` when the hash is not set. The PIN is not this API key.

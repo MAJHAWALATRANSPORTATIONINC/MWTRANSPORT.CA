@@ -74,13 +74,51 @@ def current_driver(authorization: str | None) -> dict[str, Any]:
     return driver
 
 
-def require_admin(request: Request) -> None:
+def _client_ip(request: Request) -> str:
+    forwarded = request.headers.get("x-forwarded-for", "")
+    if forwarded:
+        first = forwarded.split(",")[0].strip()
+        if first:
+            return first
+    if request.client and request.client.host:
+        return request.client.host
+    return "unknown"
+
+
+def _pin_matches(given: str) -> bool:
+    expected_hash = os.environ.get("DISPATCH_ADMIN_PIN_SHA256", "").strip().lower()
+    salt = os.environ.get("DISPATCH_ADMIN_PIN_SALT", "").strip()
+    if expected_hash:
+        digest = hashlib.sha256(f"{salt}:{given}".encode()).hexdigest()
+        return hmac.compare_digest(digest, expected_hash)
     pin = os.environ.get("DISPATCH_ADMIN_PIN", "").strip()
     if not pin:
+        return False
+    return hmac.compare_digest(hashlib.sha256(given.encode()).digest(), hashlib.sha256(pin.encode()).digest())
+
+
+def _pin_configured() -> bool:
+    return bool(os.environ.get("DISPATCH_ADMIN_PIN_SHA256", "").strip() or os.environ.get("DISPATCH_ADMIN_PIN", "").strip())
+
+
+_pin_failures: dict[str, list[float]] = {}
+
+
+def _limit_pin_failures(ip: str) -> None:
+    now = time.time()
+    hits = [stamp for stamp in _pin_failures.get(ip, []) if now - stamp < 900]
+    if len(hits) >= 5:
+        raise HTTPException(status_code=429, detail="Too many PIN attempts")
+    hits.append(now)
+    _pin_failures[ip] = hits
+
+
+def require_admin(request: Request) -> None:
+    if not _pin_configured():
         raise HTTPException(status_code=503, detail="Dispatch is not configured")
     given = request.headers.get("x-dispatch-pin", "")
-    if not hmac.compare_digest(hashlib.sha256(given.encode()).digest(), hashlib.sha256(pin.encode()).digest()):
-        _rate(f"pin:{request.client.host if request.client else 'unknown'}", limit=12)
+    if not _pin_matches(given):
+        _limit_pin_failures(_client_ip(request))
         raise HTTPException(status_code=401, detail="Owner PIN required")
 
 
@@ -188,6 +226,24 @@ def forgot_password() -> dict[str, str]:
 @router.get("/api/driver/vapid-public-key")
 def vapid_public_key() -> dict[str, str]:
     return {"key": os.environ.get("VAPID_PUBLIC_KEY", "").strip()}
+
+
+class DeleteAccountBody(BaseModel):
+    email: str
+    password: str
+
+
+@router.post("/api/driver/delete-account")
+def delete_account(payload: DeleteAccountBody, request: Request) -> dict[str, Any]:
+    _rate(_client_ip(request))
+    driver = store.fetchone("SELECT * FROM drivers WHERE email = ?", (payload.email.strip().lower(),))
+    if not driver or not bcrypt.checkpw(payload.password.encode(), driver["password_hash"].encode()):
+        raise HTTPException(status_code=401, detail="Email or password is incorrect")
+    store.execute("DELETE FROM push_subs WHERE driver_id = ?", (driver["id"],))
+    store.execute("UPDATE submissions SET driver_id = NULL WHERE driver_id = ?", (driver["id"],))
+    store.execute("UPDATE loads SET driver_id = NULL WHERE driver_id = ?", (driver["id"],))
+    store.execute("DELETE FROM drivers WHERE id = ?", (driver["id"],))
+    return {"ok": True}
 
 
 @router.get("/api/driver/me")
@@ -586,7 +642,7 @@ def _geocode(query: str) -> tuple[float, float] | None:
         return None
 
 
-def _sample_route(points: list[tuple[float, float]]) -> list[tuple[float, float]]:
+def _route_line(points: list[tuple[float, float]]) -> list[tuple[float, float]]:
     if len(points) < 2:
         return points
     coords = ";".join(f"{lon},{lat}" for lat, lon in points)
@@ -597,9 +653,15 @@ def _sample_route(points: list[tuple[float, float]]) -> list[tuple[float, float]
             timeout=20.0,
         )
         geometry = response.json()["routes"][0]["geometry"]["coordinates"]
-        line = [(lat, lon) for lon, lat in geometry]
+        return [(lat, lon) for lon, lat in geometry]
     except Exception:
-        line = points
+        return points
+
+
+def _sample_route(points: list[tuple[float, float]]) -> list[tuple[float, float]]:
+    line = _route_line(points)
+    if len(line) < 2:
+        return line
     sampled = [line[0]]
     for point in line[1:]:
         prev = sampled[-1]
@@ -632,6 +694,7 @@ async def route_conditions(payload: dict[str, Any], request: Request) -> dict[st
     reasons = []
     level = "green"
     segments = []
+    route_line = _route_line(points) if points else []
     sampled = _sample_route(points) if points else []
     for index, (lat, lon) in enumerate(sampled):
         segment = {"lat": lat, "lon": lon, "notes": []}
@@ -701,33 +764,70 @@ async def route_conditions(payload: dict[str, Any], request: Request) -> dict[st
         segments.append(segment)
         reasons.extend(segment["notes"])
 
-    for name, url, link in (
-        ("Ontario 511", "https://511on.ca/api/v2/get/event?format=json", "https://511on.ca/"),
-        ("Alberta 511", "https://511.alberta.ca/api/v2/get/event?format=json", "https://511.alberta.ca/"),
-    ):
+    road_events = []
+    route_regions = route_line or sampled or points
+    wants_on = any(41.6 <= lat <= 57.0 and -95.2 <= lon <= -74.3 for lat, lon in route_regions)
+    wants_ab = any(48.9 <= lat <= 60.1 and -120.1 <= lon <= -109.9 for lat, lon in route_regions)
+    feeds = []
+    if wants_on or not route_regions:
+        feeds.append((
+            "Ontario 511",
+            "https://511on.ca/",
+            "https://services6.arcgis.com/Yx1h0qHJ9wIpQWuU/arcgis/rest/services/Ontario_511_Events_Public/FeatureServer/0/query",
+        ))
+    if wants_ab or not route_regions:
+        feeds.append((
+            "Alberta 511",
+            "https://511.alberta.ca/",
+            "https://services.arcgis.com/wjcPoefzjpzCgffS/ArcGIS/rest/services/Alberta511/FeatureServer/1/query",
+        ))
+    for name, link, url in feeds:
         try:
-            response = httpx.get(url, timeout=12.0)
-            if response.status_code >= 400 or "Invalid Key" in response.text:
-                reasons.append(f"{name} unavailable right now")
-                continue
-            events = response.json()
-            if not isinstance(events, list):
+            response = httpx.get(
+                url,
+                params={
+                    "where": "1=1",
+                    "outFields": "*",
+                    "returnGeometry": "true",
+                    "outSR": "4326",
+                    "f": "json",
+                    "resultRecordCount": "1000",
+                },
+                headers={"User-Agent": "MWTransport/1.0 (dispatch@mwtransport.ca)"},
+                timeout=20.0,
+            )
+            payload_json = response.json()
+            features = payload_json.get("features")
+            if response.status_code >= 400 or not isinstance(features, list):
                 reasons.append(f"{name} unavailable right now")
                 continue
             sources.append({"name": name, "url": link})
-            for event in events:
-                if not isinstance(event, dict):
-                    continue
-                elat = event.get("Latitude") or event.get("latitude")
-                elon = event.get("Longitude") or event.get("longitude")
+            for feature in features:
+                attrs = feature.get("attributes") or {}
+                geom = feature.get("geometry") or {}
+                elat = geom.get("y")
+                elon = geom.get("x")
                 if elat is None or elon is None:
                     continue
-                near = any(_km(float(elat), float(elon), lat, lon) <= 5 for lat, lon in sampled)
-                if not near:
+                if route_regions and not any(_km(float(elat), float(elon), lat, lon) <= 15 for lat, lon in route_regions):
                     continue
-                title = event.get("Description") or event.get("RoadwayName") or event.get("headline") or "Road event"
+                event_type = str(attrs.get("EventType") or "event")
+                title = str(attrs.get("Description") or attrs.get("RoadwayName") or "Road event").strip()
+                closure = str(attrs.get("IsFullClosure") or "").lower() in {"true", "yes", "1"} or event_type == "closures"
+                road_events.append({
+                    "source": name,
+                    "type": event_type,
+                    "road": attrs.get("RoadwayName") or "",
+                    "description": title,
+                    "closure": closure,
+                    "lat": float(elat),
+                    "lon": float(elon),
+                })
                 reasons.append(f"{name}: {title}")
-                level = "amber" if level == "green" else level
+                if closure or event_type == "accidentsAndIncidents":
+                    level = "red" if closure else ("amber" if level == "green" else level)
+                elif level == "green":
+                    level = "amber"
         except Exception:
             reasons.append(f"{name} unavailable right now")
 
@@ -737,7 +837,8 @@ async def route_conditions(payload: dict[str, Any], request: Request) -> dict[st
     result = {
         "level": level,
         "banner": banner,
-        "reasons": reasons[:12] or ["No major issues reported by the sources that responded."],
+        "reasons": reasons[:24] or ["No major issues reported by the sources that responded."],
+        "road_events": road_events[:40],
         "segments": segments,
         "sources": list({item["name"]: item for item in sources}.values()),
         "updated": _now(),

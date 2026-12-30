@@ -125,6 +125,13 @@ export default function DriverTrips() {
           <p className="font-condensed text-xl font-bold uppercase text-white">{conditions.banner}</p>
           <p className="text-xs text-slate-500">{copy.updated} {conditions.updated}</p>
           <ul className="mt-2 list-disc pl-5 text-sm text-slate-300">{(conditions.reasons || []).map((reason) => <li key={reason}>{reason}</li>)}</ul>
+          {(conditions.road_events || []).length ? (
+            <ul className="mt-3 space-y-2" data-testid="trip-road-events">
+              {conditions.road_events.map((event, index) => (
+                <li key={`${event.source}-${index}`} className="text-sm text-slate-200">{event.source}{event.closure ? " · closure" : ""} · {event.description}</li>
+              ))}
+            </ul>
+          ) : null}
           <p className="mt-2 text-xs text-slate-500">{(conditions.sources || []).map((source) => source.name).join(" · ")}</p>
         </section>
       ) : null}
