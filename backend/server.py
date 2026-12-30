@@ -87,6 +87,8 @@ _sessions: OrderedDict[str, list[dict[str, str]]] = OrderedDict()
 _rate_buckets: dict[str, deque[float]] = defaultdict(deque)
 _driver_rate_buckets: dict[str, deque[float]] = defaultdict(deque)
 _driver_media: dict[str, dict[str, Any]] = {}
+_career_files: dict[str, dict[str, Any]] = {}
+_career_rate_buckets: dict[str, deque[float]] = defaultdict(deque)
 _state_lock = Lock()
 
 DRIVER_RATE_LIMIT = 8
@@ -95,6 +97,23 @@ DRIVER_MAX_BYTES = 15 * 1024 * 1024
 DRIVER_MEDIA_TTL_SECONDS = 7 * 24 * 60 * 60
 ALLOWED_PDF = {"application/pdf"}
 ALLOWED_PHOTO = {"image/jpeg", "image/png", "image/webp", "image/jpg"}
+CAREER_RATE_LIMIT = 8
+CAREER_RATE_WINDOW_SECONDS = 600
+CAREER_MAX_FILE_BYTES = 10 * 1024 * 1024
+CAREER_FILE_TTL_SECONDS = 6 * 60 * 60
+CAREER_ROLES = {"driver", "dispatcher", "mechanic", "shunter"}
+CAREER_FILE_KINDS = {"resume", "jobletter", "license", "abstract", "police"}
+CAREER_EXTENSIONS = {".pdf", ".jpg", ".jpeg", ".png", ".webp", ".doc", ".docx"}
+CAREER_CONTENT_TYPES = {
+    "application/pdf",
+    "image/jpeg",
+    "image/jpg",
+    "image/png",
+    "image/webp",
+    "application/msword",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "application/octet-stream",
+}
 
 DRIVER_CHAT_SYSTEM = """You are helping an MW Transport driver inside the MW Drivers phone app.
 Guide the driver step by step through the trip envelope, expenses and photos.
@@ -112,6 +131,8 @@ def reset_runtime_state() -> None:
         _rate_buckets.clear()
         _driver_rate_buckets.clear()
         _driver_media.clear()
+        _career_files.clear()
+        _career_rate_buckets.clear()
 
 
 def _allowed_origins() -> list[str]:
@@ -350,15 +371,18 @@ def _twilio_ready() -> bool:
     )
 
 
-def _send_owner_whatsapp(subject: str, body: str, media_url: str) -> None:
+def _send_owner_whatsapp(subject: str, body: str, media_url: str | None = None) -> None:
     sid = os.environ.get("TWILIO_ACCOUNT_SID", "").strip()
     token = os.environ.get("TWILIO_AUTH_TOKEN", "").strip()
     from_number = os.environ.get("TWILIO_WHATSAPP_FROM", "").strip()
     to_number = os.environ.get("OWNER_WHATSAPP_TO", "").strip()
     text = f"{subject}\n\n{body}"
+    payload = {"From": from_number, "To": to_number, "Body": text}
+    if media_url:
+        payload["MediaUrl"] = media_url
     response = httpx.post(
         f"https://api.twilio.com/2010-04-01/Accounts/{sid}/Messages.json",
-        data={"From": from_number, "To": to_number, "Body": text, "MediaUrl": media_url},
+        data=payload,
         auth=(sid, token),
         timeout=30.0,
     )
@@ -454,6 +478,186 @@ async def driver_submit(
         raise HTTPException(status_code=502, detail="Could not send to dispatch")
 
     return {"ok": True, "delivered": True, "email": email_ok, "whatsapp": whatsapp_ok}
+
+
+def _allow_career_request(ip: str) -> bool:
+    now = time.monotonic()
+    with _state_lock:
+        bucket = _career_rate_buckets[ip]
+        cutoff = now - CAREER_RATE_WINDOW_SECONDS
+        while bucket and bucket[0] <= cutoff:
+            bucket.popleft()
+        if len(bucket) >= CAREER_RATE_LIMIT:
+            return False
+        bucket.append(now)
+        return True
+
+
+def _purge_career_files() -> None:
+    now = time.time()
+    expired = [file_id for file_id, item in _career_files.items() if item["expires_at"] <= now]
+    for file_id in expired:
+        _career_files.pop(file_id, None)
+
+
+def _career_extension(filename: str) -> str:
+    name = (filename or "").strip().lower()
+    if "." not in name:
+        return ""
+    return "." + name.rsplit(".", 1)[-1]
+
+
+def _send_email_with_attachments(subject: str, body: str, attachments: list[tuple[str, str, bytes]]) -> None:
+    host = os.environ.get("SMTP_HOST", "smtp.gmail.com").strip() or "smtp.gmail.com"
+    port = int(os.environ.get("SMTP_PORT", "587") or "587")
+    user = os.environ.get("SMTP_USER", "").strip()
+    password = os.environ.get("SMTP_PASS", "").strip()
+    mail_to = os.environ.get("MAIL_TO", "dispatch@mwtransport.ca").strip() or "dispatch@mwtransport.ca"
+    message = EmailMessage()
+    message["Subject"] = subject
+    message["From"] = user
+    message["To"] = mail_to
+    message.set_content(body)
+    for name, content_type, data in attachments:
+        maintype, _, subtype = (content_type or "application/octet-stream").partition("/")
+        message.add_attachment(
+            data,
+            maintype=maintype or "application",
+            subtype=subtype or "octet-stream",
+            filename=name,
+        )
+    with smtplib.SMTP(host, port, timeout=30) as smtp:
+        if os.environ.get("SMTP_STARTTLS", "1").strip() != "0":
+            smtp.starttls()
+        try:
+            smtp.login(user, password)
+        except smtplib.SMTPNotSupportedError:
+            if os.environ.get("SMTP_STARTTLS", "1").strip() != "0":
+                raise
+        smtp.send_message(message)
+
+
+class CareerApplication(BaseModel):
+    role: str = Field(..., min_length=1, max_length=40)
+    name: str = Field(..., min_length=1, max_length=200)
+    phone: str = Field(..., min_length=1, max_length=80)
+    email: str = Field(..., min_length=3, max_length=200)
+    city: str = Field(default="", max_length=200)
+    answers: dict[str, Any] = Field(default_factory=dict)
+    quiz_score: int | None = None
+    quiz_total: int | None = None
+    files: dict[str, str] = Field(default_factory=dict)
+    agreement: bool
+    agreement_at: str = Field(..., min_length=1, max_length=80)
+
+    @field_validator("role", "name", "phone", "email", "city", "agreement_at")
+    @classmethod
+    def strip_text(cls, value: str) -> str:
+        return value.strip()
+
+
+@app.post("/api/careers/upload")
+async def careers_upload(request: Request, file: UploadFile = File(...)) -> dict[str, str]:
+    ip = _client_ip(request)
+    if not _allow_career_request(ip):
+        raise HTTPException(status_code=429, detail="Too many requests")
+
+    filename = (file.filename or "upload").strip() or "upload"
+    extension = _career_extension(filename)
+    content_type = (file.content_type or "application/octet-stream").lower()
+    if extension not in CAREER_EXTENSIONS or content_type not in CAREER_CONTENT_TYPES:
+        raise HTTPException(status_code=422, detail="File type is not allowed")
+
+    data = await file.read()
+    if not data:
+        raise HTTPException(status_code=422, detail="File is empty")
+    if len(data) > CAREER_MAX_FILE_BYTES:
+        raise HTTPException(status_code=413, detail="File is larger than 10 MB")
+
+    file_id = secrets.token_urlsafe(18)
+    with _state_lock:
+        _purge_career_files()
+        _career_files[file_id] = {
+            "filename": filename,
+            "content_type": content_type,
+            "bytes": data,
+            "expires_at": time.time() + CAREER_FILE_TTL_SECONDS,
+        }
+    return {"file_id": file_id, "filename": filename}
+
+
+@app.post("/api/careers")
+async def careers_submit(payload: CareerApplication, request: Request) -> dict[str, Any]:
+    ip = _client_ip(request)
+    if not _allow_career_request(ip):
+        raise HTTPException(status_code=429, detail="Too many requests")
+
+    role = payload.role.lower()
+    if role not in CAREER_ROLES:
+        raise HTTPException(status_code=422, detail="Invalid role")
+    if payload.agreement is not True:
+        raise HTTPException(status_code=422, detail="Terms agreement is required")
+
+    attachments: list[tuple[str, str, bytes]] = []
+    with _state_lock:
+        _purge_career_files()
+        for kind, file_id in payload.files.items():
+            if kind not in CAREER_FILE_KINDS:
+                raise HTTPException(status_code=422, detail="Unknown file field")
+            stored = _career_files.get(str(file_id))
+            if not stored:
+                raise HTTPException(status_code=422, detail="Uploaded file was not found")
+            attachments.append((f"{kind}-{stored['filename']}", stored["content_type"], stored["bytes"]))
+
+    ref = f"MW-{secrets.token_hex(4).upper()}"
+    lines = [
+        f"Reference: {ref}",
+        f"Role: {role}",
+        f"Name: {payload.name}",
+        f"Phone: {payload.phone}",
+        f"Email: {payload.email}",
+        f"City: {payload.city or '—'}",
+        f"Terms agreement: {payload.agreement}",
+        f"Agreement time: {payload.agreement_at}",
+    ]
+    if role == "driver":
+        lines.append(f"Knowledge test: {payload.quiz_score}/{payload.quiz_total}")
+    lines.append("")
+    lines.append("Answers:")
+    for question, answer in payload.answers.items():
+        lines.append(f"- {question}: {answer}")
+    if attachments:
+        lines.append("")
+        lines.append("Attached files:")
+        for name, _, _ in attachments:
+            lines.append(f"- {name}")
+    body = "\n".join(lines)
+    subject = f"Job application - {role} - {payload.name} - {ref}"
+
+    if not _smtp_ready():
+        logger.warning("Career application email skipped: SMTP_USER or SMTP_PASS is not configured")
+        raise HTTPException(status_code=503, detail="Application delivery is not configured")
+
+    try:
+        _send_email_with_attachments(subject, body, attachments)
+    except Exception:
+        logger.exception("Career application email send failed")
+        raise HTTPException(status_code=502, detail="Could not send application") from None
+
+    if _twilio_ready():
+        try:
+            notice = f"{payload.name}\nRole: {role}\nPhone: {payload.phone}\nRef: {ref}"
+            _send_owner_whatsapp(subject, notice)
+        except Exception:
+            logger.exception("Career application WhatsApp send failed")
+    else:
+        logger.warning("Career application WhatsApp skipped: Twilio WhatsApp settings are not configured")
+
+    return {
+        "id": ref,
+        "quiz_score": payload.quiz_score if role == "driver" else None,
+        "quiz_total": payload.quiz_total if role == "driver" else None,
+    }
 
 
 if __name__ == "__main__":

@@ -866,7 +866,7 @@ export const fr = {
     },
     submit: "Soumettre la candidature",
     submitting: "Envoi…",
-    error: "Une erreur s'est produite. Veuillez réessayer ou écrire à careers@mwtransport.ca.",
+    error: "Envoi impossible. Veuillez écrire à dispatch@mwtransport.ca ou appeler le (269) 325-1241.",
     agreementBefore: "J'ai lu et j'accepte les ",
     agreementTerms: "Conditions générales",
     agreementMiddle: " et la ",
