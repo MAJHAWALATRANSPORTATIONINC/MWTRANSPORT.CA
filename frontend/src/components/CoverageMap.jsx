@@ -1,4 +1,5 @@
-import { MapContainer, TileLayer, CircleMarker, Polyline, Tooltip } from "react-leaflet";
+import { useEffect } from "react";
+import { MapContainer, TileLayer, CircleMarker, Polyline, Tooltip, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import { useLang } from "@/i18n";
 import usePrefersReducedMotion from "@/hooks/usePrefersReducedMotion";
@@ -53,11 +54,39 @@ const CORRIDORS = [
   [[45.5019, -73.5674], [42.3314, -83.0458]],
 ];
 
+function MapRouteMotion({ enabled }) {
+  const map = useMap();
+
+  useEffect(() => {
+    const apply = () => {
+      const root = map.getContainer();
+      root.querySelectorAll("path.mw-lane-flow, path.mw-hub-pulse").forEach((path) => {
+        path.classList.remove("mw-lane-flow", "mw-hub-pulse");
+      });
+      if (!enabled) return;
+      root.querySelectorAll(".leaflet-overlay-pane path").forEach((path) => {
+        const stroke = (path.getAttribute("stroke") || "").toUpperCase();
+        const weight = Number(path.getAttribute("stroke-width") || 0);
+        if (stroke === "#EA580C" && weight >= 3) path.classList.add("mw-lane-flow");
+        if (stroke === "#64748B") path.classList.add("mw-lane-flow");
+        if (stroke === "#F8FAFC") path.classList.add("mw-hub-pulse");
+      });
+    };
+    apply();
+    const timers = [80, 250, 600].map((ms) => window.setTimeout(apply, ms));
+    map.on("zoomend moveend layeradd", apply);
+    return () => {
+      timers.forEach((timer) => window.clearTimeout(timer));
+      map.off("zoomend moveend layeradd", apply);
+    };
+  }, [enabled, map]);
+
+  return null;
+}
+
 export default function CoverageMap() {
   const { d } = useLang();
   const reduced = usePrefersReducedMotion();
-  const laneClass = reduced ? "" : "mw-lane-flow";
-  const hubClass = reduced ? "" : "mw-hub-pulse";
   return (
     <div className="mw-dark-tiles overflow-hidden rounded-lg border border-slate-800 shadow-2xl" data-testid="coverage-map">
       <MapContainer
@@ -70,11 +99,12 @@ export default function CoverageMap() {
           url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         />
+        <MapRouteMotion enabled={!reduced} />
         {CORRIDORS.map((line, i) => (
-          <Polyline key={`c-${i}`} positions={line} pathOptions={{ color: "#64748B", weight: 2, dashArray: "6 8", opacity: 0.7, className: laneClass }} />
+          <Polyline key={`c-${i}`} positions={line} pathOptions={{ color: "#64748B", weight: 2, dashArray: "6 8", opacity: 0.7 }} />
         ))}
         {LANES.map((line, i) => (
-          <Polyline key={`l-${i}`} positions={line} pathOptions={{ color: "#EA580C", weight: 3.5, opacity: 0.95, className: laneClass }} />
+          <Polyline key={`l-${i}`} positions={line} pathOptions={{ color: "#EA580C", weight: 3.5, opacity: 0.95 }} />
         ))}
         {CITIES.map((city) => (
           <CircleMarker
@@ -86,7 +116,6 @@ export default function CoverageMap() {
               weight: city.hub ? 2.5 : 1.5,
               fillColor: city.hub ? "#EA580C" : "#0B132B",
               fillOpacity: 1,
-              className: city.hub ? hubClass : "",
             }}
           >
             <Tooltip permanent={city.hub} direction="top" offset={[0, -10]} className="mw-map-tip">

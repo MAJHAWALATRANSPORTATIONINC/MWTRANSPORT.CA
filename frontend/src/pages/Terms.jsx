@@ -42,17 +42,28 @@ export default function Terms() {
 
   useEffect(() => {
     const ids = p.sections.map((s, i) => s.id || `term-${i + 1}`);
-    const nodes = ids.map((id) => document.getElementById(id)).filter(Boolean);
-    if (!nodes.length) return undefined;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible?.target?.id) setActiveId(visible.target.id);
-      },
-      { rootMargin: "-25% 0px -55% 0px", threshold: [0.2, 0.6] },
-    );
-    nodes.forEach((node) => observer.observe(node));
-    return () => observer.disconnect();
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const header = document.querySelector('[data-testid="site-header"]');
+      const mark = (header?.getBoundingClientRect().height || 120) + 28;
+      let current = ids[0] || "";
+      ids.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= mark) current = id;
+      });
+      setActiveId(current);
+    };
+    const onScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, [p.sections]);
 
   return (

@@ -28,7 +28,7 @@ export default function ReadingProgress() {
 
   return (
     <div
-      className="pointer-events-none sticky top-[4.5rem] z-20 h-1 bg-slate-800/80"
+      className="pointer-events-none fixed left-0 right-0 top-[4.25rem] z-40 h-1 bg-slate-800/80 md:top-[7.25rem]"
       data-testid="reading-progress"
       role="progressbar"
       aria-label={d.motion.readingProgress}
