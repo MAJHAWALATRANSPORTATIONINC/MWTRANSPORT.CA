@@ -68,8 +68,14 @@ export default function DriverEnvelope() {
   const [subject, setSubject] = useState("");
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
     loadDraft("envelope").then((saved) => {
-      if (saved) setDraft({ ...emptyDraft(), ...saved });
+      const next = saved ? { ...emptyDraft(), ...saved } : emptyDraft();
+      if (params.get("trip") || params.get("truck")) {
+        next.truckNo = params.get("truck") || next.truckNo;
+        next.loads = [{ ...(next.loads?.[0] || emptyLoad()), tripNo: params.get("trip") || "", fromCity: params.get("from") || "", toCity: params.get("to") || "", trailer: params.get("trailer") || "" }];
+      }
+      setDraft(next);
     });
     listHistory().then(setHistory);
   }, []);

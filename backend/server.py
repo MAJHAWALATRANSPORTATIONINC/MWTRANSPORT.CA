@@ -15,7 +15,7 @@ from typing import Any
 
 import base64
 import httpx
-from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi import FastAPI, File, Form, Header, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, Field, field_validator
@@ -512,6 +512,10 @@ async def driver_submit(
     body: str = Form(...),
     pdf: UploadFile = File(...),
     photos: list[UploadFile] | None = File(default=None),
+    guest_name: str = Form(default=""),
+    unit: str = Form(default=""),
+    device_id: str = Form(default=""),
+    authorization: str | None = Header(default=None),
 ) -> dict[str, Any]:
     ip = _client_ip(request)
     if not _allow_driver_submit(ip):
@@ -584,7 +588,38 @@ async def driver_submit(
             raise HTTPException(status_code=503, detail="Dispatch delivery is not configured")
         raise HTTPException(status_code=502, detail="Could not send to dispatch")
 
-    return {"ok": True, "delivered": True, "email": email_ok, "whatsapp": whatsapp_ok}
+    driver_id = None
+    if authorization:
+        try:
+            from dispatch_routes import current_driver
+
+            driver_id = current_driver(authorization)["id"]
+        except HTTPException:
+            driver_id = None
+    # Older installs and the sister site may still send without guest fields.
+    # New MW Drivers sends either a signed-in account or guest name, unit, and device id.
+    if not driver_id and (guest_name.strip() or unit.strip() or device_id.strip()) and not (guest_name.strip() and unit.strip() and device_id.strip()):
+        raise HTTPException(status_code=422, detail="Guest sends need name, unit, and device id")
+    result = {"ok": True, "delivered": True, "email": email_ok, "whatsapp": whatsapp_ok}
+    try:
+        from dispatch_routes import record_submission
+
+        record_submission(
+            driver_id=driver_id,
+            guest_name=guest_name.strip(),
+            unit=unit.strip(),
+            device_id="" if driver_id else device_id.strip(),
+            kind=kind_clean,
+            subject=subject_clean,
+            body=body_clean,
+            filename=pdf.filename or "driver.pdf",
+            mime="application/pdf",
+            file_bytes=pdf_bytes,
+            send_result=result,
+        )
+    except Exception:
+        logger.exception("Could not store driver submission")
+    return result
 
 
 def _allow_career_request(ip: str) -> bool:
@@ -768,6 +803,13 @@ async def careers_submit(payload: CareerApplication, request: Request) -> dict[s
         "quiz_score": payload.quiz_score if role == "driver" else None,
         "quiz_total": payload.quiz_total if role == "driver" else None,
     }
+
+
+from dispatch_routes import router as dispatch_router
+from dispatch_store import init_store
+
+init_store()
+app.include_router(dispatch_router)
 
 
 if __name__ == "__main__":

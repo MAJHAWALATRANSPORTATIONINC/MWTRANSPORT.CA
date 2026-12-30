@@ -61,12 +61,15 @@ export default function DriverAppTabs() {
           <Fuel size={15} /> <span className="truncate">{copy.tabExpenses}</span>
         </NavLink>
       </div>
-      <div className="grid grid-cols-2 border-t border-slate-800">
+      <div className="grid grid-cols-3 border-t border-slate-800">
         <NavLink to="/driver/scan" data-testid="driver-tab-scan" className={tabClass}>
           <ScanLine size={15} /> <span className="truncate">{copy.tabScan}</span>
         </NavLink>
         <NavLink to="/driver/history" data-testid="driver-tab-history" className={tabClass}>
           <History size={15} /> <span className="truncate">{copy.tabHistory}</span>
+        </NavLink>
+        <NavLink to="/driver/trips" data-testid="driver-tab-trips" className={tabClass}>
+          <ClipboardList size={15} /> <span className="truncate">{copy.tabTrips}</span>
         </NavLink>
       </div>
       <NavLink

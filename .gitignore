@@ -6,5 +6,7 @@ frontend/build/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+*.sqlite
+backend/dispatch.sqlite
 .venv/
 venv/
