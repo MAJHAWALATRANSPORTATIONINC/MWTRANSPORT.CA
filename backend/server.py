@@ -334,7 +334,9 @@ async def visit(request: Request) -> dict[str, bool]:
 @app.get("/healthz")
 @app.get("/api/health")
 def health() -> dict[str, str]:
-    return {"status": "ok"}
+    from dispatch_store import store_kind
+
+    return {"status": "ok", "store": store_kind()}
 
 
 @app.post("/api/chat", response_model=ChatResponse)

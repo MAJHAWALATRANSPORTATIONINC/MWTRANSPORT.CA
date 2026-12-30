@@ -19,6 +19,8 @@ def setup_function() -> None:
         os.remove(os.environ["DISPATCH_DB_PATH"])
     store._sqlite = None
     store.init_store()
+    import dispatch_routes
+    dispatch_routes._pin_failures.clear()
 
 
 def test_register_approve_login_and_guest_claim() -> None:
@@ -80,3 +82,33 @@ def test_ingest_requires_api_key_and_hides_rate_from_driver() -> None:
         json={"stop_index": 0, "status": "arrived"},
     )
     assert status.status_code == 200
+
+
+def test_hashed_pin_and_pin_rate_limit(monkeypatch) -> None:
+    salt = "test-salt"
+    pin = "42"
+    digest = __import__("hashlib").sha256(f"{salt}:{pin}".encode()).hexdigest()
+    monkeypatch.delenv("DISPATCH_ADMIN_PIN", raising=False)
+    monkeypatch.setenv("DISPATCH_ADMIN_PIN_SALT", salt)
+    monkeypatch.setenv("DISPATCH_ADMIN_PIN_SHA256", digest)
+    ok = client.get("/api/dispatch/drivers", headers={"X-Dispatch-Pin": pin})
+    assert ok.status_code == 200
+    short = client.get("/api/dispatch/drivers", headers={"X-Dispatch-Pin": "9"})
+    assert short.status_code == 401
+    for _ in range(4):
+        denied = client.get("/api/dispatch/drivers", headers={"X-Dispatch-Pin": "nope"})
+        assert denied.status_code == 401
+    blocked = client.get("/api/dispatch/drivers", headers={"X-Dispatch-Pin": "nope"})
+    assert blocked.status_code == 429
+
+
+def test_delete_account_removes_test_driver() -> None:
+    created = client.post(
+        "/api/driver/register",
+        json={"name": "TEST Delete", "email": "test-delete@example.com", "phone": "2695550100", "truck": "904", "password": "password1"},
+    )
+    assert created.status_code == 200
+    removed = client.post("/api/driver/delete-account", json={"email": "test-delete@example.com", "password": "password1"})
+    assert removed.status_code == 200
+    missing = client.post("/api/driver/login", json={"email": "test-delete@example.com", "password": "password1"})
+    assert missing.status_code == 401
