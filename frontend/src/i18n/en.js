@@ -933,4 +933,11 @@ export const en = {
     another: "Send Another Request",
     hint: "If the email app did not open, copy the summary and send it to dispatch@mwtransport.ca.",
   },
+  motion: {
+    routeLabel: "Scroll to move the truck along the route",
+    quoteProgress: "Quote details",
+    quoteProgressAria: "Required quote fields completed",
+    readingProgress: "Reading progress",
+    serviceSelect: "Jump to a service",
+  },
 };

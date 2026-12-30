@@ -14,6 +14,7 @@ import {
   XCircle,
 } from "lucide-react";
 import PageHero from "@/components/PageHero";
+import ChapterReward from "@/components/ChapterReward";
 import { Progress } from "@/components/ui/progress";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -368,6 +369,7 @@ function ChapterQuiz({ chapter, ui, record, onSubmit, onContinue, continueLabel,
             </span>
             <span className="ml-3 text-sm font-semibold normal-case text-slate-300">{passed ? ui.quiz.pass : ui.quiz.fail}</span>
           </p>
+          {passed && <ChapterReward title={ui.quiz.rewardTitle} detail={`${ui.quiz.pass} ${score}/${QUESTIONS_PER_CHAPTER}`} />}
           {mustReview && (
             <div className="mt-4 rounded-md border border-orange-800/60 bg-orange-950/20 p-4 text-sm text-orange-100" data-testid="quiz-review-required">
               <p className="font-semibold">{ui.quiz.reviewRequiredTitle}</p>
@@ -767,6 +769,7 @@ export default function Training() {
           eyebrow={ui.hero.eyebrow}
           title={ui.hero.title}
           description={ui.hero.description}
+          variant="chapters"
         />
       </div>
 

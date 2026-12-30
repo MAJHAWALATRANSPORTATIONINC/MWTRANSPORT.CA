@@ -20,6 +20,7 @@ export default function Careers() {
         eyebrow={p.hero.eyebrow}
         title={p.hero.title}
         description={p.hero.description}
+        variant="drive"
       />
 
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
@@ -29,7 +30,7 @@ export default function Careers() {
             const Icon = PERK_ICONS[i];
             return (
               <Reveal key={perk.title} delay={i * 0.08}>
-                <div className="h-full rounded-lg border border-slate-800 bg-[#111827] p-7" data-testid={`perk-card-${i}`}>
+                <div className="h-full rounded-lg border border-slate-800 bg-[#111827] p-7 mw-card-react" data-testid={`perk-card-${i}`} tabIndex={0}>
                   <span className="flex h-12 w-12 items-center justify-center rounded-md bg-orange-600/10 text-orange-500">
                     <Icon size={22} />
                   </span>
@@ -69,7 +70,7 @@ export default function Careers() {
                   <Link
                     to={`/careers/${r.id}`}
                     data-testid={`role-card-${r.id}`}
-                    className="group block h-full rounded-lg border border-slate-800 bg-[#111827] p-6 transition-all hover:-translate-y-1 hover:border-orange-500"
+                    className="group mw-role-stripe block h-full rounded-lg border border-slate-800 bg-[#111827] p-6 transition-all hover:-translate-y-1 hover:border-orange-500"
                   >
                     <span className="flex h-11 w-11 items-center justify-center rounded-md bg-orange-600/10 text-orange-500 transition-colors group-hover:bg-orange-600 group-hover:text-white">
                       <Icon size={20} />

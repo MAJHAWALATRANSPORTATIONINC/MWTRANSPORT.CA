@@ -1,7 +1,9 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Truck, Globe2, MapPinned, CalendarClock, Construction, Snowflake, Container } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import CoverageSection from "@/components/CoverageSection";
+import ServiceJumpNav from "@/components/ServiceJumpNav";
 import { Reveal, SectionHeading } from "@/components/Reveal";
 import { CustomsGraphic, EldGraphic, TrackingGraphic } from "@/components/graphics/OpsGraphics";
 import { SITE, IMAGES } from "@/data/site";
@@ -13,19 +15,47 @@ const IMGS = [IMAGES.aiFlatbed, IMAGES.aiHighway, IMAGES.aiReefer, IMAGES.aiChas
 export default function Services() {
   const { d } = useLang();
   const p = d.servicesPage;
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    const nodes = p.details.map((_, i) => document.querySelector(`[data-testid="service-detail-${i}"]`)).filter(Boolean);
+    if (!nodes.length) return undefined;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (!visible) return;
+        const idx = Number(visible.target.getAttribute("data-service-index"));
+        if (!Number.isNaN(idx)) setActive(idx);
+      },
+      { rootMargin: "-30% 0px -45% 0px", threshold: [0.2, 0.5] },
+    );
+    nodes.forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
+  }, [p.details]);
+
+  const jumpTo = (i) => {
+    setActive(i);
+    const el = document.querySelector(`[data-testid="service-detail-${i}"]`);
+    if (!el) return;
+    const header = document.querySelector('[data-testid="site-header"]');
+    const offset = (header?.getBoundingClientRect().height || 120) + 72;
+    const top = el.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  };
 
   return (
     <div data-testid="services-page">
-      <PageHero images={[IMAGES.aiReefer, IMAGES.aiChassis, IMAGES.aiConvoy, IMAGES.aiFlatbed]} eyebrow={p.hero.eyebrow} title={p.hero.title} description={p.hero.description} />
+      <PageHero images={[IMAGES.aiReefer, IMAGES.aiChassis, IMAGES.aiConvoy, IMAGES.aiFlatbed]} eyebrow={p.hero.eyebrow} title={p.hero.title} description={p.hero.description} variant="route" />
 
       <section className="mx-auto max-w-7xl space-y-20 px-4 py-20 sm:px-6 lg:py-28 lg:space-y-28">
+        <ServiceJumpNav items={p.details.map((s) => s.title)} active={active} onSelect={jumpTo} />
         {p.details.map((s, i) => {
           const Icon = ICONS[i];
           return (
-            <div key={s.title} className={`grid items-center gap-10 lg:grid-cols-2 ${i % 2 === 1 ? "lg:[&>*:first-child]:order-2" : ""}`} data-testid={`service-detail-${i}`}>
+            <div key={s.title} data-service-index={i} className={`grid items-center gap-10 lg:grid-cols-2 ${i % 2 === 1 ? "lg:[&>*:first-child]:order-2" : ""}`} data-testid={`service-detail-${i}`}>
               <Reveal>
-                <div className="overflow-hidden rounded-lg border border-slate-800">
-                  <img src={IMGS[i]} alt={s.title} className="aspect-[16/10] w-full object-cover transition-transform duration-700 hover:scale-105" />
+                <div className={`overflow-hidden rounded-lg border ${active === i ? "border-orange-600" : "border-slate-800"}`}>
+                  <img src={IMGS[i]} alt={s.title} className={`aspect-[16/10] w-full object-cover transition-transform duration-700 ${active === i ? "scale-105" : "hover:scale-105"}`} />
                 </div>
               </Reveal>
               <Reveal delay={0.1}>
@@ -59,7 +89,7 @@ export default function Services() {
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {p.process.steps.map((step, i) => (
               <Reveal key={step} delay={i * 0.1}>
-                <div className="relative rounded-lg border border-slate-800 bg-[#111827]/90 p-6 text-center">
+                <div className="relative rounded-lg border border-slate-800 bg-[#111827]/90 p-6 text-center mw-card-react" tabIndex={0}>
                   <p className="font-condensed text-5xl font-black text-orange-600/30">0{i + 1}</p>
                   <p className="font-condensed mt-2 text-lg font-bold uppercase tracking-wide text-white">{step}</p>
                 </div>

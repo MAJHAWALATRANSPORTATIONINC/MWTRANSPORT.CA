@@ -16,7 +16,7 @@ export default function Safety() {
 
   return (
     <div data-testid="safety-page">
-      <PageHero images={[IMAGES.fleetWinter, IMAGES.fleetNight, IMAGES.fleetForest]} eyebrow={p.hero.eyebrow} title={p.hero.title} description={p.hero.description} />
+      <PageHero images={[IMAGES.fleetWinter, IMAGES.fleetNight, IMAGES.fleetForest]} eyebrow={p.hero.eyebrow} title={p.hero.title} description={p.hero.description} variant="shield" />
 
       <section className="border-b border-slate-800 bg-[#0E1730]/80" data-testid="authority-band">
         <div className="mx-auto grid max-w-7xl gap-px sm:grid-cols-3">
@@ -111,7 +111,7 @@ export default function Safety() {
             const Icon = PILLAR_ICONS[i];
             return (
               <Reveal key={pl.title} delay={(i % 3) * 0.08}>
-                <div className="h-full rounded-lg border border-slate-800 bg-[#111827] p-7 transition-all hover:-translate-y-1 hover:border-orange-900/60" data-testid={`safety-pillar-${i}`}>
+                <div className="h-full rounded-lg border border-slate-800 bg-[#111827] p-7 mw-card-react" data-testid={`safety-pillar-${i}`} tabIndex={0}>
                   <span className="flex h-12 w-12 items-center justify-center rounded-md bg-orange-600/10 text-orange-500">
                     <Icon size={22} />
                   </span>
@@ -139,7 +139,7 @@ export default function Safety() {
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {p.ctpat.points.map((pt, i) => (
               <Reveal key={pt.t} delay={i * 0.07}>
-                <div className="h-full rounded-lg border border-slate-800 bg-[#111827] p-5" data-testid={`ctpat-point-${i}`}>
+                <div className="h-full rounded-lg border border-slate-800 bg-[#111827] p-5 mw-card-react" data-testid={`ctpat-point-${i}`} tabIndex={0}>
                   <h3 className="font-condensed text-base font-bold uppercase tracking-wide text-orange-500">{pt.t}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-400">{pt.d}</p>
                 </div>
