@@ -4,10 +4,18 @@ import { MessageCircle, X, Send, Loader2 } from "lucide-react";
 import { API, BACKEND_URL, SITE } from "@/data/site";
 import { getFaqReply } from "@/data/faqAssistant";
 import { useLang } from "@/i18n";
+import { useLocation } from "react-router-dom";
 import { isStandaloneDisplay } from "@/lib/pwa";
 import { loadDraft } from "@/lib/driverStore";
 
-const BACKEND_TIMEOUT_MS = 12000;
+const BACKEND_TIMEOUT_MS = 45000;
+
+const isDriverRoute = (pathname) =>
+  pathname === "/training" ||
+  pathname === "/driver-app" ||
+  pathname === "/careers" ||
+  pathname.startsWith("/careers/") ||
+  pathname.startsWith("/driver/");
 
 const cleanReply = (reply) =>
   String(reply || "")
@@ -18,6 +26,7 @@ const cleanReply = (reply) =>
 
 export default function ChatWidget() {
   const { d, lang } = useLang();
+  const { pathname } = useLocation();
   const t = d.chat;
   const standaloneTabs = isStandaloneDisplay();
   const [open, setOpen] = useState(false);
@@ -56,7 +65,7 @@ export default function ChatWidget() {
         return;
       }
 
-      const driverMode = isStandaloneDisplay();
+      const driverMode = isStandaloneDisplay() || isDriverRoute(pathname);
       let context = "";
       if (driverMode) {
         const strip = (value) => JSON.parse(JSON.stringify(value || {}, (key, item) => (key === "dataUrl" || key === "blob" || key === "pdfBlob" ? undefined : item)));
@@ -84,14 +93,14 @@ export default function ChatWidget() {
         onClick={() => setOpen((o) => !o)}
         data-testid="chat-open-btn"
         aria-label={t.open}
-        className={`fixed right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-orange-600 text-white shadow-[0_8px_30px_rgba(249,115,22,0.45)] transition-all hover:scale-105 hover:bg-orange-500 md:bottom-5 ${standaloneTabs ? "bottom-24" : "bottom-20"}`}
+        className={`fixed right-3 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-orange-600 text-white shadow-[0_8px_30px_rgba(249,115,22,0.45)] transition-all hover:bg-orange-500 md:bottom-5 md:right-5 md:h-14 md:w-14 ${standaloneTabs ? "bottom-24" : "bottom-[4.75rem]"}`}
       >
         {open ? <X size={22} /> : <MessageCircle size={22} />}
       </button>
 
       {open && (
         <div
-          className={`fixed right-5 z-50 flex h-[min(540px,calc(100vh-180px))] w-[calc(100vw-40px)] max-w-sm flex-col overflow-hidden rounded-xl border border-slate-700 bg-[#0B132B] shadow-2xl md:bottom-[84px] md:h-[540px] ${standaloneTabs ? "bottom-[168px]" : "bottom-[148px]"}`}
+          className={`fixed right-3 z-40 flex h-[min(540px,calc(100vh-180px))] w-[calc(100vw-24px)] max-w-sm flex-col overflow-hidden rounded-xl border border-slate-700 bg-[#0B132B] shadow-2xl md:bottom-[84px] md:right-5 md:h-[540px] ${standaloneTabs ? "bottom-[168px]" : "bottom-[8.5rem]"}`}
           data-testid="chat-panel"
         >
           <div className="flex items-center gap-3 border-b border-slate-800 bg-[#111827] px-4 py-3">

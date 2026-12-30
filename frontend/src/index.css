@@ -131,6 +131,14 @@
 .mw-marquee-track {
     animation: mw-marquee 46s linear infinite;
 }
+@keyframes install-arrow-bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+.install-arrow {
+    animation: install-arrow-bounce 1s ease-in-out infinite;
+}
+
 .mw-marquee-track:hover {
     animation-play-state: paused;
 }

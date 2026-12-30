@@ -3,7 +3,7 @@
  * Cache-first only for hashed /static assets and icons.
  * Videos are never cached. Old caches are cleared on activate.
  */
-const CACHE_VERSION = "mw-drivers-v2";
+const CACHE_VERSION = "mw-drivers-v3";
 const PRECACHE = [
   "/",
   "/index.html",
@@ -13,6 +13,8 @@ const PRECACHE = [
   "/driver/photos",
   "/driver/envelope",
   "/driver/expenses",
+  "/driver/scan",
+  "/driver/history",
   "/driver-app",
   "/manifest.json",
   "/favicon.svg",

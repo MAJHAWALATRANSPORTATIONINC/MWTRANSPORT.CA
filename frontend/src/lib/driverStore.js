@@ -77,6 +77,10 @@ export const saveHistory = async (record) => {
   await withStore("history", "readwrite", (store) => store.put(record));
 };
 
+export const deleteHistory = async (id) => {
+  await withStore("history", "readwrite", (store) => store.delete(id));
+};
+
 export const loadProfile = () => {
   try {
     return JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}");

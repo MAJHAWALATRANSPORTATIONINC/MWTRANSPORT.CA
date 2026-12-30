@@ -52,6 +52,7 @@ export const trainingUi = {
     certificateLocked: "Réussissez les 8 chapitres pour déverrouiller",
     minutes: "min",
     notStarted: "Non commencé",
+    inProgress: "En cours",
     needsReview: "À revoir",
     passed: "Réussi",
   },

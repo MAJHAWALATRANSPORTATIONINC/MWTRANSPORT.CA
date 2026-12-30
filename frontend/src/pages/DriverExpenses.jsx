@@ -93,8 +93,12 @@ export default function DriverExpenses() {
     setError("");
     setBusy(true);
     setMessage("");
+    let historyId = null;
     try {
       const { blob, nextSubject, nextName } = await makePdf();
+      historyId = newId();
+      await saveHistory({ id: historyId, type: "expense", subject: nextSubject, status: "saved", createdAt: new Date().toISOString(), filename: nextName, pdfBlob: blob, kind: "expense", searchText: draft.unit || "" });
+      setHistory(await listHistory());
       const body = [
         nextSubject,
         `Date: ${draft.date || ""}`,
@@ -103,13 +107,17 @@ export default function DriverExpenses() {
         `Amount: ${draft.amount || ""} ${draft.currency || ""}`,
         `Unit: ${draft.unit || ""}`,
       ].join("\n");
-      await submitDriverPacket({ kind: "expense", subject: nextSubject, body, pdfBlob: blob, filename: nextName, photos: draft.photos });
-      await saveHistory({ id: newId(), type: "expense", subject: nextSubject, status: "sent", sentAt: new Date().toISOString(), filename: nextName, pdfBlob: blob });
+      const sendResult = await submitDriverPacket({ kind: "expense", subject: nextSubject, body, pdfBlob: blob, filename: nextName, photos: draft.photos });
+      await saveHistory({ id: historyId, type: "expense", subject: nextSubject, status: "sent", sentAt: new Date().toISOString(), filename: nextName, pdfBlob: blob, kind: "expense", body, photos: draft.photos, sendResult, searchText: draft.unit || "" });
       await clearDraft("expense");
       setDraft(emptyDraft());
       setHistory(await listHistory());
       setMessage(copy.sentDispatch);
-    } catch {
+    } catch (error) {
+      if (historyId) {
+        await saveHistory({ id: historyId, type: "expense", subject: subject || "Expense", status: "failed", createdAt: new Date().toISOString(), filename, pdfBlob, kind: "expense", sendResult: { ok: false, error: error?.message || "send-failed" } });
+        setHistory(await listHistory());
+      }
       setError(copy.sendFailedShare);
     } finally {
       setBusy(false);

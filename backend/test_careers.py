@@ -72,6 +72,8 @@ def _application(**overrides: Any) -> dict[str, Any]:
 def test_missing_smtp_returns_503(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("SMTP_USER", raising=False)
     monkeypatch.delenv("SMTP_PASS", raising=False)
+    monkeypatch.delenv("MAILER_URL", raising=False)
+    monkeypatch.delenv("MAILER_TOKEN", raising=False)
     response = client.post("/api/careers", json=_application())
     assert response.status_code == 503
     assert "SMTP_PASS" not in response.text
@@ -141,6 +143,42 @@ def test_rejects_bad_upload_and_missing_agreement(client: TestClient, smtp_serve
 
     missing = client.post("/api/careers", json=_application(agreement=False))
     assert missing.status_code == 422
+
+
+def test_career_mailer_includes_reply_to(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("MAILER_URL", "https://mailer.example/exec")
+    monkeypatch.setenv("MAILER_TOKEN", "mailer-secret-token")
+    monkeypatch.delenv("SMTP_USER", raising=False)
+    monkeypatch.delenv("SMTP_PASS", raising=False)
+    captured: dict[str, Any] = {}
+
+    class DummyResponse:
+        status_code = 200
+
+        def json(self) -> dict[str, Any]:
+            return {"ok": True}
+
+    class DummyClient:
+        def __init__(self, timeout: float | None = None, follow_redirects: bool = False) -> None:
+            captured["timeout"] = timeout
+            captured["follow_redirects"] = follow_redirects
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args: object) -> None:
+            return None
+
+        def post(self, url: str, json: dict[str, Any] | None = None):
+            captured["json"] = json or {}
+            return DummyResponse()
+
+    monkeypatch.setattr(server.httpx, "Client", DummyClient)
+    response = client.post("/api/careers", json=_application(), headers={"Origin": "https://majhawalatransport.com"})
+    assert response.status_code == 200
+    assert captured["json"]["replyTo"] == "satnam@example.com"
+    assert captured["json"]["to"] == "dispatch@mwtransport.ca"
+    assert response.headers.get("access-control-allow-origin") == "https://majhawalatransport.com"
 
 
 def test_career_rate_limit(client: TestClient, smtp_server: FakeSMTPHandler) -> None:

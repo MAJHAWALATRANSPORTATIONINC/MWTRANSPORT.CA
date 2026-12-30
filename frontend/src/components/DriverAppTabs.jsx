@@ -1,5 +1,5 @@
 import { NavLink } from "react-router-dom";
-import { BookOpen, Camera, ClipboardList, Fuel, Play } from "lucide-react";
+import { BookOpen, Camera, ClipboardList, Fuel, History, Play, ScanLine } from "lucide-react";
 import { useLang } from "@/i18n";
 import {
   DRIVER_APPLY_PATH,
@@ -59,6 +59,14 @@ export default function DriverAppTabs() {
         </NavLink>
         <NavLink to={DRIVER_EXPENSES_PATH} data-testid="driver-tab-expenses" className={tabClass}>
           <Fuel size={15} /> <span className="truncate">{copy.tabExpenses}</span>
+        </NavLink>
+      </div>
+      <div className="grid grid-cols-2 border-t border-slate-800">
+        <NavLink to="/driver/scan" data-testid="driver-tab-scan" className={tabClass}>
+          <ScanLine size={15} /> <span className="truncate">{copy.tabScan}</span>
+        </NavLink>
+        <NavLink to="/driver/history" data-testid="driver-tab-history" className={tabClass}>
+          <History size={15} /> <span className="truncate">{copy.tabHistory}</span>
         </NavLink>
       </div>
       <NavLink

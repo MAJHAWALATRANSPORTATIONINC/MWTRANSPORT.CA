@@ -4,7 +4,8 @@ import QRCode from "qrcode";
 import { Download, Share } from "lucide-react";
 import { SITE } from "@/data/site";
 import { useLang } from "@/i18n";
-import { isIosDevice, isStandaloneDisplay } from "@/lib/pwa";
+import { isIosDevice } from "@/lib/pwa";
+import { isAppInstalled, requestDriverInstall } from "@/lib/installFlow";
 
 const TOOL_LINKS = [
   { to: "/training", key: "training" },
@@ -13,6 +14,8 @@ const TOOL_LINKS = [
   { to: "/driver/expenses", key: "expenses" },
   { to: "/driver/photos", key: "photos" },
   { to: "/driver/videos", key: "videos" },
+  { to: "/driver/scan", key: "scan" },
+  { to: "/driver/history", key: "history" },
 ];
 
 export default function DriverApp() {
@@ -20,8 +23,7 @@ export default function DriverApp() {
   const copy = d.driverAppPage;
   const installUrl = `https://${SITE.domain}/training`;
   const [qr, setQr] = useState("");
-  const [deferredPrompt, setDeferredPrompt] = useState(null);
-  const [installed, setInstalled] = useState(isStandaloneDisplay);
+  const [installed, setInstalled] = useState(isAppInstalled);
   const ios = isIosDevice();
 
   useEffect(() => {
@@ -31,32 +33,14 @@ export default function DriverApp() {
   }, [installUrl]);
 
   useEffect(() => {
-    const onPrompt = (event) => {
-      event.preventDefault();
-      setDeferredPrompt(event);
-    };
-    const onInstalled = () => {
-      setDeferredPrompt(null);
-      setInstalled(true);
-    };
-    window.addEventListener("beforeinstallprompt", onPrompt);
-    window.addEventListener("appinstalled", onInstalled);
+    const sync = () => setInstalled(isAppInstalled());
+    window.addEventListener("mw-installchange", sync);
+    window.addEventListener("appinstalled", sync);
     return () => {
-      window.removeEventListener("beforeinstallprompt", onPrompt);
-      window.removeEventListener("appinstalled", onInstalled);
+      window.removeEventListener("mw-installchange", sync);
+      window.removeEventListener("appinstalled", sync);
     };
   }, []);
-
-  const install = async () => {
-    if (!deferredPrompt) return;
-    deferredPrompt.prompt();
-    try {
-      await deferredPrompt.userChoice;
-    } catch {
-      /* ignore */
-    }
-    setDeferredPrompt(null);
-  };
 
   return (
     <div className="mx-auto max-w-5xl overflow-x-hidden px-4 py-10 sm:px-6 lg:py-16" data-testid="driver-app-page">
@@ -68,17 +52,15 @@ export default function DriverApp() {
         <div className="rounded-lg border border-slate-800 bg-[#111827] p-5 sm:p-7">
           {installed ? (
             <p className="text-sm text-emerald-300" data-testid="driver-app-installed">{copy.installed}</p>
-          ) : deferredPrompt ? (
+          ) : (
             <button
               type="button"
-              onClick={install}
+              onClick={() => requestDriverInstall()}
               data-testid="driver-app-install-btn"
               className="font-condensed inline-flex min-h-12 items-center gap-2 rounded-md bg-orange-600 px-6 py-3 text-sm font-bold uppercase tracking-wider text-white"
             >
               <Download size={18} /> {copy.install}
             </button>
-          ) : (
-            <p className="text-sm leading-relaxed text-slate-300" data-testid="driver-app-install-fallback">{copy.installFallback}</p>
           )}
 
           <div className="mt-6" data-testid="driver-app-ios-steps">
