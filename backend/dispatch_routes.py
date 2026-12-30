@@ -529,7 +529,7 @@ class StopBody(BaseModel):
 @router.post("/api/driver/trips/{load_id}/status")
 def trip_status(load_id: str, payload: StopBody, authorization: str | None = Header(default=None)) -> dict[str, Any]:
     driver = current_driver(authorization)
-    if payload.status not in {"arrived", "loaded", "delivered"}:
+    if payload.status not in {"arrived", "loaded", "delivered", "pod_received"}:
         raise HTTPException(status_code=422, detail="Invalid status")
     row = store.fetchone("SELECT * FROM loads WHERE id = ? AND driver_id = ?", (load_id, driver["id"]))
     if not row:
@@ -594,7 +594,7 @@ def driver_history_file(submission_id: str, authorization: str | None = Header(d
 def admin_submissions(request: Request, name: str = "", unit: str = "") -> dict[str, Any]:
     require_admin(request)
     rows = store.fetchall(
-        "SELECT id, driver_id, guest_name, unit, device_id, kind, subject, created_at, send_result FROM submissions ORDER BY created_at DESC"
+        "SELECT id, driver_id, guest_name, unit, device_id, kind, subject, body, created_at, send_result FROM submissions ORDER BY created_at DESC"
     )
     if name:
         rows = [row for row in rows if name.lower() in str(row.get("guest_name") or "").lower()]
