@@ -406,12 +406,12 @@ export default function Home() {
         <div className="mt-14 grid gap-6 lg:grid-cols-2">
           {d.home.dual.cards.map((card, i) => (
             <Reveal key={card.tag} delay={i * 0.12}>
-              <Link to={dualTargets[i]} className="group relative block overflow-hidden rounded-lg border border-slate-800" data-testid={dualTestIds[i]}>
-                <div className="aspect-[16/9] overflow-hidden">
+              <Link to={dualTargets[i]} className="group relative flex min-h-[12rem] flex-col overflow-hidden rounded-lg border border-slate-800 sm:block" data-testid={dualTestIds[i]}>
+                <div className="h-36 overflow-hidden sm:aspect-[16/9] sm:h-auto">
                   <img src={dualImages[i]} alt="" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                 </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B132B] via-[#0B132B]/70 to-[#0B132B]/25" />
-                <div className="absolute inset-x-0 bottom-0 p-7 sm:p-9 [text-shadow:0_2px_10px_rgba(11,19,43,0.9)]">
+                <div className="absolute inset-0 hidden bg-gradient-to-t from-[#0B132B] via-[#0B132B]/70 to-[#0B132B]/25 sm:block" />
+                <div className="relative bg-[#0B132B] p-5 sm:absolute sm:inset-x-0 sm:bottom-0 sm:bg-transparent sm:p-9 sm:[text-shadow:0_2px_10px_rgba(11,19,43,0.9)]">
                   <p className="font-mono-accent text-[10px] font-semibold uppercase tracking-[0.3em] text-orange-500">{card.tag}</p>
                   <h3 className="font-condensed mt-3 text-3xl font-extrabold uppercase leading-none text-white sm:text-4xl">{card.title}</h3>
                   <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-300">{card.text}</p>

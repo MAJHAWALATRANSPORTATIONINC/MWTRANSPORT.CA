@@ -22,7 +22,7 @@ export default function CopyButton({ value, label, copiedLabel, testid, classNam
       type="button"
       onClick={onCopy}
       data-testid={testid}
-      className={`inline-flex items-center gap-1.5 rounded-md border border-slate-700 px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-300 transition-colors hover:border-orange-500 hover:text-orange-400 ${className}`}
+      className={`inline-flex min-h-11 items-center gap-1.5 rounded-md border border-slate-700 px-2.5 py-2 text-[11px] font-semibold uppercase tracking-wider text-slate-300 transition-colors hover:border-orange-500 hover:text-orange-400 ${className}`}
     >
       {copied ? <Check size={13} className="text-emerald-400" /> : <Copy size={13} />}
       {copied ? copiedLabel || label : label}
