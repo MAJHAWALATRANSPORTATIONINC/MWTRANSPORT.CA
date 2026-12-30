@@ -932,4 +932,11 @@ export const fr = {
     another: "Envoyer une autre demande",
     hint: "Si l'application de courriel ne s'est pas ouverte, copiez le résumé et envoyez-le à dispatch@mwtransport.ca.",
   },
+  motion: {
+    routeLabel: "Faites défiler pour déplacer le camion sur l'itinéraire",
+    quoteProgress: "Détails de la soumission",
+    quoteProgressAria: "Champs obligatoires de la soumission remplis",
+    readingProgress: "Progression de la lecture",
+    serviceSelect: "Aller à un service",
+  },
 };

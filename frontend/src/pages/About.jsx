@@ -14,7 +14,7 @@ export default function About() {
 
   return (
     <div data-testid="about-page">
-      <PageHero images={[IMAGES.fleetForest, IMAGES.fleetPair, IMAGES.fleetWinter]} eyebrow={p.hero.eyebrow} title={p.hero.title} description={p.hero.description} />
+      <PageHero images={[IMAGES.fleetForest, IMAGES.fleetPair, IMAGES.fleetWinter]} eyebrow={p.hero.eyebrow} title={p.hero.title} description={p.hero.description} variant="story" />
 
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28">
         <div className="grid items-start gap-12 lg:grid-cols-2">
@@ -37,7 +37,7 @@ export default function About() {
             </div>
           </Reveal>
           <Reveal delay={0.12}>
-            <div className="overflow-hidden rounded-lg border border-slate-800">
+            <div className="overflow-hidden rounded-lg border border-slate-800 mw-photo-react" tabIndex={0}>
               <img src={IMAGES.fleetPair} alt="Majha Wala trucks 905 and 904 parked side by side" className="aspect-[4/3] w-full object-cover" />
             </div>
             <div className="mt-6 rounded-lg border border-slate-800 bg-[#111827] p-6" data-testid="related-entities">
@@ -56,7 +56,7 @@ export default function About() {
               const Icon = VALUE_ICONS[i];
               return (
                 <Reveal key={v.title} delay={i * 0.1}>
-                  <div className="h-full rounded-lg border border-slate-800 bg-[#111827] p-8 text-center" data-testid={`value-card-${i}`}>
+                  <div className="h-full rounded-lg border border-slate-800 bg-[#111827] p-8 text-center mw-card-react" data-testid={`value-card-${i}`} tabIndex={0}>
                     <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-md bg-orange-600/10 text-orange-500">
                       <Icon size={22} />
                     </span>

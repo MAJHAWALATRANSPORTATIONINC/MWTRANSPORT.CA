@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Reveal } from "@/components/Reveal";
 import { SITE } from "@/data/site";
@@ -22,6 +22,7 @@ export default function Terms() {
   const { d } = useLang();
   const p = d.termsPage;
   const { hash } = useLocation();
+  const [activeId, setActiveId] = useState("");
 
   useEffect(() => {
     if (!hash) return undefined;
@@ -39,6 +40,21 @@ export default function Terms() {
     return () => timers.forEach((timer) => window.clearTimeout(timer));
   }, [hash, p.sections.length]);
 
+  useEffect(() => {
+    const ids = p.sections.map((s, i) => s.id || `term-${i + 1}`);
+    const nodes = ids.map((id) => document.getElementById(id)).filter(Boolean);
+    if (!nodes.length) return undefined;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible?.target?.id) setActiveId(visible.target.id);
+      },
+      { rootMargin: "-25% 0px -55% 0px", threshold: [0.2, 0.6] },
+    );
+    nodes.forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
+  }, [p.sections]);
+
   return (
     <div data-testid="terms-page">
       <section className="border-b border-slate-800 bg-[#0E1730]/80">
@@ -53,17 +69,24 @@ export default function Terms() {
 
       <div className="mx-auto max-w-4xl px-4 pb-24 sm:px-6">
         <nav className="grid gap-2 border-b border-slate-800/70 py-10 sm:grid-cols-2" data-testid="terms-toc">
-          {p.sections.map((s, i) => (
+          {p.sections.map((s, i) => {
+            const id = s.id || `term-${i + 1}`;
+            const current = activeId === id;
+            return (
             <a
               key={s.title}
-              href={`#${s.id || `term-${i + 1}`}`}
+              href={`#${id}`}
               data-testid={`terms-toc-link-${i + 1}`}
-              className="group flex items-baseline gap-3 rounded-md px-3 py-2 text-sm text-slate-400 transition-colors hover:bg-[#111827] hover:text-white"
+              aria-current={current ? "true" : undefined}
+              className={`group flex items-baseline gap-3 rounded-md px-3 py-2 text-sm transition-colors hover:bg-[#111827] hover:text-white ${
+                current ? "bg-[#111827] text-white" : "text-slate-400"
+              }`}
             >
               <span className="font-mono-accent text-xs text-orange-600">{String(i + 1).padStart(2, "0")}</span>
               <span className="font-condensed font-semibold uppercase tracking-wide group-hover:text-orange-400">{s.title}</span>
             </a>
-          ))}
+            );
+          })}
         </nav>
         {p.sections.map((s, i) => {
           const section = (

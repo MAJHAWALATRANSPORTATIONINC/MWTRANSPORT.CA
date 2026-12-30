@@ -81,6 +81,8 @@ const AppRoutes = () => {
 
 function App() {
   useEffect(() => {
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return undefined;
     const lenis = new Lenis({ duration: 1.1, smoothWheel: true });
     let frame;
     const raf = (time) => {

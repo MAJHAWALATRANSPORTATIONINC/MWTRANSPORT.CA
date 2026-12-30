@@ -19,7 +19,7 @@ export default function PayInvoice() {
 
   return (
     <div data-testid="pay-page">
-      <PageHero images={[IMAGES.aiSatellite, IMAGES.aiHighway]} eyebrow={p.hero.eyebrow} title={p.hero.title} description={p.hero.description} />
+      <PageHero images={[IMAGES.aiSatellite, IMAGES.aiHighway]} eyebrow={p.hero.eyebrow} title={p.hero.title} description={p.hero.description} variant="quiet" />
 
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
         <Reveal>

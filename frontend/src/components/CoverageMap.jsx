@@ -1,6 +1,7 @@
 import { MapContainer, TileLayer, CircleMarker, Polyline, Tooltip } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import { useLang } from "@/i18n";
+import usePrefersReducedMotion from "@/hooks/usePrefersReducedMotion";
 
 const CITIES = [
   { name: "Edmonton AB", pos: [53.5461, -113.4938], hub: true },
@@ -54,6 +55,9 @@ const CORRIDORS = [
 
 export default function CoverageMap() {
   const { d } = useLang();
+  const reduced = usePrefersReducedMotion();
+  const laneClass = reduced ? "" : "mw-lane-flow";
+  const hubClass = reduced ? "" : "mw-hub-pulse";
   return (
     <div className="mw-dark-tiles overflow-hidden rounded-lg border border-slate-800 shadow-2xl" data-testid="coverage-map">
       <MapContainer
@@ -67,10 +71,10 @@ export default function CoverageMap() {
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         />
         {CORRIDORS.map((line, i) => (
-          <Polyline key={`c-${i}`} positions={line} pathOptions={{ color: "#64748B", weight: 2, dashArray: "6 8", opacity: 0.7 }} />
+          <Polyline key={`c-${i}`} positions={line} pathOptions={{ color: "#64748B", weight: 2, dashArray: "6 8", opacity: 0.7, className: laneClass }} />
         ))}
         {LANES.map((line, i) => (
-          <Polyline key={`l-${i}`} positions={line} pathOptions={{ color: "#EA580C", weight: 3.5, opacity: 0.95 }} />
+          <Polyline key={`l-${i}`} positions={line} pathOptions={{ color: "#EA580C", weight: 3.5, opacity: 0.95, className: laneClass }} />
         ))}
         {CITIES.map((city) => (
           <CircleMarker
@@ -82,6 +86,7 @@ export default function CoverageMap() {
               weight: city.hub ? 2.5 : 1.5,
               fillColor: city.hub ? "#EA580C" : "#0B132B",
               fillOpacity: 1,
+              className: city.hub ? hubClass : "",
             }}
           >
             <Tooltip permanent={city.hub} direction="top" offset={[0, -10]} className="mw-map-tip">

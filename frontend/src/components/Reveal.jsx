@@ -1,17 +1,27 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
-export const Reveal = ({ children, delay = 0, className = "", ...rest }) => (
-  <motion.div
-    className={className}
-    initial={{ opacity: 0, y: 36 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, margin: "-70px" }}
-    transition={{ duration: 0.75, delay, ease: [0.22, 1, 0.36, 1] }}
-    {...rest}
-  >
-    {children}
-  </motion.div>
-);
+export const Reveal = ({ children, delay = 0, className = "", ...rest }) => {
+  const reduced = useReducedMotion();
+  if (reduced) {
+    return (
+      <div className={className} {...rest}>
+        {children}
+      </div>
+    );
+  }
+  return (
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, y: 36 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-70px" }}
+      transition={{ duration: 0.75, delay, ease: [0.22, 1, 0.36, 1] }}
+      {...rest}
+    >
+      {children}
+    </motion.div>
+  );
+};
 
 export const Eyebrow = ({ children }) => (
   <p className="font-mono-accent text-xs font-semibold uppercase tracking-[0.3em] text-orange-500">{children}</p>

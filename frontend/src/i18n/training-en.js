@@ -76,6 +76,7 @@ export const trainingUi = {
     submit: "Submit quiz",
     retake: "Retake quiz",
     pass: "Passed",
+    rewardTitle: "Chapter complete",
     fail: "Needs Review — review the lesson and retake",
     scoreLabel: "Your score",
     yourAnswer: "Your answer",

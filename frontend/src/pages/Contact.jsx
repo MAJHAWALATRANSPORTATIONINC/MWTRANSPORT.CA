@@ -63,13 +63,13 @@ export default function Contact() {
 
   return (
     <div data-testid="contact-page">
-      <PageHero images={[IMAGES.aiBorder, IMAGES.aiDock, IMAGES.aiConvoy]} eyebrow={p.hero.eyebrow} title={p.hero.title} description={p.hero.description} />
+      <PageHero images={[IMAGES.aiBorder, IMAGES.aiDock, IMAGES.aiConvoy]} eyebrow={p.hero.eyebrow} title={p.hero.title} description={p.hero.description} variant="dispatch" />
 
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {CARDS.map((c, i) => (
             <Reveal key={c.testid} delay={i * 0.07}>
-              <a href={c.href} data-testid={c.testid} className="group block h-full rounded-lg border border-slate-800 bg-[#111827] p-6 transition-all hover:-translate-y-1 hover:border-orange-900/60">
+              <a href={c.href} data-testid={c.testid} className="group block h-full rounded-lg border border-slate-800 bg-[#111827] p-6 mw-card-react">
                 <c.icon size={22} className="text-orange-500" />
                 <p className="font-mono-accent mt-4 text-[10px] uppercase tracking-[0.25em] text-slate-500">{c.label}</p>
                 <p className="mt-2 break-all text-sm font-semibold text-white group-hover:text-orange-400">{c.value}</p>
@@ -102,7 +102,7 @@ export default function Contact() {
                 <p className="mt-2 text-sm font-semibold text-white group-hover:text-orange-400">{p.payCard.text}</p>
               </a>
               <div className="flex-1 overflow-hidden rounded-lg border border-slate-800" data-testid="contact-map">
-                <img src={IMAGES.aiDock} alt="Freight loading dock at night" className="h-full min-h-[320px] w-full object-cover" />
+                <img src={IMAGES.aiDock} alt="Freight loading dock at night" className="mw-photo-react h-full min-h-[320px] w-full object-cover" />
               </div>
             </div>
           </Reveal>

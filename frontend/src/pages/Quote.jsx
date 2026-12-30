@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import axios from "axios";
 import { CheckCircle2, Loader2, Phone, Mail, ShieldCheck } from "lucide-react";
 import PageHero from "@/components/PageHero";
+import QuoteProgress from "@/components/QuoteProgress";
 import CarrierPacket from "@/components/CarrierPacket";
 import FormFallback from "@/components/FormFallback";
 import { Field } from "@/components/FormField";
@@ -78,7 +79,7 @@ export default function Quote() {
 
   return (
     <div data-testid="quote-page">
-      <PageHero images={[IMAGES.aiSatellite, IMAGES.aiHighway, IMAGES.aiFlatbed]} eyebrow={p.hero.eyebrow} title={p.hero.title} description={p.hero.description} />
+      <PageHero images={[IMAGES.aiSatellite, IMAGES.aiHighway, IMAGES.aiFlatbed]} eyebrow={p.hero.eyebrow} title={p.hero.title} description={p.hero.description} variant="lane" />
 
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
         <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr]">
@@ -112,6 +113,7 @@ export default function Quote() {
               />
             ) : (
               <form onSubmit={submit} className="rounded-lg border border-slate-800 bg-[#111827] p-6 sm:p-10" data-testid="quote-form">
+                <QuoteProgress form={form} />
                 <div className="grid gap-6 sm:grid-cols-2">
                   <Field label={p.form.name} required>
                     <input required className="mw-input" data-testid="quote-name-input" value={form.name} onChange={set("name")} placeholder={p.form.namePh} />

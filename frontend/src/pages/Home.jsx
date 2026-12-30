@@ -19,6 +19,7 @@ import { copyText } from "@/lib/copy";
 import { useLang } from "@/i18n";
 import RotatingImage from "@/components/RotatingImage";
 import LogoFilm from "@/components/LogoFilm";
+import ScrollRouteTruck from "@/components/ScrollRouteTruck";
 import { toast } from "sonner";
 
 const SERVICE_ICONS = [Truck, Construction, Globe2, MapPinned, CalendarClock, Snowflake, Container];
@@ -208,6 +209,7 @@ export default function Home() {
       <Hero />
       <LogoFilm />
       <Marquee />
+      <ScrollRouteTruck />
       <TrustCredentials />
       <ShipperReach directoryOnly />
 
@@ -346,8 +348,8 @@ export default function Home() {
           <div className="mt-14 grid gap-5 md:grid-cols-3">
             {FLEET_PHOTOS.map((src, i) => (
               <Reveal key={src} delay={i * 0.1}>
-                <figure className="group relative overflow-hidden rounded-lg border border-slate-800" data-testid={`fleet-photo-${i}`}>
-                  <img src={src} alt={d.home.fleet.labels[i]} className="aspect-[3/4] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <figure className="group relative overflow-hidden rounded-lg border border-slate-800 mw-photo-react" data-testid={`fleet-photo-${i}`} tabIndex={0}>
+                  <img src={src} alt={d.home.fleet.labels[i]} className="aspect-[3/4] w-full object-cover transition-transform duration-700 group-hover:scale-105 group-focus:scale-105" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0B132B]/90 via-transparent to-transparent" />
                   <figcaption className="font-mono-accent absolute bottom-4 left-4 text-[10px] font-semibold uppercase tracking-[0.25em] text-white">
                     {d.home.fleet.labels[i]}

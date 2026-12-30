@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/Reveal";
+import ReadingProgress from "@/components/ReadingProgress";
 import { SITE } from "@/data/site";
 import { useLang } from "@/i18n";
 
@@ -22,6 +23,7 @@ export default function Privacy() {
 
   return (
     <div data-testid="privacy-page">
+      <ReadingProgress />
       <section className="border-b border-slate-800 bg-[#0E1730]/80">
         <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:py-24">
           <p className="font-mono-accent text-xs font-semibold uppercase tracking-[0.3em] text-orange-500">{p.eyebrow}</p>
