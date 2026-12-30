@@ -25,6 +25,10 @@ import Terms from "@/pages/Terms";
 import Privacy from "@/pages/Privacy";
 import SafetyRules from "@/pages/SafetyRules";
 import Training from "@/pages/Training";
+import DriverVideos from "@/pages/DriverVideos";
+import DriverPhotos from "@/pages/DriverPhotos";
+import DriverEnvelope from "@/pages/DriverEnvelope";
+import DriverExpenses from "@/pages/DriverExpenses";
 import RoleApply from "@/pages/RoleApply";
 import Login from "@/pages/Login";
 import Admin from "@/pages/Admin";
@@ -72,6 +76,10 @@ const AppRoutes = () => {
       <Route path="/privacy" element={<Privacy />} />
       <Route path="/safety-rules" element={<SafetyRules />} />
       <Route path="/training" element={<Training />} />
+      <Route path="/driver/videos" element={<DriverVideos />} />
+      <Route path="/driver/photos" element={<DriverPhotos />} />
+      <Route path="/driver/envelope" element={<DriverEnvelope />} />
+      <Route path="/driver/expenses" element={<DriverExpenses />} />
       <Route path="/careers/:role" element={<RoleApply />} />
       <Route path="/pay" element={<PayInvoice />} />
       <Route path="/payment/success" element={<PaymentResult />} />
@@ -105,7 +113,7 @@ function App() {
         <BrowserRouter>
           <ScrollToTop />
           <RouteSeo />
-          <div className={`App mw-grain min-h-screen text-slate-200 ${standalone ? "pb-20" : ""}`} data-testid="app-shell">
+          <div className={`App mw-grain min-h-screen text-slate-200 ${standalone ? "pb-28" : ""}`} data-testid="app-shell">
             <Header />
             <ShipperReach compact />
             <DriverInstallPrompt />
