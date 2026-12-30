@@ -1,88 +1,57 @@
-import { NavLink } from "react-router-dom";
-import { BookOpen, Camera, ClipboardList, Fuel, History, Play, ScanLine } from "lucide-react";
-import { useLang } from "@/i18n";
-import {
-  DRIVER_APPLY_PATH,
-  DRIVER_ENVELOPE_PATH,
-  DRIVER_EXPENSES_PATH,
-  DRIVER_PHOTOS_PATH,
-  DRIVER_TRAINING_PATH,
-  DRIVER_VIDEOS_PATH,
-  isStandaloneDisplay,
-} from "@/lib/pwa";
-import { useEffect, useState } from "react";
+import { NavLink, useLocation } from "react-router-dom";
+import { ClipboardList, History, Home, MoreHorizontal, ScanLine } from "lucide-react";
+import { useState } from "react";
+import { isDriverShellPath } from "@/lib/pwa";
+
+const tabs = [
+  ["/driver", "Home", Home],
+  ["/driver/trips", "Trips", ClipboardList],
+  ["/driver/scan", "Scan", ScanLine],
+  ["/driver/envelope", "Envelope", ClipboardList],
+  ["/driver/history", "History", History],
+];
+
+const more = [
+  ["/training", "Training"],
+  ["/careers/driver", "Apply"],
+  ["/driver/videos", "Videos"],
+  ["/driver/expenses", "Expenses"],
+  ["/driver/account", "Account"],
+];
 
 export default function DriverAppTabs() {
-  const { d } = useLang();
-  const copy = d.driverApp;
-  const [standalone, setStandalone] = useState(isStandaloneDisplay);
-
-  useEffect(() => {
-    const media = window.matchMedia("(display-mode: standalone)");
-    const onDisplay = () => setStandalone(isStandaloneDisplay());
-    media.addEventListener?.("change", onDisplay);
-    return () => media.removeEventListener?.("change", onDisplay);
-  }, []);
-
-  if (!standalone) return null;
+  const { pathname } = useLocation();
+  const [open, setOpen] = useState(false);
+  if (!isDriverShellPath(pathname)) return null;
 
   const tabClass = ({ isActive }) =>
-    `font-condensed flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 px-0.5 py-2 text-[9px] font-bold uppercase tracking-wide ${
-      isActive ? "bg-orange-600 text-white" : "bg-[#0B132B] text-slate-300"
+    `flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 px-0.5 text-[10px] font-bold uppercase ${
+      isActive ? "text-orange-400" : "text-slate-300"
     }`;
 
   return (
-    <nav
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-800 bg-[#0B132B] pb-[env(safe-area-inset-bottom)]"
-      data-testid="driver-app-tabs"
-      aria-label={copy.tabsLabel}
-    >
-      <div className="relative grid grid-cols-5">
-        <NavLink to={DRIVER_TRAINING_PATH} data-testid="driver-tab-training" className={tabClass}>
-          <BookOpen size={15} /> <span className="truncate">{copy.tabTraining}</span>
-        </NavLink>
-        <NavLink to={DRIVER_VIDEOS_PATH} data-testid="driver-tab-videos" className={tabClass}>
-          <Play size={15} /> <span className="truncate">{copy.tabVideos}</span>
-        </NavLink>
-        <NavLink
-          to={DRIVER_PHOTOS_PATH}
-          data-testid="driver-tab-photos"
-          className="flex flex-col items-center justify-end pb-1"
-        >
-          <span className="-mt-5 flex h-12 w-12 items-center justify-center rounded-full bg-orange-600 text-white shadow-lg shadow-orange-950/50">
-            <Camera size={20} />
-          </span>
-          <span className="font-condensed mt-0.5 text-[9px] font-bold uppercase tracking-wide text-orange-300">{copy.tabPhotos}</span>
-        </NavLink>
-        <NavLink to={DRIVER_ENVELOPE_PATH} data-testid="driver-tab-envelope" className={tabClass}>
-          <ClipboardList size={15} /> <span className="truncate">{copy.tabEnvelope}</span>
-        </NavLink>
-        <NavLink to={DRIVER_EXPENSES_PATH} data-testid="driver-tab-expenses" className={tabClass}>
-          <Fuel size={15} /> <span className="truncate">{copy.tabExpenses}</span>
-        </NavLink>
+    <nav className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-800 bg-[#0B132B] pb-[env(safe-area-inset-bottom)]" data-testid="driver-app-tabs" aria-label="Driver app">
+      {open ? (
+        <div className="grid grid-cols-2 gap-2 border-b border-slate-800 p-3" data-testid="driver-more-menu">
+          {more.map(([to, label]) => (
+            <NavLink key={to} to={to} onClick={() => setOpen(false)} className="flex min-h-11 items-center rounded-md border border-slate-700 px-3 text-sm text-slate-100">
+              {label}
+            </NavLink>
+          ))}
+        </div>
+      ) : null}
+      <div className="grid grid-cols-6">
+        {tabs.map(([to, label, Icon]) => (
+          <NavLink key={to} to={to} end={to === "/driver"} className={tabClass} data-testid={`driver-tab-${label.toLowerCase()}`}>
+            <Icon size={16} />
+            <span>{label}</span>
+          </NavLink>
+        ))}
+        <button type="button" onClick={() => setOpen((value) => !value)} className="flex min-h-12 flex-col items-center justify-center text-[10px] font-bold uppercase text-slate-300" data-testid="driver-tab-more" aria-expanded={open}>
+          <MoreHorizontal size={16} />
+          More
+        </button>
       </div>
-      <div className="grid grid-cols-3 border-t border-slate-800">
-        <NavLink to="/driver/scan" data-testid="driver-tab-scan" className={tabClass}>
-          <ScanLine size={15} /> <span className="truncate">{copy.tabScan}</span>
-        </NavLink>
-        <NavLink to="/driver/history" data-testid="driver-tab-history" className={tabClass}>
-          <History size={15} /> <span className="truncate">{copy.tabHistory}</span>
-        </NavLink>
-        <NavLink to="/driver/trips" data-testid="driver-tab-trips" className={tabClass}>
-          <ClipboardList size={15} /> <span className="truncate">{copy.tabTrips}</span>
-        </NavLink>
-      </div>
-      <NavLink
-        to={DRIVER_APPLY_PATH}
-        data-testid="driver-tab-apply"
-        className={({ isActive }) =>
-          `font-condensed block border-t border-slate-800 py-1.5 text-center text-[10px] font-bold uppercase tracking-wider ${
-            isActive ? "bg-orange-600 text-white" : "bg-[#0B132B] text-slate-300"
-          }`
-        }
-      >
-        {copy.tabApply}
-      </NavLink>
     </nav>
   );
 }

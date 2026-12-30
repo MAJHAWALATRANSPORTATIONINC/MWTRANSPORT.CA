@@ -3,7 +3,7 @@
   "name": "MW Drivers",
   "short_name": "MW Drivers",
   "description": "MW Transport driver training and driver application.",
-  "start_url": "/training",
+  "start_url": "/driver",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",

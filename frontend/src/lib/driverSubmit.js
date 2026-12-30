@@ -12,6 +12,10 @@ export const collectPhotos = (draft) => {
   const photos = [];
   (draft.photos || []).forEach((photo) => photos.push(photo));
   (draft.loads || []).forEach((load) => (load.photos || []).forEach((photo) => photos.push(photo)));
+  (draft.trips || []).forEach((trip) => {
+    (trip.photos || []).forEach((photo) => photos.push(photo));
+    (trip.fuels || []).forEach((fuel) => (fuel.photos || []).forEach((photo) => photos.push(photo)));
+  });
   (draft.fuels || []).forEach((fuel) => (fuel.photos || []).forEach((photo) => photos.push(photo)));
   return photos;
 };
