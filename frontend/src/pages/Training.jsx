@@ -14,6 +14,8 @@ import {
   XCircle,
 } from "lucide-react";
 import PageHero from "@/components/PageHero";
+import SafetyVideo from "@/components/SafetyVideo";
+import { safetyVideoForChapter } from "@/data/safetyVideos";
 import { Progress } from "@/components/ui/progress";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -248,6 +250,12 @@ function ChapterLesson({ chapter, ui, onStartQuiz, quizAvailable, reviewRequired
         <p className="mt-2 text-sm text-slate-400">{ui.practice.lead}</p>
         <p className="mt-3 text-sm leading-relaxed text-slate-200">{ui.practice.items[chapter.number]}</p>
       </div>
+
+      {safetyVideoForChapter(chapter.number) ? (
+        <div className="mt-8">
+          <SafetyVideo video={safetyVideoForChapter(chapter.number)} testid={`chapter-video-${chapter.number}`} />
+        </div>
+      ) : null}
 
       <FlowSteps ui={ui} active="test" />
       <button
