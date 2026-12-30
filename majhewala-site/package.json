@@ -1,0 +1,9 @@
+{
+  "name": "majhewala-site",
+  "private": true,
+  "description": "Advertisement-style static site for majhewala.com — Majha Wala Transportation Inc.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "python3 -m http.server 4174 --directory dist"
+  }
+}
