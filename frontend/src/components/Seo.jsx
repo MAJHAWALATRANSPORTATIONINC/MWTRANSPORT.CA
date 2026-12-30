@@ -12,8 +12,12 @@ export default function Seo({ title, description, path }) {
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={url} />
+      <meta property="og:image" content={`${BASE}/images/truck-photo.jpg`} />
+      <meta property="og:image:width" content="1500" />
+      <meta property="og:image:height" content="844" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
+      <meta name="twitter:image" content={`${BASE}/images/truck-photo.jpg`} />
     </Helmet>
   );
 }

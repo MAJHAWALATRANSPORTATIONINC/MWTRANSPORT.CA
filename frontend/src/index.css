@@ -55,6 +55,12 @@
         scroll-behavior: auto;
     }
 
+    video[data-testid="home-hero-video"]::-webkit-media-controls,
+    video[data-testid="home-hero-video"]::-webkit-media-controls-start-playback-button {
+        display: none !important;
+        -webkit-appearance: none;
+    }
+
     body {
         @apply text-foreground;
         background-color: #070D1D;

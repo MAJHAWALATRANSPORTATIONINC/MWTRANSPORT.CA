@@ -1,7 +1,7 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { Truck, Globe2, MapPinned, CalendarClock, Construction, Snowflake, Container, ShieldCheck, ArrowRight, CheckCircle2, Phone, Quote as QuoteIcon, Share2 } from "lucide-react";
+import { Truck, Globe2, MapPinned, CalendarClock, Construction, Snowflake, Container, ShieldCheck, ArrowRight, CheckCircle2, Phone, Quote as QuoteIcon, Share2, Volume2, VolumeX } from "lucide-react";
 import Marquee from "@/components/Marquee";
 import LogoWatermark from "@/components/LogoWatermark";
 import CoverageSection from "@/components/CoverageSection";
@@ -18,12 +18,18 @@ import { SITE, IMAGES } from "@/data/site";
 import { copyText } from "@/lib/copy";
 import { useLang } from "@/i18n";
 import RotatingImage from "@/components/RotatingImage";
-import LogoFilm from "@/components/LogoFilm";
 import { toast } from "sonner";
+
+const prefersReducedMotion = () =>
+  typeof window !== "undefined" &&
+  window.matchMedia &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const SERVICE_ICONS = [Truck, Construction, Globe2, MapPinned, CalendarClock, Snowflake, Container];
 const FLEET_PHOTOS = [IMAGES.fleetFront, IMAGES.fleetSide, IMAGES.oversize, IMAGES.fleetPair, IMAGES.fleetWinter, IMAGES.fleetLowboy, IMAGES.fleetNight, IMAGES.fleetForest];
 const HOME_COPY_CLASS = "text-base leading-relaxed text-slate-100 sm:text-lg";
+const HERO_VIDEO = "/videos/featured.mp4";
+const HERO_POSTER = "/images/truck-photo.jpg";
 
 const CustomerDiscountSection = () => {
   const { d } = useLang();
@@ -88,15 +94,141 @@ const CustomerDiscountSection = () => {
 
 const Hero = () => {
   const ref = useRef(null);
+  const videoRef = useRef(null);
+  const soundBlocked = useRef(false);
+  const userMuted = useRef(false);
+  const inView = useRef(true);
   const { d } = useLang();
+  const copy = d.home.featuredFilm;
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
   const scale = useTransform(scrollYProgress, [0, 1], [1, 1.12]);
+  const [reducedMotion, setReducedMotion] = useState(prefersReducedMotion);
+  const [muted, setMuted] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onChange = () => setReducedMotion(media.matches);
+    onChange();
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, []);
+
+  useEffect(() => {
+    if (reducedMotion) return undefined;
+    const video = videoRef.current;
+    const node = ref.current;
+    if (!video || !node) return undefined;
+
+    const playWithPreferredSound = async () => {
+      video.playsInline = true;
+      const wantSound = !userMuted.current && !soundBlocked.current;
+      if (wantSound) {
+        video.muted = false;
+        video.defaultMuted = false;
+        try {
+          await video.play();
+          setMuted(false);
+          return;
+        } catch {
+          soundBlocked.current = true;
+        }
+      }
+      video.muted = true;
+      video.defaultMuted = true;
+      setMuted(true);
+      try {
+        await video.play();
+      } catch {}
+    };
+
+    playWithPreferredSound();
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const visible = Boolean(entry?.isIntersecting && entry.intersectionRatio >= 0.2);
+        inView.current = visible;
+        if (visible) {
+          playWithPreferredSound();
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: [0, 0.2, 0.5] }
+    );
+    observer.observe(node);
+
+    const unlockSound = (event) => {
+      if (event?.target?.closest?.('[data-testid="hero-sound-btn"]')) return;
+      if (!soundBlocked.current || userMuted.current) return;
+      const current = videoRef.current;
+      if (!current) return;
+      current.muted = false;
+      current.defaultMuted = false;
+      setMuted(false);
+      soundBlocked.current = false;
+      if (inView.current) {
+        current.play().catch(() => {
+          current.muted = true;
+          current.defaultMuted = true;
+          setMuted(true);
+          soundBlocked.current = true;
+        });
+      }
+    };
+
+    window.addEventListener("pointerdown", unlockSound);
+    window.addEventListener("keydown", unlockSound);
+    window.addEventListener("touchstart", unlockSound, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("pointerdown", unlockSound);
+      window.removeEventListener("keydown", unlockSound);
+      window.removeEventListener("touchstart", unlockSound);
+    };
+  }, [reducedMotion]);
+
+  const toggleSound = (event) => {
+    event.stopPropagation();
+    const video = videoRef.current;
+    if (!video) return;
+    const nextMuted = !video.muted;
+    userMuted.current = nextMuted;
+    soundBlocked.current = false;
+    video.muted = nextMuted;
+    video.defaultMuted = nextMuted;
+    setMuted(nextMuted);
+    if (!nextMuted && inView.current) {
+      video.play().catch(() => {});
+    }
+  };
 
   return (
     <section ref={ref} className="relative flex min-h-[92vh] items-center overflow-hidden" data-testid="home-hero">
       <motion.div className="absolute inset-0" style={{ y, scale }}>
-        <RotatingImage images={[IMAGES.hero, IMAGES.aiHighway, IMAGES.aiConvoy]} alt="Majha Wala trucks on the road" className="h-full w-full" testid="home-hero-rotator" />
+        {reducedMotion ? (
+          <img
+            src={HERO_POSTER}
+            alt=""
+            className="h-full w-full object-cover"
+            data-testid="home-hero-still"
+          />
+        ) : (
+          <video
+            ref={videoRef}
+            className="h-full w-full object-cover"
+            src={HERO_VIDEO}
+            poster={HERO_POSTER}
+            autoPlay
+            loop
+            playsInline
+            preload="auto"
+            controls={false}
+            disablePictureInPicture
+            controlsList="nodownload nofullscreen noremoteplayback"
+            data-testid="home-hero-video"
+          />
+        )}
       </motion.div>
       <div className="absolute inset-0 bg-gradient-to-r from-[#0B132B] via-[#0B132B]/85 to-[#0B132B]/30" />
       <div className="absolute inset-0 bg-gradient-to-t from-[#0B132B] via-transparent to-[#0B132B]/60" />
@@ -193,6 +325,20 @@ const Hero = () => {
           ))}
         </motion.div>
       </div>
+
+      {!reducedMotion ? (
+        <button
+          type="button"
+          onPointerDown={(event) => event.stopPropagation()}
+          onClick={toggleSound}
+          data-testid="hero-sound-btn"
+          aria-label={muted ? copy.unmute : copy.mute}
+          aria-pressed={!muted}
+          className="absolute bottom-4 right-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-[#0B132B]/75 text-white shadow-lg shadow-black/40 ring-1 ring-white/20 transition-colors hover:bg-[#0B132B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
+        >
+          {muted ? <VolumeX size={18} /> : <Volume2 size={18} />}
+        </button>
+      ) : null}
     </section>
   );
 };
@@ -206,7 +352,6 @@ export default function Home() {
   return (
     <div data-testid="home-page">
       <Hero />
-      <LogoFilm />
       <Marquee />
       <TrustCredentials />
       <ShipperReach directoryOnly />
