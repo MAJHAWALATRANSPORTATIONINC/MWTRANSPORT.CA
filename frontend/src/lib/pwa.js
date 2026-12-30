@@ -1,6 +1,10 @@
 export const INSTALL_DISMISS_KEY = "mw-drivers-install-dismissed";
 export const DRIVER_APPLY_PATH = "/careers/driver";
 export const DRIVER_TRAINING_PATH = "/training";
+export const DRIVER_VIDEOS_PATH = "/driver/videos";
+export const DRIVER_PHOTOS_PATH = "/driver/photos";
+export const DRIVER_ENVELOPE_PATH = "/driver/envelope";
+export const DRIVER_EXPENSES_PATH = "/driver/expenses";
 
 export const isStandaloneDisplay = () => {
   if (typeof window === "undefined") return false;

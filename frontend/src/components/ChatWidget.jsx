@@ -5,6 +5,7 @@ import { API, BACKEND_URL, SITE } from "@/data/site";
 import { getFaqReply } from "@/data/faqAssistant";
 import { useLang } from "@/i18n";
 import { isStandaloneDisplay } from "@/lib/pwa";
+import { loadDraft } from "@/lib/driverStore";
 
 const BACKEND_TIMEOUT_MS = 12000;
 
@@ -55,9 +56,16 @@ export default function ChatWidget() {
         return;
       }
 
+      const driverMode = isStandaloneDisplay();
+      let context = "";
+      if (driverMode) {
+        const strip = (value) => JSON.parse(JSON.stringify(value || {}, (key, item) => (key === "dataUrl" || key === "blob" || key === "pdfBlob" ? undefined : item)));
+        const [envelope, expense, photos] = await Promise.all([loadDraft("envelope"), loadDraft("expense"), loadDraft("photos")]);
+        context = JSON.stringify({ envelope: strip(envelope), expense: strip(expense), photos: strip(photos) }).slice(0, 5500);
+      }
       const { data } = await axios.post(
         `${API}/chat`,
-        { session_id: sessionRef.current, message: msg },
+        { session_id: sessionRef.current, message: msg, mode: driverMode ? "driver" : "site", lang, context },
         { timeout: BACKEND_TIMEOUT_MS },
       );
       const reply = cleanReply(data?.reply);
