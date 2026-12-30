@@ -14,13 +14,30 @@ const emptyLoad = () => ({
   id: newId(),
   date: "",
   tripNo: "",
+  po: "",
   fromCity: "",
   toCity: "",
+  miles: "",
   trailer: "",
   seal: "",
   bol: "",
   photos: [],
+  fuels: [],
 });
+
+const normalizeEnvelope = (saved) => {
+  const base = emptyDraft();
+  const next = { ...base, ...(saved || {}) };
+  const source = next.trips?.length ? next.trips : next.loads?.length ? next.loads : [emptyLoad()];
+  next.trips = source.map((trip, index) => ({
+    ...emptyLoad(),
+    ...trip,
+    id: trip.id || newId(),
+    fuels: trip.fuels || (index === 0 ? next.fuels || [] : []),
+  }));
+  next.loads = next.trips;
+  return next;
+};
 
 const emptyFuel = () => ({
   id: newId(),
@@ -49,6 +66,7 @@ const emptyDraft = () => {
     startOdometer: "",
     endOdometer: "",
     loads: [emptyLoad()],
+    trips: [emptyLoad()],
     fuels: [emptyFuel()],
     comments: "",
     advances: [emptyAdvance(), emptyAdvance(), emptyAdvance()],
@@ -70,10 +88,11 @@ export default function DriverEnvelope() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     loadDraft("envelope").then((saved) => {
-      const next = saved ? { ...emptyDraft(), ...saved } : emptyDraft();
+      const next = normalizeEnvelope(saved);
       if (params.get("trip") || params.get("truck")) {
         next.truckNo = params.get("truck") || next.truckNo;
-        next.loads = [{ ...(next.loads?.[0] || emptyLoad()), tripNo: params.get("trip") || "", fromCity: params.get("from") || "", toCity: params.get("to") || "", trailer: params.get("trailer") || "" }];
+        next.trips = [{ ...(next.trips?.[0] || emptyLoad()), tripNo: params.get("trip") || "", fromCity: params.get("from") || "", toCity: params.get("to") || "", trailer: params.get("trailer") || "" }];
+        next.loads = next.trips;
       }
       setDraft(next);
     });
@@ -94,7 +113,20 @@ export default function DriverEnvelope() {
   );
 
   const updateLoad = (id, patch) =>
-    setDraft((prev) => ({ ...prev, loads: prev.loads.map((load) => (load.id === id ? { ...load, ...patch } : load)) }));
+    setDraft((prev) => {
+      const trips = (prev.trips || prev.loads).map((load) => (load.id === id ? { ...load, ...patch } : load));
+      return { ...prev, trips, loads: trips };
+    });
+  const moveTrip = (index, direction) =>
+    setDraft((prev) => {
+      const trips = [...(prev.trips || prev.loads)];
+      const next = index + direction;
+      if (next < 0 || next >= trips.length) return prev;
+      [trips[index], trips[next]] = [trips[next], trips[index]];
+      return { ...prev, trips, loads: trips };
+    });
+  const tripMiles = (trip) => Number(trip.miles) || 0;
+  const tripFuel = (trip) => (trip.fuels || []).reduce((sum, fuel) => sum + (Number(fuel.amount) || 0), 0);
   const updateFuel = (id, patch) =>
     setDraft((prev) => ({ ...prev, fuels: prev.fuels.map((fuel) => (fuel.id === id ? { ...fuel, ...patch } : fuel)) }));
   const updateAdvance = (id, patch) =>
@@ -164,8 +196,10 @@ export default function DriverEnvelope() {
         `End Date: ${draft.endDate || ""}`,
         `Start Odometer: ${draft.startOdometer || ""}`,
         `End Odometer: ${draft.endOdometer || ""}`,
-        `Loads: ${(draft.loads || []).length}`,
-        `Fuel stops: ${(draft.fuels || []).length}`,
+        `Trips: ${(draft.trips || draft.loads || []).length}`,
+        ...(draft.trips || draft.loads || []).map((trip, index) => `Trip ${index + 1}: ${trip.tripNo || ""} PO ${trip.po || ""} ${trip.fromCity || ""}-${trip.toCity || ""} ${trip.date || ""} miles ${trip.miles || ""} BOL ${trip.bol || ""} seal ${trip.seal || ""} fuel ${(trip.fuels || []).length}`),
+        `Envelope miles: ${(draft.trips || []).reduce((sum, trip) => sum + (Number(trip.miles) || 0), 0)}`,
+        `Fuel stops: ${(draft.trips || []).reduce((sum, trip) => sum + (trip.fuels || []).length, 0) || (draft.fuels || []).length}`,
       ].join("\n");
       const sendResult = await submitDriverPacket({
         kind: "envelope",
@@ -278,23 +312,42 @@ export default function DriverEnvelope() {
         </div>
 
         <h2 className="mt-5 text-center text-sm font-bold">{ENVELOPE_PAPER.loadTitle}</h2>
-        {draft.loads.map((load, i) => (
+        {(draft.trips || draft.loads).map((load, i) => (
           <div key={load.id} className="mt-2 border border-black p-2" data-testid={`envelope-load-${i}`}>
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <p className="text-xs font-bold">Trip {i + 1}</p>
+              <div className="flex gap-1">
+                <button type="button" className="min-h-11 px-2 text-xs" onClick={() => moveTrip(i, -1)}>Up</button>
+                <button type="button" className="min-h-11 px-2 text-xs" onClick={() => moveTrip(i, 1)}>Down</button>
+                <button type="button" className="min-h-11 px-2 text-xs" data-testid={`envelope-remove-trip-${i}`} onClick={() => setDraft((prev) => { const trips = (prev.trips || prev.loads).filter((item) => item.id !== load.id); return { ...prev, trips: trips.length ? trips : [emptyLoad()], loads: trips.length ? trips : [emptyLoad()] }; })}>Remove</button>
+              </div>
+            </div>
             <div className="grid gap-2 sm:grid-cols-2">
               <input className="border border-slate-400 px-2 py-2 text-sm" placeholder={ENVELOPE_PAPER.loadColumns[0]} type="date" value={load.date} onChange={(e) => updateLoad(load.id, { date: e.target.value })} />
               <input className="border border-slate-400 px-2 py-2 text-sm" placeholder={ENVELOPE_PAPER.loadColumns[1]} data-testid={`envelope-trip-${i}`} value={load.tripNo} onChange={(e) => updateLoad(load.id, { tripNo: e.target.value })} />
+              <input className="border border-slate-400 px-2 py-2 text-sm" placeholder="Load / PO" value={load.po || ""} onChange={(e) => updateLoad(load.id, { po: e.target.value })} />
+              <input className="border border-slate-400 px-2 py-2 text-sm" placeholder="Miles" value={load.miles || ""} onChange={(e) => updateLoad(load.id, { miles: e.target.value })} />
               <input className="border border-slate-400 px-2 py-2 text-sm" placeholder={ENVELOPE_PAPER.loadColumns[2]} value={load.fromCity} onChange={(e) => updateLoad(load.id, { fromCity: e.target.value })} />
               <input className="border border-slate-400 px-2 py-2 text-sm" placeholder={ENVELOPE_PAPER.loadColumns[3]} value={load.toCity} onChange={(e) => updateLoad(load.id, { toCity: e.target.value })} />
               <input className="border border-slate-400 px-2 py-2 text-sm" placeholder={ENVELOPE_PAPER.loadColumns[4]} value={load.trailer} onChange={(e) => updateLoad(load.id, { trailer: e.target.value })} />
               <input className="border border-slate-400 px-2 py-2 text-sm" placeholder={ENVELOPE_PAPER.loadColumns[5]} value={load.seal} onChange={(e) => updateLoad(load.id, { seal: e.target.value })} />
               <input className="border border-slate-400 px-2 py-2 text-sm sm:col-span-2" placeholder={copy.bolOptional} value={load.bol} onChange={(e) => updateLoad(load.id, { bol: e.target.value })} />
             </div>
+            <p className="mt-2 text-xs font-semibold">Trip miles {tripMiles(load)} · Trip fuel {tripFuel(load).toFixed(2)}</p>
+            {(load.fuels || []).map((fuel) => (
+              <div key={fuel.id} className="mt-2 grid grid-cols-2 gap-1">
+                <input className="border border-slate-400 px-2 py-2 text-sm" placeholder="Fuel vendor" value={fuel.vendor} onChange={(e) => updateLoad(load.id, { fuels: load.fuels.map((item) => item.id === fuel.id ? { ...item, vendor: e.target.value } : item) })} />
+                <input className="border border-slate-400 px-2 py-2 text-sm" placeholder="Amount" value={fuel.amount} onChange={(e) => updateLoad(load.id, { fuels: load.fuels.map((item) => item.id === fuel.id ? { ...item, amount: e.target.value } : item) })} />
+              </div>
+            ))}
+            <button type="button" className="mt-2 min-h-11 text-xs font-semibold text-orange-700" onClick={() => updateLoad(load.id, { fuels: [...(load.fuels || []), emptyFuel()] })}>Add trip fuel</button>
             <div className="mt-2">
               <PhotoCapture photos={load.photos} onChange={(photos) => updateLoad(load.id, { photos })} stampLines={[...stampLines, load.trailer, load.seal].filter(Boolean)} labels={copy} testid={`envelope-load-photos-${i}`} />
             </div>
           </div>
         ))}
-        <button type="button" onClick={() => setDraft({ ...draft, loads: [...draft.loads, emptyLoad()] })} className="mt-2 text-sm font-semibold text-orange-700" data-testid="envelope-add-load">{copy.addLoad}</button>
+        <button type="button" onClick={() => setDraft((prev) => { const trips = [...(prev.trips || prev.loads), emptyLoad()]; return { ...prev, trips, loads: trips }; })} className="mt-2 min-h-11 text-sm font-semibold text-orange-700" data-testid="envelope-add-load">Add trip</button>
+        <p className="mt-2 text-xs font-bold" data-testid="envelope-totals">Envelope miles {(draft.trips || []).reduce((sum, trip) => sum + tripMiles(trip), 0)} · Envelope fuel {(draft.trips || []).reduce((sum, trip) => sum + tripFuel(trip), 0).toFixed(2)}</p>
 
         <h2 className="mt-5 text-center text-sm font-bold">{ENVELOPE_PAPER.fuelTitle}</h2>
         {draft.fuels.map((fuel, i) => (

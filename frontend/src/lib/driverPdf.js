@@ -119,8 +119,8 @@ export const buildEnvelopePdf = async (draft) => {
       x += loadWidths[i];
     });
     y += 8;
-    if (load.bol) {
-      drawCell(doc, 12, y, 186, 6, `Ref / BOL: ${load.bol}`, { size: 7 });
+    if (load.bol || load.po || load.miles) {
+      drawCell(doc, 12, y, 186, 6, `Trip ${load.tripNo || ""}  PO ${load.po || ""}  BOL ${load.bol || ""}  Miles ${load.miles || ""}`, { size: 7 });
       y += 6;
     }
   });
@@ -142,7 +142,11 @@ export const buildEnvelopePdf = async (draft) => {
     y += 8;
   };
   drawFuelHeader();
-  (draft.fuels || []).forEach((fuel) => {
+  const fuelRows = [
+    ...(draft.fuels || []),
+    ...((draft.trips || draft.loads || []).flatMap((trip) => (trip.fuels || []).map((fuel) => ({ ...fuel, vendor: `${trip.tripNo || "Trip"} ${fuel.vendor || ""}`.trim() })))),
+  ];
+  fuelRows.forEach((fuel) => {
     if (y > 270) {
       doc.addPage();
       y = 16;
