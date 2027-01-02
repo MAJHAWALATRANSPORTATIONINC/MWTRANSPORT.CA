@@ -51,6 +51,8 @@ import DriverOfflineBanner from "@/components/DriverOfflineBanner";
 import DriverHome from "@/pages/DriverHome";
 import Faq from "@/pages/Faq";
 import CarrierPacketPage from "@/pages/CarrierPacketPage";
+import Equipment from "@/pages/Equipment";
+import Lanes from "@/pages/Lanes";
 import { isDriverShellPath, isStandaloneDisplay } from "@/lib/pwa";
 
 const ScrollToTop = () => {
@@ -87,6 +89,8 @@ const AppRoutes = () => {
       <Route path="/contact" element={<Contact />} />
       <Route path="/faq" element={<Faq />} />
       <Route path="/carrier-packet" element={<CarrierPacketPage />} />
+      <Route path="/equipment" element={<Equipment />} />
+      <Route path="/lanes" element={<Lanes />} />
       <Route path="/careers" element={<Careers />} />
       <Route path="/terms" element={<Terms />} />
       <Route path="/privacy" element={<Privacy />} />

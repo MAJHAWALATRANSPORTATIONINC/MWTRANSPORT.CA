@@ -315,7 +315,7 @@ export const fr = {
     servicesH: "Services",
     legalH: "Légal",
     contactH: "Contact",
-    links: ["À propos", "Carrières / Chauffeurs", "Sécurité et conformité", "Formation des chauffeurs", "Appli chauffeur", "Demander une soumission", "Contact", "Options de paiement", "FAQ"],
+    links: ["À propos", "Carrières / Chauffeurs", "Sécurité et conformité", "Formation des chauffeurs", "Appli chauffeur", "Demander une soumission", "Contact", "Options de paiement", "FAQ", "Équipement", "Corridors"],
     serviceLinks: [
       "Fourgon sec / Marchandises générales",
       "Plateforme et hors gabarit",
@@ -850,7 +850,7 @@ export const fr = {
     headOffice: "Siège social",
     locations: [
       { label: "Siège social — Edmonton, Alb.", address: "Unit 401, 2624 Mill Woods Road East NW, Edmonton, AB T6L 5K7, Canada", map: "https://maps.google.com/maps?q=2624%20Mill%20Woods%20Road%20East%20NW%2C%20Edmonton%2C%20AB%20T6L%205K7&z=13&output=embed" },
-      { label: "Terminal Ontario — Vaughan, Ont.", address: "1139 Albion Vaughan Rd, Vaughan, ON L0J 1C0, Canada", map: "https://maps.google.com/maps?q=1139%20Albion%20Vaughan%20Rd%2C%20Vaughan%2C%20ON%20L0J%201C0&z=13&output=embed" },
+      { label: "Terminal Ontario — Vaughan, Ont.", address: "11339 Albion Vaughan Rd, Vaughan, ON L0J 1C0, Canada", map: "https://maps.google.com/maps?q=11339%20Albion%20Vaughan%20Rd%2C%20Vaughan%2C%20ON%20L0J%201C0&z=13&output=embed" },
       { label: "Cour additionnelle — Caledon, Ont.", address: "12151 Airport Rd, Caledon, ON L7C 2X3, Canada", map: "https://www.google.com/maps?q=12151+Airport+Rd,+Caledon,+ON+L7C+2X3,+Canada&output=embed" },
     ],
     mapTitle: "Majha Wala Transportation Inc. — Edmonton, Alb.",
