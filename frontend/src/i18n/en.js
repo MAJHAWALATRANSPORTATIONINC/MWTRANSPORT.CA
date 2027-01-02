@@ -10,6 +10,7 @@ export const en = {
     careers: "Apply Now",
     pay: "Pay",
     contact: "Contact",
+    faq: "FAQ",
   },
   chat: {
     title: "MW Assistant",
@@ -314,7 +315,7 @@ export const en = {
     servicesH: "Services",
     legalH: "Legal",
     contactH: "Contact",
-    links: ["About Us", "Careers / Drivers", "Safety & Compliance", "Driver Training", "Driver App", "Request a Quote", "Contact", "Payment Options"],
+    links: ["About Us", "Careers / Drivers", "Safety & Compliance", "Driver Training", "Driver App", "Request a Quote", "Contact", "Payment Options", "FAQ"],
     serviceLinks: [
       "Dry Van / General Freight",
       "Flatbed & Oversize",
@@ -1097,6 +1098,8 @@ export const en = {
     items: [
       "USDOT #4163476",
       "MC #1600290",
+      "CTPAT-approved carrier",
+      "$750,000 BIPD insurance",
       "Canada ↔ USA Cross-Border Authority",
       "24/7 Live Dispatch & GPS Tracking",
       "CAD & USD Billing",

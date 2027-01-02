@@ -10,6 +10,7 @@ export const fr = {
     driverApp: "Appli chauffeur",
     pay: "Payer",
     contact: "Contact",
+    faq: "FAQ",
   },
   chat: {
     title: "Assistant MW",
@@ -314,7 +315,7 @@ export const fr = {
     servicesH: "Services",
     legalH: "Légal",
     contactH: "Contact",
-    links: ["À propos", "Carrières / Chauffeurs", "Sécurité et conformité", "Formation des chauffeurs", "Appli chauffeur", "Demander une soumission", "Contact", "Options de paiement"],
+    links: ["À propos", "Carrières / Chauffeurs", "Sécurité et conformité", "Formation des chauffeurs", "Appli chauffeur", "Demander une soumission", "Contact", "Options de paiement", "FAQ"],
     serviceLinks: [
       "Fourgon sec / Marchandises générales",
       "Plateforme et hors gabarit",
@@ -1096,6 +1097,8 @@ export const fr = {
     items: [
       "USDOT #4163476",
       "MC #1600290",
+      "Transporteur approuvé CTPAT",
+      "Assurance BIPD de 750 000 $",
       "Autorité transfrontalière Canada ↔ USA",
       "Répartition 24/7 et suivi GPS",
       "Facturation CAD et USD",

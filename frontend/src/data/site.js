@@ -102,4 +102,5 @@ export const NAV_LINKS = [
   { to: "/careers", key: "careers" },
   { to: "/pay", key: "pay" },
   { to: "/contact", key: "contact" },
+  { to: "/faq", key: "faq" },
 ];

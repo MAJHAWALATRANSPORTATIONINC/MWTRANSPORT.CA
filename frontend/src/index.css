@@ -9,13 +9,42 @@
   color: #0f172a;
 }
 .driver-shell-light .bg-\[\#111827\],
-.driver-shell-light .bg-\[\#0B132B\] {
+.driver-shell-light .bg-\[\#0B132B\],
+.driver-shell-light .bg-\[\#0E1730\],
+.driver-shell-light .bg-\[\#0F1D17\],
+.driver-shell-light .bg-\[\#080E1F\],
+.driver-shell-light .bg-slate-800,
+.driver-shell-light .bg-slate-900,
+.driver-shell-light thead {
+  background-color: #ffffff !important;
+  color: #0f172a;
+}
+.driver-shell-light .bg-\[\#111827\] .text-white,
+.driver-shell-light .bg-\[\#0E1730\] .text-white,
+.driver-shell-light .bg-\[\#0E1730\] .text-slate-200,
+.driver-shell-light .bg-\[\#0E1730\] .text-slate-300,
+.driver-shell-light .bg-\[\#0E1730\] .text-slate-400,
+.driver-shell-light .bg-\[\#111827\] .text-slate-200,
+.driver-shell-light .bg-\[\#111827\] .text-slate-300,
+.driver-shell-light .bg-\[\#111827\] .text-slate-400,
+.driver-shell-light thead,
+.driver-shell-light thead * {
+  color: #0f172a !important;
+}
+.driver-shell-light main .text-slate-400,
+.driver-shell-light main .text-slate-500 {
+  color: #334155;
+}
+.driver-shell-light main a.border-slate-700,
+.driver-shell-light main button.border-slate-700 {
+  color: #0f172a;
+  border-color: #94a3b8;
   background: #ffffff;
 }
-.driver-shell-light main .text-white,
-.driver-shell-light main .text-slate-200,
-.driver-shell-light main .text-slate-300 {
-  color: #0f172a;
+.driver-shell-light .bg-\[\#0E1730\] .text-orange-400,
+.driver-shell-light .bg-\[\#111827\] .text-orange-400,
+.driver-shell-light .text-amber-300 {
+  color: #9a3412 !important;
 }
 .driver-shell-light [data-testid="driver-app-tabs"] {
   background: #0b132b !important;

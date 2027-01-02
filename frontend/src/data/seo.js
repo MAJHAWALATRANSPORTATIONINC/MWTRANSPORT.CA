@@ -54,6 +54,16 @@ export const SEO = {
     description: "Install the MW Drivers app for training, trip envelopes, expenses, photos, videos, and the driver application.",
     path: "/driver-app",
   },
+  faq: {
+    title: "FAQ | Authority, Quotes, Payments — MajhaWalaTransport.com",
+    description: "Answers about MW Transport quotes, dispatch, USDOT 4163476, MC 1600290, CTPAT, insurance, offices, payments, careers, and driver training.",
+    path: "/faq",
+  },
+  "carrier-packet": {
+    title: "Carrier Packet | USDOT 4163476 — MajhaWalaTransport.com",
+    description: "Request the Majha Wala Transportation Inc. carrier packet. USDOT 4163476 · MC 1600290.",
+    path: "/carrier-packet",
+  },
   training: {
     title: "Driver Training Portal | 8 Compliance Chapters — MajhaWalaTransport.com",
     description: "Chapter-by-chapter commercial driver training for Majha Wala Transportation: inspections, HOS/ELD, cargo, customs, defensive driving, winter, emergencies and fatigue, with quizzes and a printable completion record.",

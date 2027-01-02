@@ -49,6 +49,8 @@ import DriverAppTabs from "@/components/DriverAppTabs";
 import DriverAppHeader from "@/components/DriverAppHeader";
 import DriverOfflineBanner from "@/components/DriverOfflineBanner";
 import DriverHome from "@/pages/DriverHome";
+import Faq from "@/pages/Faq";
+import CarrierPacketPage from "@/pages/CarrierPacketPage";
 import { isDriverShellPath, isStandaloneDisplay } from "@/lib/pwa";
 
 const ScrollToTop = () => {
@@ -83,6 +85,8 @@ const AppRoutes = () => {
       <Route path="/about" element={<About />} />
       <Route path="/quote" element={<Quote />} />
       <Route path="/contact" element={<Contact />} />
+      <Route path="/faq" element={<Faq />} />
+      <Route path="/carrier-packet" element={<CarrierPacketPage />} />
       <Route path="/careers" element={<Careers />} />
       <Route path="/terms" element={<Terms />} />
       <Route path="/privacy" element={<Privacy />} />
