@@ -191,9 +191,11 @@ for (const page of pages) {
   if (page.route === "/") {
     fs.writeFileSync(path.join(buildDir, "index.html"), html);
   } else {
-    const dir = path.join(buildDir, page.route.slice(1));
+    const slug = page.route.slice(1);
+    const dir = path.join(buildDir, slug);
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, "index.html"), html);
+    fs.writeFileSync(path.join(buildDir, `${slug}.html`), html);
   }
 }
 
