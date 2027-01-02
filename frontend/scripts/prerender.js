@@ -191,9 +191,9 @@ for (const page of pages) {
   if (page.route === "/") {
     fs.writeFileSync(path.join(buildDir, "index.html"), html);
   } else {
-    const dir = path.join(buildDir, page.route.slice(1));
-    fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, "index.html"), html);
+    // Render's SPA rewrite sends /services to index.html, but an exact file
+    // named "services" is served for that URL. A directory would only match /services/.
+    fs.writeFileSync(path.join(buildDir, page.route.slice(1)), html);
   }
 }
 
