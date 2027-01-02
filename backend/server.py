@@ -25,7 +25,7 @@ logger = logging.getLogger("mwtransport.chat")
 CHAT_SYSTEM = """You are MW Assistant, the official AI assistant of Majha Wala Transportation Inc. (brand: MW Transport, mwtransport.ca). Majha Wala Transportation is a cross-border trucking carrier based in Canada.
 
 COMPANY FACTS:
-- Since 2020. HQ: Unit 401, 2624 Mill Woods Road East NW, Edmonton, AB T6L 5K7. Ontario terminals: 1139 Albion Vaughan Rd, Vaughan, ON L0J 1C0 and 12151 Airport Rd, Caledon, ON L7C 2X3. Also operates in Winnipeg, MB.
+- Since 2020. HQ: Unit 401, 2624 Mill Woods Road East NW, Edmonton, AB T6L 5K7. Ontario terminals: 11339 Albion Vaughan Rd, Vaughan, ON L0J 1C0 and 12151 Airport Rd, Caledon, ON L7C 2X3. Also operates in Winnipeg, MB.
 - Authority: USDOT 4163476, MC 1600290, interstate + cross-border (Canada/USA). Insurance: $750,000 BIPD.
 - FMCSA compliant; 0% vehicle out-of-service rate (national average ~22%).
 - CTPAT-approved carrier (U.S. CBP trusted-trader security program): fewer border inspections, priority processing, secure supply chain.

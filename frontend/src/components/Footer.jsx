@@ -5,7 +5,7 @@ import { useLang } from "@/i18n";
 
 export default function Footer() {
   const { d } = useLang();
-  const linkTargets = ["/about", "/careers", "/safety", "/training", "/driver-app", "/quote", "/contact", "/pay", "/faq"];
+  const linkTargets = ["/about", "/careers", "/safety", "/training", "/driver-app", "/quote", "/contact", "/pay", "/faq", "/equipment", "/lanes"];
   const legalTargets = ["/terms", "/privacy"];
   const legalTestIds = ["footer-link-terms", "footer-link-privacy"];
 
@@ -84,7 +84,7 @@ export default function Footer() {
             </li>
             <li className="flex gap-3">
               <MapPin size={16} className="mt-0.5 shrink-0 text-orange-500" />
-              <span data-testid="footer-address-vaughan">Vaughan Terminal — 1139 Albion Vaughan Rd, Vaughan, ON L0J 1C0</span>
+              <span data-testid="footer-address-vaughan">Vaughan Terminal — 11339 Albion Vaughan Rd, Vaughan, ON L0J 1C0</span>
             </li>
             <li className="flex gap-3">
               <Phone size={16} className="mt-0.5 shrink-0 text-orange-500" />

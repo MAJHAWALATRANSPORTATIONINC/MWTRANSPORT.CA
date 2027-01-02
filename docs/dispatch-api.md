@@ -57,7 +57,7 @@ curl -sS -X POST "$API_BASE/api/dispatch/loads" \
       {
         "type": "delivery",
         "company": "Vaughan terminal",
-        "address": "1139 Albion Vaughan Rd",
+        "address": "11339 Albion Vaughan Rd",
         "city": "Vaughan",
         "region": "ON",
         "appointment": "2027-01-02 14:00"
