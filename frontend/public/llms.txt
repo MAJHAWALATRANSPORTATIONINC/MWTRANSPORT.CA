@@ -1,6 +1,6 @@
 # MWtransport.ca
 
-MWtransport.ca is the website of Majha Wala Transportation Inc., an asset-based motor carrier headquartered in Edmonton, Alberta, with an Ontario terminal in Vaughan. Established in 2020, the company hauls freight coast to coast across Canada and throughout the United States, with cross-border Canada–USA operations as a specialty.
+MWtransport.ca is the website of Majha Wala Transportation Inc., an asset-based motor carrier headquartered at Unit 401, 2624 Mill Woods Road East NW, Edmonton, AB T6L 5K7, with an Ontario terminal at 11339 Albion Vaughan Rd, Vaughan, ON L0J 1C0. Established in 2020, the company hauls freight coast to coast across Canada and throughout the United States, with cross-border Canada–USA operations as a specialty.
 
 ## Services
 - Dry van / general freight (53' trailers)
@@ -19,6 +19,9 @@ USDOT 4163476 · MC 1600290 · $750,000 BIPD liability insurance · FMCSA-compli
 ## Key pages
 - / — homepage with coverage map and fleet photos. Discounts for selected customers: We offer some customers up to 10% off an invoice, to a maximum of $250. We choose who receives it, and we'll contact you directly if you're selected. Not every customer will receive a discount. Like working with us? Share our website with someone who needs freight moved. We appreciate it, but sharing doesn't earn or guarantee a discount.
 - /services — full service details
+- /equipment — 53-foot dry van fleet, standard van dimensions, power-only and drop-and-hook, ELD, CTPAT, USDOT 4163476, MC 1600290
+- /lanes — recurring corridors: Ontario and Pennsylvania, Ontario and the US Midwest, Ontario and Quebec with Alberta, and Ontario with Atlantic Canada and Quebec
+- /faq — frequently asked questions
 - /safety — safety program and FMCSA record
 - /training — chapter-by-chapter commercial driver training portal with quizzes and a printable completion record
 - /about — company story and ownership

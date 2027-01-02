@@ -42,7 +42,7 @@ const pages = [
     body: [
       "How do I get a freight quote? Use /quote or email dispatch@mwtransport.ca. Call (269) 325-1241 or (647) 375-6899.",
       "What authority and insurance does the carrier hold? USDOT 4163476, MC 1600290, Canada–USA cross-border authority, $750,000 BIPD insurance, CTPAT-approved carrier.",
-      "Where are the offices? Unit 401, 2624 Mill Woods Road East NW, Edmonton, AB T6L 5K7. Ontario terminals: 1139 Albion Vaughan Rd, Vaughan, ON L0J 1C0 and 12151 Airport Rd, Caledon, ON L7C 2X3.",
+      "Where are the offices? Unit 401, 2624 Mill Woods Road East NW, Edmonton, AB T6L 5K7. Ontario terminals: 11339 Albion Vaughan Rd, Vaughan, ON L0J 1C0 and 12151 Airport Rd, Caledon, ON L7C 2X3.",
       "How can an invoice be paid? See /pay. Remittances go to accounts@mwtransport.ca. Interac e-Transfer goes to Acc@mwtransport.ca.",
     ],
   },
@@ -62,7 +62,7 @@ const pages = [
       "Dispatch 24/7: (269) 325-1241. Ontario line: (647) 375-6899.",
       "Email dispatch@mwtransport.ca.",
       "Head office: Unit 401, 2624 Mill Woods Road East NW, Edmonton, AB T6L 5K7, Canada.",
-      "Ontario terminal: 1139 Albion Vaughan Rd, Vaughan, ON L0J 1C0.",
+      "Ontario terminal: 11339 Albion Vaughan Rd, Vaughan, ON L0J 1C0.",
     ],
   },
   {
@@ -128,6 +128,30 @@ const pages = [
     h1: "Privacy policy",
     body: ["How Majha Wala Transportation Inc. handles personal information on this website."],
   },
+  {
+    route: "/equipment",
+    title: "53-Foot Dry Van Equipment",
+    description: "Majha Wala Transportation 53-foot dry van fleet, power-only and drop-and-hook, ELD, CTPAT, USDOT 4163476, MC 1600290.",
+    h1: "53-foot dry van equipment",
+    body: [
+      credentials,
+      "Majha Wala Transportation Inc. runs 53-foot dry van trailers for palletized, boxed, and floor-loaded general freight.",
+      "Standard 53-foot dry van interior dimensions are about 52 ft 6 in long, 98 to 100 in wide, and 108 to 110 in high, with typical capacity of about 26 standard pallets.",
+      "Power-only and drop-and-hook capability. ELD-equipped power units. Temperature-controlled capacity is available on selected loads.",
+    ],
+  },
+  {
+    route: "/lanes",
+    title: "Freight Lanes",
+    description: "Recurring MW Transport corridors across Ontario, Pennsylvania, the US Midwest, Alberta, Quebec, and Atlantic Canada.",
+    h1: "Freight lanes",
+    body: [
+      "Ontario to Pennsylvania, cross-border.",
+      "Ontario to the US Midwest: Ohio, Indiana, Illinois, Minnesota, Nebraska, and Missouri.",
+      "Ontario and Quebec to Alberta: GTA and Vaughan, and Montreal, to Calgary and Edmonton.",
+      "Ontario to Atlantic Canada and Quebec: New Brunswick, Nova Scotia, and Quebec, including cross-border connections.",
+    ],
+  },
 ];
 
 const jsonLd = (page) => {
@@ -147,6 +171,18 @@ const jsonLd = (page) => {
       addressCountry: "CA",
     },
     areaServed: ["Canada", "United States"],
+    department: {
+      "@type": "LocalBusiness",
+      name: "Majha Wala Transportation Inc. Vaughan Terminal",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "11339 Albion Vaughan Rd",
+        addressLocality: "Vaughan",
+        addressRegion: "ON",
+        postalCode: "L0J 1C0",
+        addressCountry: "CA",
+      },
+    },
     identifier: [
       { "@type": "PropertyValue", name: "USDOT", value: "4163476" },
       { "@type": "PropertyValue", name: "MC", value: "1600290" },

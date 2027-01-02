@@ -19,6 +19,10 @@ export default function Services() {
     <div data-testid="services-page">
       <PageHero images={[IMAGES.aiReefer, IMAGES.aiChassis, IMAGES.aiConvoy, IMAGES.aiFlatbed]} eyebrow={p.hero.eyebrow} title={p.hero.title} description={p.hero.description} />
       <TrustCredentials />
+      <p className="mx-auto flex max-w-7xl flex-wrap gap-4 px-4 pt-8 text-sm sm:px-6">
+        <Link to="/equipment" className="text-orange-400" data-testid="services-equipment-link">53-foot dry van equipment</Link>
+        <Link to="/lanes" className="text-orange-400" data-testid="services-lanes-link">Freight lanes</Link>
+      </p>
 
       <section className="mx-auto max-w-7xl space-y-20 px-4 py-20 sm:px-6 lg:py-28 lg:space-y-28">
         {p.details.map((s, i) => {
