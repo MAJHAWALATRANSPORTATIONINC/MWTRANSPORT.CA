@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Truck, Globe2, MapPinned, CalendarClock, Construction, Snowflake, Container } from "lucide-react";
 import PageHero from "@/components/PageHero";
+import TrustCredentials from "@/components/TrustCredentials";
 import CoverageSection from "@/components/CoverageSection";
 import { Reveal, SectionHeading } from "@/components/Reveal";
 import { CustomsGraphic, EldGraphic, TrackingGraphic } from "@/components/graphics/OpsGraphics";
@@ -17,6 +18,7 @@ export default function Services() {
   return (
     <div data-testid="services-page">
       <PageHero images={[IMAGES.aiReefer, IMAGES.aiChassis, IMAGES.aiConvoy, IMAGES.aiFlatbed]} eyebrow={p.hero.eyebrow} title={p.hero.title} description={p.hero.description} />
+      <TrustCredentials />
 
       <section className="mx-auto max-w-7xl space-y-20 px-4 py-20 sm:px-6 lg:py-28 lg:space-y-28">
         {p.details.map((s, i) => {
