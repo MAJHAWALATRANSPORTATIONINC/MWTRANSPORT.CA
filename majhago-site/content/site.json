@@ -1,0 +1,523 @@
+{
+  "company": {
+    "legalName": "Majha Wala Transportation Inc.",
+    "shortName": "MajhaGo",
+    "primaryDomain": "majhago.com",
+    "aliasDomain": "majhewala.com",
+    "canonicalOrigin": "https://majhago.com",
+    "mainSite": "https://mwtransport.ca",
+    "mainSiteCareers": "https://mwtransport.ca/careers",
+    "mainSiteTraining": "https://mwtransport.ca/training",
+    "usdot": "4163476",
+    "mc": "1600290",
+    "emailDomainDefault": "majhago.com",
+    "emailDomainByHost": {
+      "majhewala.com": "majhewala.com",
+      "www.majhewala.com": "majhewala.com"
+    },
+    "mailboxes": [
+      { "id": "info", "local": "info", "label": "General enquiries" },
+      { "id": "dispatch", "local": "dispatch", "label": "Dispatch and quotes" },
+      { "id": "accounts", "local": "acc", "label": "Accounts" },
+      { "id": "tj", "local": "tj", "label": "TJ" }
+    ],
+    "phones": [
+      { "display": "(269) 325-1241", "href": "tel:+12693251241" },
+      { "display": "(647) 375-6899", "href": "tel:+16473756899" }
+    ],
+    "address": {
+      "line1": "Unit 401, 2624 Mill Woods Road East NW",
+      "city": "Edmonton",
+      "region": "AB",
+      "postal": "T6L 5K7",
+      "country": "Canada",
+      "full": "Unit 401, 2624 Mill Woods Road East NW, Edmonton, AB T6L 5K7"
+    },
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Unit+401%2C+2624+Mill+Woods+Road+East+NW%2C+Edmonton%2C+AB+T6L+5K7"
+  },
+  "nav": [
+    { "href": "/", "label": "Home", "id": "home" },
+    { "href": "/freight/", "label": "Freight", "id": "freight" },
+    { "href": "/coverage/", "label": "Where we run", "id": "coverage" },
+    { "href": "/about/", "label": "About", "id": "about" },
+    { "href": "/quote/", "label": "Quote", "id": "quote" },
+    { "href": "/contact/", "label": "Contact", "id": "contact" }
+  ],
+  "seo": {
+    "home": {
+      "title": "MajhaGo — Freight quotes from Majha Wala Transportation Inc.",
+      "description": "We haul dry van, flatbed, oversize, reefer and container freight across Canada and the United States. Call, email or ask us for a quote.",
+      "path": "/"
+    },
+    "freight": {
+      "title": "What we haul — dry van, flatbed, reefer and containers | MajhaGo",
+      "description": "We haul dry van and general freight, flatbed and oversize, reefer loads, and chassis or container moves for shippers in Canada and the USA.",
+      "path": "/freight/"
+    },
+    "coverage": {
+      "title": "Where we run — Canada and the USA | MajhaGo",
+      "description": "We are based in Edmonton, Alberta and move freight coast to coast in Canada and throughout the United States, including cross-border loads.",
+      "path": "/coverage/"
+    },
+    "about": {
+      "title": "About Majha Wala Transportation Inc. | MajhaGo",
+      "description": "We are Majha Wala Transportation Inc., a Canadian trucking company in Edmonton. USDOT 4163476, MC 1600290. Contact our dispatch team for freight.",
+      "path": "/about/"
+    },
+    "quote": {
+      "title": "Request a freight quote | MajhaGo",
+      "description": "Send us your lane details. The quote button opens an email to our dispatch team. Our phone numbers stay on the page if you prefer to call.",
+      "path": "/quote/"
+    },
+    "contact": {
+      "title": "Call or email dispatch | MajhaGo",
+      "description": "Call us at (269) 325-1241 or (647) 375-6899, or email info, dispatch, accounts or TJ. Edmonton office: Unit 401, 2624 Mill Woods Road East NW.",
+      "path": "/contact/"
+    },
+    "notFound": {
+      "title": "Page not found | MajhaGo",
+      "description": "That page is not on MajhaGo. Return home or contact our dispatch team.",
+      "path": "/404.html"
+    },
+    "terms": {
+      "title": "Terms and conditions | MajhaGo",
+      "description": "Terms and conditions of carriage for Majha Wala Transportation Inc., and promotion terms for MajhaGo.",
+      "path": "/terms/"
+    }
+  },
+  "copy": {
+    "skip": "Skip to content",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "callPrimary": "Call dispatch",
+    "emailDispatch": "Email dispatch",
+    "requestQuote": "Request a quote",
+    "mainSiteLabel": "mwtransport.ca",
+    "footerNote": "For careers and driver training, visit mwtransport.ca.",
+    "termsLink": "Terms and conditions",
+    "home": {
+      "eyebrow": "Majha Wala Transportation Inc. · Edmonton, Alberta",
+      "headline": "Tell us the lane. We will tell you if we can haul it.",
+      "lede": "We move dry van, flatbed, oversize, reefer and container freight across Canada and the United States. Call us, email dispatch, or send a quote request.",
+      "points": ["Dry van", "Flatbed and oversize", "Reefer", "Containers", "Canada–USA"],
+      "heroPhotoAlt": "White Volvo tractor with a dry van trailer parked among pine trees",
+      "heroPhotoCaption": "Our tractor and dry van.",
+      "whyTitle": "Why shippers call us",
+      "why": [
+        {
+          "title": "You reach the carrier",
+          "text": "We are Majha Wala Transportation Inc. Our legal name, USDOT 4163476 and MC 1600290 are on every page."
+        },
+        {
+          "title": "Dispatch is easy to reach",
+          "text": "Call either phone number, or write to general enquiries, dispatch, accounts or TJ. You do not need an account to ask about a load."
+        },
+        {
+          "title": "Clear freight types",
+          "text": "We haul dry van and general freight, flatbed and oversize, reefer, and chassis or container moves, including Canada–USA loads."
+        }
+      ],
+      "haulTitle": "What we haul",
+      "haulLede": "If your freight fits one of these, send us the origin, destination and commodity. Dispatch will answer from there.",
+      "whereTitle": "Where we run",
+      "whereLede": "We are based in Edmonton and haul coast to coast in Canada and throughout the United States, including loads that cross the border.",
+      "ctaTitle": "Ready to talk about a load?",
+      "ctaText": "Call either number, write dispatch, or open a quote email with the lane details filled in.",
+      "discountTitle": "Discounts for selected customers",
+      "discountText": "We offer some customers up to 10% off an invoice, to a maximum of $250. We choose who receives it, and we'll contact you directly if you're selected. Not every customer will receive a discount.",
+      "shareTitle": "Like working with us?",
+      "shareText": "Share our website with someone who needs freight moved. We appreciate it, but sharing doesn't earn or guarantee a discount.",
+      "shareButton": "Share our website",
+      "promotionTermsLink": "Promotion terms"
+    },
+    "freight": {
+      "eyebrow": "Freight",
+      "headline": "Freight we haul for shippers",
+      "lede": "We take dry van, flatbed, oversize, reefer, chassis and container work, plus Canada–USA cross-border loads. If your freight fits, send us the lane.",
+      "items": [
+        {
+          "id": "dry-van",
+          "title": "Dry van and general freight",
+          "text": "We haul enclosed van freight for palletized, boxed or floor-loaded goods. This is the core of our work.",
+          "photo": "/images/fleet-winter.jpg",
+          "alt": "Our blue Volvo tractor pulling a white dry van trailer on a winter lot"
+        },
+        {
+          "id": "flatbed",
+          "title": "Flatbed and oversize",
+          "text": "We haul open-deck freight, including oversize loads that need banners and a lowboy.",
+          "photo": "/images/fleet-lowboy.jpg",
+          "alt": "Our blue Volvo tractor with an oversize banner pulling a lowboy trailer"
+        },
+        {
+          "id": "reefer",
+          "title": "Reefer loads",
+          "text": "We haul refrigerated and temperature-sensitive freight, including food and perishable goods."
+        },
+        {
+          "id": "container",
+          "title": "Chassis and container",
+          "text": "We handle chassis and container moves, including port, rail and ramp work across our Canada–USA network.",
+          "photo": "/images/fleet-pair.jpg",
+          "alt": "Two of our Volvo tractors parked side by side"
+        },
+        {
+          "id": "cross-border",
+          "title": "Cross-border Canada–USA",
+          "text": "We hold USDOT 4163476 and MC 1600290 and haul interstate and cross-border freight between Canada and the United States.",
+          "photo": "/images/fleet-side.jpg",
+          "alt": "Side of our white Volvo tractor showing our name, USDOT and MC numbers"
+        }
+      ],
+      "noteTitle": "What to include when you write",
+      "note": "Send the origin, destination, commodity, weight or dimensions if you have them, and the pickup window. We do not haul hazardous materials.",
+      "photoOversizeAlt": "Our white Volvo tractor with a yellow OVERSIZE LOAD banner on the front bumper",
+      "photoOversizeCaption": "We haul oversize freight as well as dry van."
+    },
+    "coverage": {
+      "eyebrow": "Coverage",
+      "headline": "From our Edmonton base across Canada and the USA",
+      "lede": "We operate from Edmonton, Alberta and move freight coast to coast in Canada and throughout the United States.",
+      "canadaTitle": "Canada",
+      "canadaText": "We haul coast to coast, from British Columbia through to Newfoundland and Labrador. Our office is in Edmonton.",
+      "usaTitle": "United States",
+      "usaText": "We haul freight throughout the United States under USDOT 4163476 and MC 1600290.",
+      "borderTitle": "Cross-border",
+      "borderText": "We take Canada–USA loads. Put both ends of the lane in your quote request so dispatch can answer on the actual move.",
+      "officeTitle": "Office",
+      "officeText": "Mail and visits: Unit 401, 2624 Mill Woods Road East NW, Edmonton, AB T6L 5K7.",
+      "askTitle": "Not sure the lane is a fit?",
+      "askText": "Send us the cities anyway. A short call or email is faster than guessing from a map.",
+      "photoAlt": "Our white Volvo tractor facing the camera in the yard",
+      "photoCaption": "Based in Edmonton. Running Canada and USA freight."
+    },
+    "about": {
+      "eyebrow": "Who we are",
+      "headline": "Majha Wala Transportation Inc.",
+      "lede": "MajhaGo is the short name for this freight site. We are Majha Wala Transportation Inc., a Canadian trucking company with our office in Edmonton.",
+      "body": [
+        "We haul dry van and general freight, flatbed and oversize loads, reefer freight, and chassis or container moves. We run coast to coast in Canada and throughout the United States, including cross-border shipments.",
+        "Our operating numbers are USDOT 4163476 and MC 1600290. Reach dispatch at (269) 325-1241 or (647) 375-6899, or use the email addresses on the contact page.",
+        "Driver applications and the driver training portal are on mwtransport.ca. This site is for freight customers who want a clear way to call, email or request a quote."
+      ],
+      "factsTitle": "Company facts",
+      "photoAlt": "Two of our Volvo tractors parked in a yard",
+      "photoCaption": "Our trucks, ready for the next load."
+    },
+    "quote": {
+      "eyebrow": "Quote",
+      "headline": "Send the lane. Keep our numbers in view.",
+      "lede": "The button opens an email to dispatch. If you would rather call or write yourself, our phone numbers and email addresses stay on this page.",
+      "formTitle": "Quote details",
+      "name": "Your name",
+      "company": "Company",
+      "phone": "Phone",
+      "email": "Email",
+      "origin": "Origin city",
+      "destination": "Destination city",
+      "freightType": "Freight type",
+      "freightOptions": [
+        "Dry van / general freight",
+        "Flatbed",
+        "Oversize",
+        "Reefer",
+        "Chassis / container",
+        "Cross-border Canada–USA",
+        "Not sure yet"
+      ],
+      "weight": "Weight or dimensions (optional)",
+      "pickup": "Pickup window (optional)",
+      "notes": "Anything else dispatch should know",
+      "submit": "Open email to dispatch",
+      "requiredHint": "Name, phone, email, origin and destination are required.",
+      "afterTitle": "Your email app should open next",
+      "afterText": "If nothing opened, copy the details or write to dispatch yourself. Our phone numbers and email addresses stay on this page either way.",
+      "mailSubject": "Freight quote request — MajhaGo",
+      "asideTitle": "Prefer to talk now?",
+      "asideText": "Call or email dispatch directly. You do not need to use the form."
+    },
+    "contact": {
+      "eyebrow": "Contact",
+      "headline": "Call us or write to dispatch.",
+      "lede": "Use either phone number or one of the email addresses below. Our Edmonton office address is here if you need it for paperwork.",
+      "phonesTitle": "Phone",
+      "emailTitle": "Email",
+      "officeTitle": "Office",
+      "officeLink": "Open in Google Maps",
+      "hoursNote": "If you reach voicemail, leave your name, company, and the lane.",
+      "quotePrompt": "Have origin and destination ready? The quote page can draft the email for you.",
+      "photoAlt": "Side view of our white Volvo tractor with our lettering and authority numbers"
+    },
+    "notFound": {
+      "headline": "That page is not here.",
+      "lede": "The link may be old, or the address may have a typo. Start from the home page, or contact dispatch if you were trying to send a load.",
+      "home": "Back to MajhaGo home"
+    },
+    "terms": {
+      "pageTitle": "Terms and conditions",
+      "eyebrow": "Legal",
+      "carriageTitle": "Terms & Conditions of Carriage",
+      "sections": [
+        {
+          "title": "Acceptance of Terms",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "These Terms and Conditions of Carriage (the \"Terms\") apply to all shipments tendered to and accepted by Majha Wala Transportation Inc. (the \"Carrier\"). By tendering any shipment to the Carrier, the shipper, consignee and any other party with an interest in the shipment (collectively, the \"Shipper\") agree to be bound by these Terms, whether or not the Shipper has signed the Bill of Lading. No agent or employee of the Carrier is authorized to alter or waive these Terms except in a written agreement signed by an officer of the Carrier."
+            }
+          ]
+        },
+        {
+          "title": "Bill of Lading",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "The contract of carriage for each shipment is governed by the Bill of Lading issued for that shipment, together with these Terms. In the event of any conflict between the Bill of Lading and these Terms, the Bill of Lading shall prevail to the extent of the inconsistency. The Shipper is responsible for ensuring that the Bill of Lading accurately describes the goods, quantity, weight, origin, destination and any special instructions."
+            }
+          ]
+        },
+        {
+          "title": "Rates, Quotes and Accessorial Charges",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "Quoted rates are based on the information provided by the Shipper — origin, destination, weight, dimensions, commodity and required dates — and are subject to change if actual shipment characteristics differ. Unless expressly included in a written quote, additional services are billed as accessorial charges at the Carrier's prevailing rates, including but not limited to: stop-offs, detention, layovers, redelivery, reconsignment, inside pickup or delivery, lumper or labour services, tolls, border- or customs-related fees, storage, scale tickets and fuel surcharges. Accessorial charges are payable by the Shipper in accordance with the Payment Terms section of these Terms."
+            }
+          ]
+        },
+        {
+          "title": "Detention and Waiting Time",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "Free time for loading or unloading is limited to two (2) hours per pickup or delivery unless otherwise agreed in writing. Time beyond free time is billed as detention at the Carrier's prevailing hourly rate, charged in increments of fifteen (15) minutes. Detention incurred at border crossings, customs examinations or inspections caused by incomplete or inaccurate documentation is billable to the Shipper."
+            }
+          ]
+        },
+        {
+          "title": "Cancellations and Truck Order Not Used",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "A shipment may be cancelled without charge if the Carrier is notified before a unit is dispatched. If a unit has been dispatched, or arrives for loading, and the shipment is cancelled, not ready or unavailable (a \"Truck Order Not Used\" or \"TONU\"), the Carrier may charge a TONU fee plus any accrued mileage, tolls and expenses."
+            }
+          ]
+        },
+        {
+          "title": "Loading, Unloading and Count",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "Unless otherwise agreed in writing, the Carrier provides vehicle and driver only; loading and unloading are the responsibility of the Shipper and the consignee respectively. Drivers do not handle freight and are not required to count or verify piece counts. Freight tendered as \"shipper load and count\" (SL&C) is accepted without verification of count or of the condition of concealed contents, and the Carrier is not liable for shortages or damage on such shipments absent proven negligence of the Carrier."
+            }
+          ]
+        },
+        {
+          "title": "Cargo Securement",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "Where the Shipper or its agents load the trailer, the Shipper is responsible for proper blocking, bracing and securement in compliance with applicable cargo securement standards, including National Safety Code Standard 10 (Canada) and 49 CFR Part 393 (United States). The Carrier may refuse to move, or may re-secure at the Shipper's expense, any load that in the driver's judgment is unsafe or non-compliant."
+            }
+          ]
+        },
+        {
+          "title": "Transit Times and Delays",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "Quoted transit and delivery times are good-faith estimates based on lawful operation and normal conditions; they are not guaranteed unless a guaranteed delivery schedule is accepted in writing by the Carrier. The Carrier is not liable for delays caused by weather, road closures, traffic, border processing, inspections, mechanical failure despite proper maintenance, or other causes beyond its reasonable control, and no freight charges are contingent on a specific delivery time unless so agreed in writing."
+            }
+          ]
+        },
+        {
+          "title": "Limitation of Liability",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "The Carrier's liability for loss of, damage to, or delay of any shipment is limited in accordance with the Uniform Conditions of Carriage applicable in the province of origin. Unless a higher value is declared in writing by the Shipper on the Bill of Lading and accepted by the Carrier (subject to any applicable additional valuation charge), the Carrier's maximum liability shall not exceed $2.00 per pound ($4.41 per kilogram) computed on the total weight of the lost or damaged shipment, or the actual value of the goods, whichever is less."
+            },
+            {
+              "t": "p",
+              "text": "In no event shall the Carrier be liable for any indirect, incidental, special or consequential damages — including loss of profits, loss of market or business interruption — even if advised of the possibility of such damages."
+            }
+          ]
+        },
+        {
+          "title": "Claims Procedures",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "All claims for loss, damage or delay must be filed with the Carrier in writing. Notice of claim for loss or damage must be provided within sixty (60) days of delivery of the shipment or, in the case of non-delivery, within nine (9) months from the date the shipment should have been delivered. Claims must include the Bill of Lading, proof of value and particulars of the loss or damage. No action or proceeding may be commenced against the Carrier unless the written claim requirements of this section have been satisfied and the action is commenced within the limitation period prescribed by applicable law."
+            }
+          ]
+        },
+        {
+          "title": "Shipper Responsibilities",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "The Shipper is solely responsible for:"
+            },
+            {
+              "t": "ul",
+              "items": [
+                "Proper packaging, marking and labelling of goods to withstand the ordinary rigours of transportation;",
+                "Accurate and complete description of the goods on the Bill of Lading, including weight and dimensions;",
+                "Declaring any value in excess of the standard limitation in writing, prior to pickup;",
+                "Providing accurate customs documentation and information required for cross-border shipments;",
+                "Ensuring loading and securement performed by the Shipper or its agents meets applicable cargo securement standards;",
+                "Compliance with all applicable laws and regulations relating to the goods tendered."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Exclusions of Liability",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "The Carrier shall not be liable for loss, damage or delay caused by: acts of God; acts of public enemies, war, terrorism or civil commotion; inherent vice or nature of the goods; acts or omissions of the Shipper, consignee or their agents, including improper packaging, loading or description; labour disputes or stoppages; authority of law, quarantine or government action; or delays caused by weather, road conditions, border inspections or customs examinations beyond the Carrier's reasonable control."
+            }
+          ]
+        },
+        {
+          "title": "Storage, Refused and Unclaimed Shipments",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "If a consignee refuses a shipment, cannot be located, or fails to take delivery, the Carrier will notify the Shipper and may place the goods in storage at the Shipper's sole cost and risk, acting as warehouseman. Storage charges accrue at the Carrier's prevailing rates. If no disposition instructions are received within sixty (60) days of notice, the Carrier may sell the goods at public or private sale, applying the proceeds first to accrued freight, storage and sale expenses, as permitted by applicable law."
+            }
+          ]
+        },
+        {
+          "title": "Payment Terms",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "Unless otherwise agreed in writing, freight and accessorial charges are due within thirty (30) days of the invoice date. Overdue amounts may accrue interest at a rate of 1.5% per month (18% per annum) or the maximum rate permitted by law, whichever is less. The Shipper shall not set off, deduct or withhold any amounts against freight charges on account of claims or disputes; claims will be handled in accordance with the Claims Procedures section of these Terms. The Carrier shall have a lien on the shipment for all freight and related charges as permitted by applicable law."
+            }
+          ]
+        },
+        {
+          "title": "Insurance",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "The Carrier maintains liability insurance as required by applicable law, including $750,000 BIPD (bodily injury and property damage) coverage, and cargo insurance appropriate to the freight it transports. Certificates of insurance are available to shippers and brokers upon request. Insurance coverage does not increase the Carrier's limitation of liability set out in the Limitation of Liability section of these Terms."
+            }
+          ]
+        },
+        {
+          "title": "Cross-Border Shipments",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "Shipments moving between Canada and the United States are subject to the laws and regulations of both countries, including the requirements of the Canada Border Services Agency (CBSA), U.S. Customs and Border Protection (CBP) and the Federal Motor Carrier Safety Administration (FMCSA). The Shipper is responsible for providing complete and accurate customs documentation, including commercial invoices, certificates of origin and any required permits. The Carrier files ACI eManifest for each crossing; delays arising from customs examinations, holds or incomplete Shipper documentation are not the Carrier's responsibility."
+            }
+          ]
+        },
+        {
+          "title": "Regulatory Compliance",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "The Carrier operates in full compliance with the Commercial Vehicle Drivers Hours of Service Regulations (SOR/2005-313), the mandatory use of certified Electronic Logging Devices (ELDs), the National Safety Code, all applicable provincial requirements across Canada, and all FMCSA regulations when operating in the United States (USDOT 4163476, MC 1600290). Hours of Service limitations are a matter of law and safety and shall not be overridden by any delivery schedule; transit times quoted are estimates that presume lawful operation."
+            }
+          ]
+        },
+        {
+          "title": "Hazardous Materials",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "The Carrier is not authorized to transport hazardous materials, dangerous goods or any freight requiring placarding under the Transportation of Dangerous Goods Regulations (Canada) or 49 CFR (United States). The Shipper shall not tender, and shall ensure that no shipment contains, any hazardous materials or dangerous goods. Any such goods tendered without disclosure may be refused, removed or disposed of at the Shipper's sole cost and risk, and the Shipper shall indemnify the Carrier for all resulting loss, fines and expense."
+            }
+          ]
+        },
+        {
+          "title": "Right to Refuse",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "The Carrier reserves the right, in its sole discretion, to refuse, hold or return any load that does not meet safety, legal or regulatory requirements, that exceeds lawful weight or dimension limits, that is improperly packaged or described, or that would require the Carrier or its drivers to operate in violation of Hours of Service or any other applicable regulation."
+            }
+          ]
+        },
+        {
+          "title": "Right to Subcontract",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "The Carrier may subcontract all or part of the carriage to qualified, licensed and insured carriers, including affiliated or partner carriers. The Carrier remains responsible for the shipment under these Terms, and any subcontractor is entitled to the benefit of every protection, defence and limitation available to the Carrier under these Terms."
+            }
+          ]
+        },
+        {
+          "title": "Indemnification",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "The Shipper shall indemnify, defend and hold harmless the Carrier, its drivers, agents and subcontractors from and against all claims, losses, fines, penalties and expenses (including reasonable legal fees) arising from: the Shipper's breach of these Terms; inaccurate or incomplete shipment information or customs documentation; improper packaging, loading or securement by the Shipper or its agents; or the tender of prohibited, hazardous or illegal goods."
+            }
+          ]
+        },
+        {
+          "title": "Non-Solicitation",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "During the performance of services and for twelve (12) months thereafter, no shipper, broker or consignee shall, directly or indirectly, solicit for employment or engagement any driver, dispatcher or employee of the Carrier involved in the performance of services, without the Carrier's prior written consent."
+            }
+          ]
+        },
+        {
+          "title": "Severability and Waiver",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "If any provision of these Terms is held invalid or unenforceable, the remaining provisions continue in full force and effect. The Carrier's failure to insist on strict performance of any provision shall not constitute a waiver of that or any other provision."
+            }
+          ]
+        },
+        {
+          "title": "Entire Agreement and Amendments",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "These Terms, together with the Bill of Lading and any written rate confirmation, constitute the entire agreement between the parties respecting the shipment and supersede all prior discussions and understandings. The Carrier may update these Terms from time to time; the version in effect on the date the shipment is tendered applies. No modification of these Terms is binding unless made in writing and signed by an officer of the Carrier."
+            }
+          ]
+        },
+        {
+          "title": "Governing Law",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "These Terms and any contract of carriage with the Carrier are governed by and construed in accordance with the laws of the Province of Alberta, Canada, and the federal laws of Canada applicable therein, without regard to conflict-of-laws principles. The parties attorn to the exclusive jurisdiction of the courts of the Province of Alberta."
+            }
+          ]
+        },
+        {
+          "title": "Contact",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "Questions regarding these Terms may be directed to: Majha Wala Transportation Inc., Unit 401, 2624 Mill Woods Road East NW, Edmonton, AB T6L 5K7, Canada · Phone: (269) 325-1241 · (647) 375-6899 · Email: dispatch@majhago.com"
+            }
+          ]
+        }
+      ],
+      "privacyLink": "See also our Privacy Policy",
+      "privacyHref": "https://mwtransport.ca/privacy",
+      "promotionTitle": "Promotion terms",
+      "promotionItems": [
+        "A discount is up to 10% off one invoice, to a maximum of $250.",
+        "We choose which customers receive a discount and confirm it to them in writing. It applies only to the invoice named in that confirmation.",
+        "No discount is automatic. Sharing our website doesn't earn or guarantee one.",
+        "A discount can't be exchanged for cash.",
+        "We may change or end this promotion at any time, but we'll honour any discount already confirmed in writing."
+      ]
+    }
+  }
+}
