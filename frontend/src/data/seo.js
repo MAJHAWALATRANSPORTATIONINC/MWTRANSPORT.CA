@@ -55,12 +55,12 @@ export const SEO = {
     path: "/driver-app",
   },
   faq: {
-    title: "FAQ | Authority, Quotes, Payments — MWtransport.ca",
+    title: "FAQ | Authority, Quotes, Payments — MajhaWalaTransport.com",
     description: "Answers about MW Transport quotes, dispatch, USDOT 4163476, MC 1600290, CTPAT, insurance, offices, payments, careers, and driver training.",
     path: "/faq",
   },
   "carrier-packet": {
-    title: "Carrier Packet | USDOT 4163476 — MWtransport.ca",
+    title: "Carrier Packet | USDOT 4163476 — MajhaWalaTransport.com",
     description: "Request the Majha Wala Transportation Inc. carrier packet. USDOT 4163476 · MC 1600290.",
     path: "/carrier-packet",
   },
