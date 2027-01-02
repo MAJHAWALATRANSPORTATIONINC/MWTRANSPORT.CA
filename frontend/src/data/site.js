@@ -41,9 +41,9 @@ export const TERMINALS = [
   {
     id: "vaughan",
     name: "Vaughan ON",
-    address: "1139 Albion Vaughan Rd, Vaughan, ON L0J 1C0",
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=1139+Albion+Vaughan+Rd,+Vaughan,+ON+L0J+1C0",
-    embedUrl: "https://maps.google.com/maps?q=1139%20Albion%20Vaughan%20Rd%2C%20Vaughan%2C%20ON%20L0J%201C0&z=13&output=embed",
+    address: "11339 Albion Vaughan Rd, Vaughan, ON L0J 1C0",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=11339+Albion+Vaughan+Rd,+Vaughan,+ON+L0J+1C0",
+    embedUrl: "https://maps.google.com/maps?q=11339%20Albion%20Vaughan%20Rd%2C%20Vaughan%2C%20ON%20L0J%201C0&z=13&output=embed",
   },
   {
     id: "caledon",

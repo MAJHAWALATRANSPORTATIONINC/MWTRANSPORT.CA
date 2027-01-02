@@ -13,7 +13,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: "Where are the offices?",
-    a: "Head office is Unit 401, 2624 Mill Woods Road East NW, Edmonton, AB T6L 5K7. Ontario terminals are 1139 Albion Vaughan Rd, Vaughan, ON L0J 1C0 and 12151 Airport Rd, Caledon, ON L7C 2X3.",
+    a: "Head office is Unit 401, 2624 Mill Woods Road East NW, Edmonton, AB T6L 5K7. Ontario terminals are 11339 Albion Vaughan Rd, Vaughan, ON L0J 1C0 and 12151 Airport Rd, Caledon, ON L7C 2X3.",
   },
   {
     q: "What freight services are offered?",

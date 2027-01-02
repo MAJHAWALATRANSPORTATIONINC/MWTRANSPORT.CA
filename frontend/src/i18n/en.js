@@ -315,7 +315,7 @@ export const en = {
     servicesH: "Services",
     legalH: "Legal",
     contactH: "Contact",
-    links: ["About Us", "Careers / Drivers", "Safety & Compliance", "Driver Training", "Driver App", "Request a Quote", "Contact", "Payment Options", "FAQ"],
+    links: ["About Us", "Careers / Drivers", "Safety & Compliance", "Driver Training", "Driver App", "Request a Quote", "Contact", "Payment Options", "FAQ", "Equipment", "Lanes"],
     serviceLinks: [
       "Dry Van / General Freight",
       "Flatbed & Oversize",
@@ -851,7 +851,7 @@ export const en = {
     headOffice: "Head Office",
     locations: [
       { label: "Head Office — Edmonton, AB", address: "Unit 401, 2624 Mill Woods Road East NW, Edmonton, AB T6L 5K7, Canada", map: "https://maps.google.com/maps?q=2624%20Mill%20Woods%20Road%20East%20NW%2C%20Edmonton%2C%20AB%20T6L%205K7&z=13&output=embed" },
-      { label: "Ontario Terminal — Vaughan, ON", address: "1139 Albion Vaughan Rd, Vaughan, ON L0J 1C0, Canada", map: "https://maps.google.com/maps?q=1139%20Albion%20Vaughan%20Rd%2C%20Vaughan%2C%20ON%20L0J%201C0&z=13&output=embed" },
+      { label: "Ontario Terminal — Vaughan, ON", address: "11339 Albion Vaughan Rd, Vaughan, ON L0J 1C0, Canada", map: "https://maps.google.com/maps?q=11339%20Albion%20Vaughan%20Rd%2C%20Vaughan%2C%20ON%20L0J%201C0&z=13&output=embed" },
       { label: "Additional Yard — Caledon, ON", address: "12151 Airport Rd, Caledon, ON L7C 2X3, Canada", map: "https://www.google.com/maps?q=12151+Airport+Rd,+Caledon,+ON+L7C+2X3,+Canada&output=embed" },
     ],
     mapTitle: "Majha Wala Transportation Inc. — Edmonton, AB",

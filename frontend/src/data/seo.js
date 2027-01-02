@@ -64,6 +64,16 @@ export const SEO = {
     description: "Request the Majha Wala Transportation Inc. carrier packet. USDOT 4163476 · MC 1600290.",
     path: "/carrier-packet",
   },
+  equipment: {
+    title: "53-Foot Dry Van Equipment | USDOT 4163476 — MajhaWalaTransport.com",
+    description: "Majha Wala Transportation 53-foot dry van fleet: standard van dimensions, power-only and drop-and-hook, ELD, CTPAT cross-border, USDOT 4163476, MC 1600290.",
+    path: "/equipment",
+  },
+  lanes: {
+    title: "Freight Lanes | Ontario, Alberta, Midwest, Atlantic — MajhaWalaTransport.com",
+    description: "Recurring MW Transport corridors: Ontario and Pennsylvania, Ontario and the US Midwest, Ontario and Quebec with Alberta, and Ontario with Atlantic Canada and Quebec.",
+    path: "/lanes",
+  },
   training: {
     title: "Driver Training Portal | 8 Compliance Chapters — MajhaWalaTransport.com",
     description: "Chapter-by-chapter commercial driver training for Majha Wala Transportation: inspections, HOS/ELD, cargo, customs, defensive driving, winter, emergencies and fatigue, with quizzes and a printable completion record.",

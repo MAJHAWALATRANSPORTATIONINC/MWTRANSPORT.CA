@@ -183,8 +183,8 @@ const TOPICS = [
       "adresse",
     ],
     reply: {
-      en: "Head office is Unit 401, 2624 Mill Woods Road East NW, Edmonton, AB T6L 5K7. Ontario terminals are 1139 Albion Vaughan Rd, Vaughan, ON L0J 1C0 and 12151 Airport Rd, Caledon, ON L7C 2X3. We also operate in Winnipeg, MB. Majha Wala Transportation has been serving customers since 2020.",
-      fr: "Le siège social est au Unit 401, 2624 Mill Woods Road East NW, Edmonton, AB T6L 5K7. Les terminaux de l'Ontario sont au 1139 Albion Vaughan Rd, Vaughan, ON L0J 1C0 et au 12151 Airport Rd, Caledon, ON L7C 2X3. Nous opérons aussi à Winnipeg, MB. Majha Wala Transportation sert ses clients depuis 2020.",
+      en: "Head office is Unit 401, 2624 Mill Woods Road East NW, Edmonton, AB T6L 5K7. Ontario terminals are 11339 Albion Vaughan Rd, Vaughan, ON L0J 1C0 and 12151 Airport Rd, Caledon, ON L7C 2X3. We also operate in Winnipeg, MB. Majha Wala Transportation has been serving customers since 2020.",
+      fr: "Le siège social est au Unit 401, 2624 Mill Woods Road East NW, Edmonton, AB T6L 5K7. Les terminaux de l'Ontario sont au 11339 Albion Vaughan Rd, Vaughan, ON L0J 1C0 et au 12151 Airport Rd, Caledon, ON L7C 2X3. Nous opérons aussi à Winnipeg, MB. Majha Wala Transportation sert ses clients depuis 2020.",
     },
   },
   {
